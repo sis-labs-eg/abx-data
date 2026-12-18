@@ -23,7 +23,9 @@
       fn:         { name: 'IDSA 2010 febrile neutropenia guideline', href: 'https://www.idsociety.org/practice-guideline/neutropenic-patients-with-cancer/' },
       pji:        { name: 'IDSA 2013 prosthetic joint infection guideline', href: 'https://www.idsociety.org/practice-guideline/prosthetic-joint-infection' },
       vom:        { name: 'IDSA 2015 native vertebral osteomyelitis guideline', href: 'https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis' },
-      prostatitis: { name: 'EAU guidelines on urological infections, March 2025', href: 'https://uroweb.org/guidelines/urological-infections' }
+      prostatitis: { name: 'EAU guidelines on urological infections, March 2025', href: 'https://uroweb.org/guidelines/urological-infections' },
+      cap:        { name: 'ATS/IDSA 2019 community-acquired pneumonia guideline', href: 'https://www.idsociety.org/practice-guideline/community-acquired-pneumonia-cap-in-adults' },
+      crbsi:      { name: 'IDSA 2009 catheter-related bloodstream infection guideline', href: 'https://www.idsociety.org/practice-guideline/iv-catheter' }
     },
     infections: [
       { id: 'cdiff', label: 'Clostridioides difficile infection', edition: 'IDSA/SHEA 2021' },
@@ -41,13 +43,13 @@
       { id: 'fn', label: 'Febrile neutropenia, high risk', edition: 'IDSA 2010', cat: 'Low immunity' },
       { id: 'pji', label: 'Prosthetic joint infection', edition: 'IDSA 2013', cat: 'Bacterial' },
       { id: 'vom', label: 'Native vertebral osteomyelitis', edition: 'IDSA 2015', cat: 'Bacterial' },
-      { id: 'prostatitis', label: 'Prostatitis and epididymitis', edition: 'EAU 2025', cat: 'Bacterial' }
+      { id: 'prostatitis', label: 'Prostatitis and epididymitis', edition: 'EAU 2025', cat: 'Bacterial' },
+      { id: 'cap', label: 'Community-acquired pneumonia', edition: 'ATS/IDSA 2019', cat: 'Bacterial' },
+      { id: 'crbsi', label: 'Catheter-related bloodstream infection', edition: 'IDSA 2009', cat: 'Bacterial' }
     ],
     notCovered: [
-      'Community-acquired pneumonia — ATS/IDSA 2019, dose table not loaded yet',
       'Aspiration pneumonia — SPILF 2025, dose table not loaded yet',
-      'Catheter-related bloodstream infection — IDSA 2009, dose table not loaded yet',
-      'Obstetric and gynaecological infection — ACOG 712, dose table not loaded yet',
+      'Obstetric and gynaecological infection — ACOG 712, dose table not published openly',
       'Diabetic foot infection — IWGDF/IDSA 2023, dose table not loaded yet',
       'Cytomegalovirus and other viral regimens — CMV consensus 2025, dose table not loaded yet',
       'Mould-active antifungal therapy — IDSA 2016 and ECMM 2019, dose table not loaded yet'
@@ -351,6 +353,52 @@
       return R('Fluoroquinolone', 'Optimal oral daily dose of a fluoroquinolone', 'Once daily', '4 to 6 weeks',
         'Chronic bacterial prostatitis takes a fluoroquinolone for four to six weeks. Doxycycline 100 mg twice daily for 10 days covers Chlamydia, azithromycin 500 mg daily for up to 3 weeks covers Chlamydia, and metronidazole 500 mg three times daily for 14 days covers Trichomonas.',
         id);
+    }
+
+
+    if (id === 'cap') {
+      if (p.setting === 'inpatient' || p.severity === 'severe') {
+        return R('Beta-lactam with a macrolide', 'Ceftriaxone 1 to 2 g daily, or cefotaxime 1 to 2 g every 8 hours, or ampicillin-sulbactam 1.5 to 3 g every 6 hours, or ceftaroline 600 mg every 12 hours, plus azithromycin 500 mg daily or clarithromycin 500 mg twice daily',
+          'Once daily plus once daily', '5 days minimum, guided by clinical stability',
+          'For hospitalised adults with severe community-acquired pneumonia the guideline pairs a beta-lactam with a macrolide, or gives fluoroquinolone monotherapy: levofloxacin 750 mg daily or moxifloxacin 400 mg daily. Add vancomycin 15 mg/kg every 12 hours or linezolid 600 mg every 12 hours when MRSA is a concern.',
+          id, { warning: 'Duration is at least 5 days and only stops once the patient is clinically stable; cover MRSA only with a documented risk factor.' });
+      }
+      if (p.comorbid === 'yes') {
+        return R('Amoxicillin-clavulanate with a macrolide or doxycycline', 'Amoxicillin-clavulanate 875/125 mg twice daily (or 500/125 mg three times daily), plus azithromycin 500 mg on day one then 250 mg daily, or doxycycline 100 mg twice daily',
+          'Twice daily plus once daily', '5 days minimum',
+          'Outpatients with comorbidities take a beta-lactam plus a macrolide or doxycycline, or fluoroquinolone monotherapy: levofloxacin 750 mg, moxifloxacin 400 mg or gemifloxacin 320 mg daily.',
+          id);
+      }
+      return R('Amoxicillin', 'Amoxicillin 1 g three times daily',
+        'Three times daily', '5 days minimum',
+        'Healthy outpatients without comorbidities take amoxicillin 1 g three times daily, or doxycycline 100 mg twice daily, or azithromycin 500 mg on day one then 250 mg daily, or clarithromycin 500 mg twice daily. Monotherapy with levofloxacin 750 mg, moxifloxacin 400 mg or gemifloxacin 320 mg daily is the alternative.',
+        id);
+    }
+
+    if (id === 'crbsi') {
+      var cv = vanco(weight, crcl);
+      if (p.organism === 'MRSA' || p.organism === 'Coagulase-negative staphylococcus') {
+        return R('Vancomycin', cv.dose + ' (15 mg/kg) every 12 hours', 'Every 12 hours, adjust to levels',
+          '7 to 14 days from the first negative blood culture',
+          'For MRSA catheter-related bloodstream infection the guideline recommends vancomycin 15 mg/kg every 12 hours, with daptomycin 6 to 8 mg/kg per day or linezolid 600 mg every 12 hours as alternatives. Remove the catheter when the infection is complicated or the organism is difficult to clear.',
+          id, { warning: cv.warning });
+      }
+      if (p.organism === 'Enterococcus species') {
+        return R('Ampicillin', 'Ampicillin 2 g every 4 to 6 hours, or vancomycin 15 mg/kg every 12 hours; add gentamicin 1 mg/kg every 8 hours for endocarditis',
+          'Every 4 to 6 hours', '7 to 14 days',
+          'Ampicillin-susceptible enterococcal catheter infection takes ampicillin or vancomycin; ampicillin plus gentamicin 1 mg/kg every 8 hours is used for endocarditis. Vancomycin-resistant strains take linezolid 600 mg every 12 hours or daptomycin 6 mg/kg per day.',
+          id);
+      }
+      if (p.organism === 'Escherichia coli') {
+        return R('Ceftriaxone', 'Ceftriaxone 1 to 2 g daily, or ertapenem 1 g daily when the strain is ESBL positive',
+          'Once daily', '7 to 14 days',
+          'For Gram-negative catheter infection the guideline uses a third-generation cephalosporin such as ceftriaxone 1 to 2 g daily when the strain is ESBL negative, and a carbapenem when it is ESBL positive: ertapenem 1 g daily, imipenem 500 mg every 6 hours, or meropenem 1 g every 8 hours.',
+          id);
+      }
+      return R('Vancomycin (empirical)', cv.dose + ' (15 mg/kg) every 12 hours',
+        'Every 12 hours', 'Until the organism is known, then pathogen-directed therapy for 7 to 14 days',
+        'Empirical therapy for catheter-related bloodstream infection is vancomycin 15 mg/kg every 12 hours, adjusted to levels, until the organism and its susceptibilities are known. Remove the catheter when it is no longer needed or the infection does not clear.',
+        id, { warning: cv.warning + ' Obtain paired blood cultures from the catheter and a peripheral vein before starting.' });
     }
 
     if (id === 'pji') {
