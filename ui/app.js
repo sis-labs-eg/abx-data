@@ -600,7 +600,7 @@
     allergy: 'none', sepsis: false, risk: false, immuno: false,
     selected: [], other: '', severity: 'severe', valve: 'native',
     rtype: 'none', site: 'Blood', organism: 'MSSA', susc: 'unknown', panel: 'Blood Culture Identification', gene: 'none',
-    pjpSev: 'mild', prostType: 'cbp', mdr: [], results: []
+    pjpSev: 'mild', prostType: 'cbp', mdr: [], panel: 'bcid2', mrsa: 'nd', susc: {}, genes: [], results: []
   };
 
   var ORGANISMS = ['MSSA', 'MRSA', 'Coagulase-negative staphylococcus', 'E. coli', 'Klebsiella pneumoniae', 'ESBL-producing Enterobacterales', 'Pseudomonas aeruginosa', 'Enterobacter species', 'Enterococcus faecalis', 'Enterococcus faecium', 'Streptococcus pneumoniae', 'Streptococcus species', 'Candida species', 'Other'];
@@ -620,9 +620,9 @@
     state.rtype = $('rtype').value;
     state.site = $('site').value;
     state.organism = $('organism').value;
-    state.susc = $('susc').value;
-    state.panel = $('panel').value;
-    state.gene = $('gene').value;
+    var pSel = $('panel'); if (pSel) state.panel = pSel.value;
+    var mSel = $('mrsa'); if (mSel) state.mrsa = mSel.value;
+    var dEl = $('cdate'); if (dEl) state.cdate = dEl.value;
   }
 
   // ---------- render ----------
@@ -780,18 +780,280 @@
     host.innerHTML = '';
   }
 
+  // ---------- cultures, panels, document extraction ----------
+  var ANTIBIOTICS = ['Ampicillin', 'Oxacillin', 'Cefazolin', 'Ceftriaxone', 'Cefepime',
+    'Piperacillin-tazobactam', 'Meropenem', 'Ertapenem', 'Ciprofloxacin', 'Levofloxacin',
+    'Gentamicin', 'Amikacin', 'Vancomycin', 'Linezolid', 'Daptomycin', 'Clindamycin',
+    'Metronidazole', 'Trimethoprim-sulfamethoxazole', 'Colistin'];
+
+  var GENES = [
+    { id: 'mecA', label: 'mecA or mecC', means: 'methicillin resistance' },
+    { id: 'vanAB', label: 'vanA or vanB', means: 'vancomycin-resistant enterococcus' },
+    { id: 'KPC', label: 'KPC', means: 'carbapenemase' },
+    { id: 'NDM', label: 'NDM', means: 'metallo-beta-lactamase' },
+    { id: 'VIM', label: 'VIM', means: 'metallo-beta-lactamase' },
+    { id: 'IMP', label: 'IMP', means: 'metallo-beta-lactamase' },
+    { id: 'OXA48', label: 'OXA-48-like', means: 'carbapenemase' },
+    { id: 'CTXM', label: 'CTX-M', means: 'extended-spectrum beta-lactamase' },
+    { id: 'AmpC', label: 'AmpC', means: 'cephalosporinase' }
+  ];
+
+  var PANELS = {
+    bcid2: {
+      name: 'BioFire Blood Culture Identification 2 (BCID2), bioMerieux',
+      organisms: ['Staphylococcus aureus', 'Staphylococcus epidermidis', 'Staphylococcus lugdunensis',
+        'Enterococcus faecalis', 'Enterococcus faecium', 'Listeria monocytogenes', 'Streptococcus pneumoniae',
+        'Streptococcus pyogenes', 'Streptococcus agalactiae', 'Escherichia coli', 'Klebsiella pneumoniae',
+        'Klebsiella aerogenes', 'Klebsiella oxytoca', 'Serratia marcescens', 'Enterobacter cloacae complex',
+        'Proteus mirabilis', 'Pseudomonas aeruginosa', 'Acinetobacter baumannii', 'Stenotrophomonas maltophilia',
+        'Salmonella species', 'Haemophilus influenzae', 'Neisseria meningitidis', 'Bacteroides fragilis',
+        'Candida albicans', 'Candida glabrata', 'Candida krusei', 'Candida parapsilosis', 'Candida tropicalis',
+        'Cryptococcus neoformans or gattii'],
+      genes: ['mecA/mecC', 'vanA/vanB', 'KPC', 'NDM', 'VIM', 'IMP', 'OXA-48-like', 'CTX-M']
+    },
+    pn: {
+      name: 'BioFire Pneumonia panel (PN), bioMerieux',
+      organisms: ['Staphylococcus aureus', 'Streptococcus pneumoniae', 'Streptococcus pyogenes',
+        'Streptococcus agalactiae', 'Enterobacter cloacae complex', 'Escherichia coli', 'Klebsiella pneumoniae',
+        'Klebsiella aerogenes', 'Klebsiella oxytoca', 'Proteus species', 'Serratia marcescens',
+        'Haemophilus influenzae', 'Moraxella catarrhalis', 'Pseudomonas aeruginosa', 'Acinetobacter baumannii',
+        'Legionella pneumophila', 'Chlamydia pneumoniae', 'Mycoplasma pneumoniae', 'Bordetella pertussis',
+        'Influenza A', 'Influenza B', 'Respiratory syncytial virus', 'Adenovirus', 'Human metapneumovirus',
+        'Human rhinovirus or enterovirus', 'Parainfluenza virus', 'Coronavirus', 'Middle East respiratory syndrome coronavirus'],
+      genes: ['mecA/mecC', 'KPC', 'NDM', 'VIM', 'IMP', 'OXA-48-like', 'CTX-M']
+    },
+    gi: {
+      name: 'BioFire Gastrointestinal panel (GI), bioMerieux',
+      organisms: ['Campylobacter species', 'Salmonella species', 'Vibrio species', 'Yersinia enterocolitica',
+        'Shigella species or enteroinvasive E. coli', 'E. coli O157', 'Enterotoxigenic E. coli',
+        'Enteropathogenic E. coli', 'Enteroaggregative E. coli', 'Shiga-like toxin-producing E. coli',
+        'Clostridioides difficile', 'Plesiomonas shigelloides', 'Vibrio cholerae', 'Cryptosporidium species',
+        'Cyclospora cayetanensis', 'Entamoeba histolytica', 'Giardia lamblia', 'Adenovirus F40/41',
+        'Astrovirus', 'Norovirus GI/GII', 'Rotavirus A', 'Sapovirus'],
+      genes: []
+    },
+    csf: {
+      name: 'BioFire Meningitis and Encephalitis panel (CSF), bioMerieux',
+      organisms: ['Escherichia coli K1', 'Haemophilus influenzae', 'Listeria monocytogenes',
+        'Neisseria meningitidis', 'Streptococcus agalactiae', 'Streptococcus pneumoniae',
+        'Cytomegalovirus', 'Enterovirus', 'Herpes simplex virus 1', 'Herpes simplex virus 2',
+        'Human herpesvirus 6', 'Human parechovirus', 'Varicella zoster virus', 'Cryptococcus neoformans or gattii'],
+      genes: []
+    }
+  };
+
+  function panelOf(id) { return PANELS[id] || null; }
+
   function renderCultureFields() {
     var t = state.rtype;
-    $('fSite').hidden = t !== 'culture';
-    $('fOrg').hidden = t !== 'culture' && t !== 'pcr';
-    $('fSusc').hidden = t !== 'culture';
-    $('fPanel').hidden = t !== 'pcr';
-    $('fGene').hidden = t !== 'pcr';
+    var isCulture = t === 'culture';
+    var isPanel = t === 'pcr';
+    $('fSite').hidden = !(isCulture || isPanel);
+    $('fDate').hidden = !(isCulture || isPanel);
+    $('fMethod').hidden = !(isCulture || isPanel);
+    $('fOrg').hidden = !(isCulture || isPanel);
+    $('fPanel').hidden = !isPanel;
+    $('fMrsa').hidden = !isCulture;
+    $('suscWrap').hidden = !isCulture;
+    $('geneWrap').hidden = !(isCulture || isPanel);
+    $('panelInfo').hidden = !isPanel;
+
+    if (isPanel) {
+      var p = panelOf(state.panel);
+      if (p) {
+        $('panelInfo').innerHTML = '<b>' + esc(p.name) + '</b>' +
+          '<span>Detects ' + p.organisms.length + ' organisms' + (p.genes.length ? ' and ' + p.genes.length + ' resistance genes' : '') +
+          '. The panel reports what is present, not a minimum inhibitory concentration, so a susceptibility result is still needed to choose between agents.</span>';
+      }
+    }
+
     var note = $('cultureNote');
     if (t === 'pcr') {
       note.hidden = false;
-      note.textContent = 'BioFire confirms the organism and any resistance gene, not the MIC. A culture or susceptibility panel is still needed.';
-    } else note.hidden = true;
+      note.textContent = 'A molecular panel confirms the organism and any resistance gene, not the MIC. Susceptibility testing or a culture is still needed before narrowing therapy.';
+    } else if (t === 'pending') {
+      note.hidden = false;
+      note.textContent = 'Empirical therapy below is chosen from the source, severity and risk factors; it is not culture directed.';
+    } else {
+      note.hidden = true;
+    }
+  }
+
+  function renderSuscGrid() {
+    var host = $('suscGrid');
+    if (!host) return;
+    host.innerHTML = ANTIBIOTICS.map(function (a) {
+      var v = state.susc[a] || 'nd';
+      var opts = ['nd', 's', 'i', 'r'].map(function (k) {
+        var lbl = k === 'nd' ? 'ND' : k.toUpperCase();
+        return '<button class="seg' + (v === k ? ' on' : '') + '" data-anti="' + esc(a) + '" data-val="' + k + '" type="button">' + lbl + '</button>';
+      }).join('');
+      return '<div class="suscrow"><span class="an">' + esc(a) + '</span><span class="segwrap">' + opts + '</span></div>';
+    }).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('.seg'), function (b) {
+      b.addEventListener('click', function () {
+        state.susc[b.getAttribute('data-anti')] = b.getAttribute('data-val');
+        renderSuscGrid();
+      });
+    });
+  }
+
+  function renderGeneGrid() {
+    var host = $('geneGrid');
+    if (!host) return;
+    host.innerHTML = GENES.map(function (g) {
+      var on = state.genes.indexOf(g.id) >= 0;
+      return '<button class="gene" type="button" data-gene="' + g.id + '" aria-pressed="' + on + '">' +
+        '<span><span class="gn">' + esc(g.label) + '</span><span class="gm">' + esc(g.means) + '</span></span><span class="box"></span></button>';
+    }).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('.gene'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-gene'), i = state.genes.indexOf(id);
+        if (i >= 0) state.genes.splice(i, 1); else state.genes.push(id);
+        renderGeneGrid();
+      });
+    });
+  }
+
+  // ---- document extraction ----
+  var extractRows = [];
+
+  function setUploadStatus(text, kind) {
+    var el = $('uploadStatus');
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'note ' + (kind || '');
+  }
+
+  function parseCultureText(text) {
+    var rows = [];
+    var t = text.replace(/\r/g, '');
+    var orgMatch = t.match(/(?:organism|isolate|growth of|grew)[:\s]+([A-Z][a-z]+ [a-z]+)/i);
+    if (orgMatch) rows.push({ field: 'Organism', value: orgMatch[1].trim(), source: 'text pattern', confirmed: false });
+    var dateMatch = t.match(/(?:collected|collection date|specimen date)[:\s]+(\d{4}-\d{2}-\d{2}|\d{2}[\/.]\d{2}[\/.]\d{4})/i);
+    if (dateMatch) rows.push({ field: 'Collected', value: dateMatch[1], source: 'text pattern', confirmed: false });
+    ANTIBIOTICS.forEach(function (a) {
+      var re = new RegExp(a.split('-')[0] + '[a-z\\-\\/ ]{0,20}\\s*[:=]?\\s*(S|I|R)\\b', 'i');
+      var m = t.match(re);
+      if (m) rows.push({ field: a, value: m[1].toUpperCase(), source: 'text pattern', confirmed: false });
+    });
+    GENES.forEach(function (g) {
+      var key = g.label.split(' or ')[0].replace('-like', '');
+      if (new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[:=]?\\s*(detected|positive|\\+)', 'i').test(t)) {
+        rows.push({ field: 'Gene ' + g.label, value: 'detected', source: 'text pattern', confirmed: false });
+      }
+    });
+    return rows;
+  }
+
+  function renderExtract() {
+    var wrap = $('extractWrap');
+    var host = $('extractTable');
+    if (!wrap || !host) return;
+    if (!extractRows.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    host.innerHTML = extractRows.map(function (r, i) {
+      return '<div class="exrow"><label class="exchk"><input type="checkbox" data-i="' + i + '"' + (r.confirmed ? ' checked' : '') + '></label>' +
+        '<span class="exf">' + esc(r.field) + '</span><span class="exv">' + esc(r.value) + '</span>' +
+        '<span class="exs">' + esc(r.source) + '</span>' +
+        '<span class="exstate">' + (r.confirmed ? 'confirmed' : 'not confirmed') + '</span></div>';
+    }).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('input[type=checkbox]'), function (c) {
+      c.addEventListener('change', function () {
+        extractRows[parseInt(c.getAttribute('data-i'), 10)].confirmed = c.checked;
+        renderExtract();
+      });
+    });
+  }
+
+  function applyExtract() {
+    var applied = 0;
+    extractRows.forEach(function (r) {
+      if (!r.confirmed) return;
+      if (r.field === 'Collected') { $('cdate').value = r.value; applied++; return; }
+      if (r.field === 'Organism') {
+        var sel = $('organism');
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].text.toLowerCase().indexOf(r.value.toLowerCase()) >= 0) { sel.selectedIndex = i; applied++; break; }
+        }
+        return;
+      }
+      if (r.field.indexOf('Gene ') === 0) {
+        var g = GENES.filter(function (x) { return r.field.indexOf(x.label.split(' or ')[0]) >= 0; })[0];
+        if (g && state.genes.indexOf(g.id) < 0) { state.genes.push(g.id); applied++; }
+        return;
+      }
+      var anti = ANTIBIOTICS.filter(function (a) { return a === r.field; })[0];
+      if (anti) { state.susc[anti] = r.value.toLowerCase(); applied++; }
+    });
+    renderSuscGrid(); renderGeneGrid();
+    setUploadStatus(applied + ' confirmed field' + (applied === 1 ? '' : 's') + ' applied to the form.', 'ok');
+  }
+
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/vendor/tesseract.min.js';
+      s.onload = function () { window.Tesseract ? resolve(window.Tesseract) : reject(new Error('no Tesseract')); };
+      s.onerror = function () { reject(new Error('download failed')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    extractRows = [];
+    var name = file.name || '';
+    if (/\.(txt|csv)$/i.test(name) || (file.type || '').indexOf('text') === 0) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        extractRows = parseCultureText(String(fr.result || ''));
+        setUploadStatus(extractRows.length ? 'Text read. Check each row before applying it.' : 'No culture fields recognised in that text. Enter them by hand.', extractRows.length ? '' : 'bad');
+        renderExtract();
+      };
+      fr.readAsText(file);
+      return;
+    }
+    if (/^image\//.test(file.type || '')) {
+      setUploadStatus('Reading the image on this device. The text engine downloads once, then works offline.', '');
+      loadTesseract().then(function (T) {
+        return T.recognize(file, 'eng');
+      }).then(function (res) {
+        var text = (res && res.data && res.data.text) || '';
+        extractRows = parseCultureText(text);
+        setUploadStatus(extractRows.length
+          ? 'Text read from the image. OCR can misread names and letters: check every row.'
+          : 'The image was read but no culture fields were recognised. Enter them by hand.', extractRows.length ? '' : 'bad');
+        renderExtract();
+      }).catch(function () {
+        setUploadStatus('The text engine could not be loaded, so the image was not read. Enter the fields by hand, or paste the report text.', 'bad');
+      });
+      return;
+    }
+    if (/pdf/i.test(file.type || '')) {
+      setUploadStatus('PDFs are not read on the device yet. Copy the text out of the PDF and paste it, or enter the fields by hand.', 'bad');
+      return;
+    }
+    setUploadStatus('That file type is not read. Use an image, a text file, or enter the fields by hand.', 'bad');
+  }
+
+  function wireCultures() {
+    if (!$('uploadBtn')) return;
+    $('uploadBtn').addEventListener('click', function () { $('uploadInput').click(); });
+    $('uploadInput').addEventListener('change', function () { handleFile(this.files && this.files[0]); this.value = ''; });
+    $('extractApply').addEventListener('click', applyExtract);
+    $('cmethod').addEventListener('change', function () {
+      state.rtype = this.value === 'culture' ? 'culture' : 'pcr';
+      $('rtype').value = state.rtype;
+      state.panel = this.value === 'biofire' ? state.panel : state.panel;
+      renderCultureFields();
+    });
+    var panelEl = $('panel');
+    if (panelEl) panelEl.addEventListener('change', function () { state.panel = this.value; renderCultureFields(); });
+    $('mrsa').addEventListener('change', function () { state.mrsa = this.value; });
+    renderSuscGrid(); renderGeneGrid();
   }
 
   function cardHTML(r, index) {
@@ -1103,7 +1365,8 @@
   function boot() {
     $('site').innerHTML = SITES.map(function (s) { return '<option>' + s + '</option>'; }).join('');
     $('organism').innerHTML = ORGANISMS.map(function (o) { return '<option>' + o + '</option>'; }).join('');
-    $('gene').innerHTML = GENES.map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
+    var geneEl = $('gene');
+    if (geneEl) geneEl.innerHTML = GENES.map(function (g) { return '<option value="' + g.id + '">' + g.label + '</option>'; }).join('');
 
     ['weight', 'age', 'sex', 'scr', 'crclIn', 'allergy', 'sepsis', 'risk', 'other'].forEach(function (id) {
       $(id).addEventListener('input', function () { readInputs(); renderChips(); });
@@ -1111,8 +1374,9 @@
     });
     $('pjpSev').addEventListener('change', function () { state.pjpSev = this.value; });
     $('prostType').addEventListener('change', function () { state.prostType = this.value; });
-    ['rtype', 'site', 'organism', 'susc', 'panel', 'gene'].forEach(function (id) {
-      $(id).addEventListener('change', function () { readInputs(); renderCultureFields(); });
+    ['rtype', 'site', 'organism'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('change', function () { readInputs(); renderCultureFields(); });
     });
     $('tImmuno').addEventListener('click', function () {
       state.immuno = !state.immuno; this.querySelector('.sw').classList.toggle('on', state.immuno); renderChips();
@@ -1128,6 +1392,7 @@
     wireDrawer();
     wireMdr();
     wireContact();
+    wireCultures();
     renderSources();
     renderNotCoveredList();
     renderCultureFields();
