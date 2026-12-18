@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "checked": "18 Dec 2026",
   "manifestUrl": "https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/manifest.json",
   "sources": {
@@ -230,8 +230,7 @@
     }
   ],
   "notCovered": [],
-  "contactEndpoint": "",
-  "uiVersion": 9,
-  "uiSize": 77570,
-  "uiHash": "2f315b7325cadfea3bb04e3433defdbd03cfe0b467569576cf9e659a3bdd666f"
+  "uiVersion": 10,
+  "uiSize": 91262,
+  "uiHash": "5ce3f1f177e65ebc48a8a21f594792237fd8e82497315b24f819aa198114afc5"
 }
