@@ -25,7 +25,9 @@
       vom:        { name: 'IDSA 2015 native vertebral osteomyelitis guideline', href: 'https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis' },
       prostatitis: { name: 'EAU guidelines on urological infections, March 2025', href: 'https://uroweb.org/guidelines/urological-infections' },
       cap:        { name: 'ATS/IDSA 2019 community-acquired pneumonia guideline', href: 'https://www.idsociety.org/practice-guideline/community-acquired-pneumonia-cap-in-adults' },
-      crbsi:      { name: 'IDSA 2009 catheter-related bloodstream infection guideline', href: 'https://www.idsociety.org/practice-guideline/iv-catheter' }
+      crbsi:      { name: 'IDSA 2009 catheter-related bloodstream infection guideline', href: 'https://www.idsociety.org/practice-guideline/iv-catheter' },
+      dfi:        { name: 'IWGDF/IDSA 2023 diabetes-related foot infection guideline', href: 'https://iwgdfguidelines.org/infection-guideline-2023/' },
+      mould:      { name: 'IDSA 2016 aspergillosis guideline and ECMM 2019 mucormycosis guideline', href: 'https://www.ecmm.info/guidelines/mucormycosis-2019/' }
     },
     infections: [
       { id: 'cdiff', label: 'Clostridioides difficile infection', edition: 'IDSA/SHEA 2021' },
@@ -45,14 +47,14 @@
       { id: 'vom', label: 'Native vertebral osteomyelitis', edition: 'IDSA 2015', cat: 'Bacterial' },
       { id: 'prostatitis', label: 'Prostatitis and epididymitis', edition: 'EAU 2025', cat: 'Bacterial' },
       { id: 'cap', label: 'Community-acquired pneumonia', edition: 'ATS/IDSA 2019', cat: 'Bacterial' },
-      { id: 'crbsi', label: 'Catheter-related bloodstream infection', edition: 'IDSA 2009', cat: 'Bacterial' }
+      { id: 'crbsi', label: 'Catheter-related bloodstream infection', edition: 'IDSA 2009', cat: 'Bacterial' },
+      { id: 'dfi', label: 'Diabetes-related foot infection', edition: 'IWGDF/IDSA 2023', cat: 'Bacterial' },
+      { id: 'mould', label: 'Mould-active antifungal therapy', edition: 'IDSA 2016 + ECMM 2019', cat: 'Fungal' }
     ],
     notCovered: [
-      'Aspiration pneumonia — SPILF 2025, dose table not loaded yet',
+      'Aspiration pneumonia — SPILF 2025, dose table not available openly',
       'Obstetric and gynaecological infection — ACOG 712, dose table not published openly',
-      'Diabetic foot infection — IWGDF/IDSA 2023, dose table not loaded yet',
-      'Cytomegalovirus and other viral regimens — CMV consensus 2025, dose table not loaded yet',
-      'Mould-active antifungal therapy — IDSA 2016 and ECMM 2019, dose table not loaded yet'
+      'Cytomegalovirus and other viral regimens — CMV consensus 2025, full text not retrievable'
     ]
   };
 
@@ -399,6 +401,33 @@
         'Every 12 hours', 'Until the organism is known, then pathogen-directed therapy for 7 to 14 days',
         'Empirical therapy for catheter-related bloodstream infection is vancomycin 15 mg/kg every 12 hours, adjusted to levels, until the organism and its susceptibilities are known. Remove the catheter when it is no longer needed or the infection does not clear.',
         id, { warning: cv.warning + ' Obtain paired blood cultures from the catheter and a peripheral vein before starting.' });
+    }
+
+
+    if (id === 'dfi') {
+      if (p.severity === 'severe') {
+        return R('Piperacillin-tazobactam', 'Dose per the product label; the guideline table names the agent and duration',
+          'Per the label', '2 to 4 weeks for moderate or severe soft tissue infection',
+          'For moderate or severe diabetes-related foot infection the guideline proposes a beta-lactam/beta-lactamase inhibitor such as piperacillin-tazobactam or amoxicillin-clavulanate, or a second or third generation cephalosporin. Add vancomycin, linezolid or daptomycin when MRSA risk factors are present, and a carbapenem when ESBL-producing organisms are suspected. Osteomyelitis with dead bone needs 6 weeks after resection.',
+          id, { warning: 'The guideline table sets the agent and the duration, not a milligram dose: take the dose from the product label. Debridement and offloading are part of the treatment.' });
+      }
+      return R('Cephalexin', 'Dose per the product label; the guideline table names the agent and duration',
+        'Per the label', '1 to 2 weeks for mild soft tissue infection, 10 days after surgical debridement',
+        'Mild diabetes-related foot infection without complicating features is treated with a penicillinase-resistant penicillin such as cloxacillin or a first generation cephalosporin such as cephalexin. Penicillin allergy takes clindamycin, a fluoroquinolone, trimethoprim-sulfamethoxazole or doxycycline; recent antibiotic exposure takes amoxicillin-clavulanate or ampicillin-sulbactam.',
+        id, { warning: 'The guideline table gives the agent and duration only; the milligram dose comes from the product label.' });
+    }
+
+    if (id === 'mould') {
+      if (p.severity === 'severe') {
+        return R('Liposomal amphotericin B', '5 to 10 mg/kg once daily from day one; 10 mg/kg daily for brain involvement, transplant recipients or pre-existing renal compromise',
+          'Once daily', 'Until the infection resolves and immunity recovers; the aspergillosis guideline gives a minimum of 6 to 12 weeks',
+          'Suspected or confirmed mucormycosis is an emergency: urgent surgical debridement with clean margins plus immediate high-dose liposomal amphotericin B. Isavuconazole 3 x 200 mg on days 1 and 2 then 200 mg daily, or posaconazole 2 x 300 mg on day 1 then 300 mg daily, are the alternatives; posaconazole oral suspension is 4 x 200 mg daily.',
+          id, { warning: 'Do not escalate slowly. Debridement is part of the treatment, not an adjunct.' });
+      }
+      return R('Voriconazole', 'Dose per the product label; the guideline names voriconazole as primary treatment',
+        'Twice daily', 'A minimum of 6 to 12 weeks for invasive pulmonary aspergillosis',
+        'Invasive aspergillosis is treated primarily with voriconazole, with isavuconazole or liposomal amphotericin B as alternatives, for a minimum of 6 to 12 weeks depending on the degree of immunosuppression. Therapeutic drug monitoring is recommended for voriconazole.',
+        id, { warning: 'The 2016 guideline summary names the agents and the 6 to 12 week duration but not milligram doses: take those from the product label.' });
     }
 
     if (id === 'pji') {
