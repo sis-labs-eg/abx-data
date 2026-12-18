@@ -1,34 +1,13 @@
 {
-  "version": "1.0",
+  "version": "2.10",
   "updated": "18 Dec 2026",
   "notices": [
     {
-      "id": "2026-12-18-v15",
+      "id": "2026-12-18-v210",
       "date": "18 Dec 2026",
       "kind": "update",
-      "title": "Version 1.5",
-      "body": "New regimens: prosthetic joint infection (IDSA 2013), native vertebral osteomyelitis (IDSA 2015), and prostatitis with epididymitis (EAU 2025). Seven infections remain named as not covered while their dose tables are being verified."
-    },
-    {
-      "id": "2026-12-18-v14",
-      "date": "18 Dec 2026",
-      "kind": "update",
-      "title": "Interface updates without a new install",
-      "body": "The interface can now be replaced from the data repository: the app checks the manifest, verifies the file size and SHA-256, keeps the last working copy, and falls back to the built-in copy if anything fails. Reload UI in the notices screen forces a refresh."
-    },
-    {
-      "id": "2026-12-18-notices",
-      "date": "18 Dec 2026",
-      "kind": "info",
-      "title": "Notices are on",
-      "body": "This screen is where source updates and new versions appear. It is read from the same place as the guidelines, so it can be updated without installing a new build."
-    },
-    {
-      "id": "2026-12-18-v12",
-      "date": "18 Dec 2026",
-      "kind": "update",
-      "title": "Version 1.2",
-      "body": "Fixed release signing key, in-app notices, and source updates without a new install. Five regimens added: candidaemia, PJP, influenza, HSV/VZV encephalitis and febrile neutropenia."
+      "title": "Version 2.10",
+      "body": "Susceptibility safety: every agent starts at ND, any agent marked resistant in any culture is excluded from the regimen, and several cultures are compared together before an agent is offered. Fifty antibiotics are listed, image reading is improved, and the sepsis markers section folds."
     }
   ]
 }
