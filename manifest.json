@@ -1,0 +1,143 @@
+{
+  "version": "1.1.0",
+  "checked": "18 Dec 2026",
+  "manifestUrl": "https://cdn.jsdelivr.net/gh/sis-labs-eg/abx-data@main/manifest.json",
+  "sources": {
+    "cdiff": {
+      "name": "IDSA/SHEA 2021 focused update",
+      "href": "https://www.idsociety.org/practice-guideline/clostridioides-difficile-2021-focused-update"
+    },
+    "hapvap": {
+      "name": "ATS/IDSA 2016",
+      "href": "https://www.idsociety.org/practice-guideline/hap_vap/"
+    },
+    "sepsis": {
+      "name": "SCCM/ESICM 2026 Surviving Sepsis Campaign",
+      "href": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    "cuti": {
+      "name": "IDSA 2025 complicated UTI guideline",
+      "href": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+    },
+    "meningitis": {
+      "name": "WHO 2025 with IDSA 2004",
+      "href": "https://www.ncbi.nlm.nih.gov/books/NBK614844/"
+    },
+    "ie": {
+      "name": "AHA scientific statement, September 2026",
+      "href": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000001466"
+    },
+    "ssti": {
+      "name": "IDSA 2014 skin and soft tissue guideline",
+      "href": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    },
+    "iai": {
+      "name": "IDSA/SIS 2010 with IDSA 2024",
+      "href": "https://www.idsociety.org/practice-guideline/intra-abdominal-infections"
+    },
+    "candidemia": {
+      "name": "IDSA 2016 clinical practice guideline for candidiasis",
+      "href": "https://www.idsociety.org/practice-guideline/candidiasis/"
+    },
+    "pjp": {
+      "name": "NIH/CDC/HIVMA opportunistic infection guidelines, PCP section, updated 27 May 2026",
+      "href": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/pneumocystis-pneumonia"
+    },
+    "influenza": {
+      "name": "IDSA 2018 influenza guideline",
+      "href": "https://www.idsociety.org/practice-guideline/influenza/"
+    },
+    "hsve": {
+      "name": "EAN/ESCMID 2026 encephalitis guideline (CMI 32:1996-2017)",
+      "href": "https://www.clinicalmicrobiologyandinfection.org/article/S1198-743X(26)00123-0/pdf"
+    },
+    "fn": {
+      "name": "IDSA 2010 febrile neutropenia guideline",
+      "href": "https://www.idsociety.org/practice-guideline/neutropenic-patients-with-cancer/"
+    }
+  },
+  "infections": [
+    {
+      "id": "cdiff",
+      "label": "Clostridioides difficile infection",
+      "edition": "IDSA/SHEA 2021"
+    },
+    {
+      "id": "hapvap",
+      "label": "Hospital-acquired or ventilator-associated pneumonia",
+      "edition": "ATS/IDSA 2016"
+    },
+    {
+      "id": "sepsis",
+      "label": "Sepsis and septic shock",
+      "edition": "SCCM/ESICM 2026"
+    },
+    {
+      "id": "cuti",
+      "label": "Complicated urinary tract infection",
+      "edition": "IDSA 2025"
+    },
+    {
+      "id": "meningitis",
+      "label": "Bacterial meningitis",
+      "edition": "WHO 2025 + IDSA 2004"
+    },
+    {
+      "id": "ie",
+      "label": "Infective endocarditis",
+      "edition": "AHA 2026"
+    },
+    {
+      "id": "ssti",
+      "label": "Skin and soft tissue infection",
+      "edition": "IDSA 2014"
+    },
+    {
+      "id": "iai",
+      "label": "Complicated intra-abdominal infection",
+      "edition": "IDSA/SIS 2010",
+      "cat": "Bacterial"
+    },
+    {
+      "id": "candidemia",
+      "label": "Candidaemia and invasive candidiasis",
+      "edition": "IDSA 2016",
+      "cat": "Fungal"
+    },
+    {
+      "id": "pjp",
+      "label": "Pneumocystis pneumonia (PJP)",
+      "edition": "OI guidelines, May 2026",
+      "cat": "Fungal"
+    },
+    {
+      "id": "influenza",
+      "label": "Influenza, severe or hospitalised",
+      "edition": "IDSA 2018",
+      "cat": "Viral"
+    },
+    {
+      "id": "hsve",
+      "label": "HSV or VZV encephalitis",
+      "edition": "EAN/ESCMID 2026",
+      "cat": "Viral"
+    },
+    {
+      "id": "fn",
+      "label": "Febrile neutropenia, high risk",
+      "edition": "IDSA 2010",
+      "cat": "Low immunity"
+    }
+  ],
+  "notCovered": [
+    "Community-acquired pneumonia",
+    "Aspiration pneumonia",
+    "Catheter-related bloodstream infection",
+    "Osteomyelitis and prosthetic joint infection",
+    "Prostatitis and epididymitis",
+    "Obstetric and gynaecological infection",
+    "Diabetic foot infection",
+    "Cytomegalovirus and other viral regimens beyond influenza and herpes encephalitis",
+    "Mould-active antifungal therapy (aspergillosis, mucormycosis)"
+  ]
+}
