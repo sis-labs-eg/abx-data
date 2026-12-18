@@ -71,6 +71,29 @@
   };
   var DATA = BUNDLED;
   var NOTICES = BUNDLED_NOTICES;
+
+  var MDR = [
+    { id: 'prior-org', label: 'Prior organisms and their susceptibilities in the last 12 months', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'abx-3m', label: 'Antibiotic use in the last 3 months', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'local-susc', label: 'Local susceptibility patterns', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'severity', label: 'Severity of illness', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'site', label: 'Site of infection', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'pc-allergy', label: 'Severe penicillin allergy', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'immuno', label: 'Severe immunocompromise', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'renal', label: 'Chronic renal impairment', src: 'IDSA AMR guidance v4.0, 2024' },
+    { id: 'nursing', label: 'Residence in a nursing home or long-term care facility', src: 'Tamma et al., CID 2023' },
+    { id: 'device', label: 'Indwelling device or catheter', src: 'Tamma et al., CID 2023' },
+    { id: 'dialysis', label: 'Chronic dialysis', src: 'Tamma et al., CID 2023' },
+    { id: 'icu', label: 'Intensive care unit admission', src: 'Tamma et al., CID 2023' },
+    { id: 'colonised', label: 'Previous colonisation with a multidrug-resistant organism', src: 'Tamma et al., CID 2023' },
+    { id: 'travel', label: 'Travel to a high-prevalence area', src: 'Tamma et al., CID 2023' },
+    { id: 'hap-ivabx', label: 'Intravenous antibiotics in the previous 90 days', src: 'ATS/IDSA 2016 HAP/VAP' },
+    { id: 'hap-shock', label: 'Septic shock at the time of ventilator-associated pneumonia', src: 'ATS/IDSA 2016 HAP/VAP' },
+    { id: 'hap-ards', label: 'Acute respiratory distress syndrome before ventilator-associated pneumonia', src: 'ATS/IDSA 2016 HAP/VAP' },
+    { id: 'hap-rrt', label: 'Acute renal replacement therapy', src: 'ATS/IDSA 2016 HAP/VAP' },
+    { id: 'hap-5d', label: 'Hospitalisation of 5 days or more before ventilator-associated pneumonia', src: 'ATS/IDSA 2016 HAP/VAP' }
+  ];
+
   var KEY = 'abx.sources.v1';
   var NKEY = 'abx.notices.read.v1';
   var RAW = 'https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/';
@@ -577,7 +600,7 @@
     allergy: 'none', sepsis: false, risk: false, immuno: false,
     selected: [], other: '', severity: 'severe', valve: 'native',
     rtype: 'none', site: 'Blood', organism: 'MSSA', susc: 'unknown', panel: 'Blood Culture Identification', gene: 'none',
-    pjpSev: 'mild', prostType: 'cbp', results: []
+    pjpSev: 'mild', prostType: 'cbp', mdr: [], results: []
   };
 
   var ORGANISMS = ['MSSA', 'MRSA', 'Coagulase-negative staphylococcus', 'E. coli', 'Klebsiella pneumoniae', 'ESBL-producing Enterobacterales', 'Pseudomonas aeruginosa', 'Enterobacter species', 'Enterococcus faecalis', 'Enterococcus faecium', 'Streptococcus pneumoniae', 'Streptococcus species', 'Candida species', 'Other'];
@@ -619,12 +642,17 @@
 
   function renderSources() {
     var host = $('sources');
-    host.innerHTML = DATA.infections.map(function (inf) {
+    var q = ($('srcSearch') && $('srcSearch').value || '').trim().toLowerCase();
+    var list = DATA.infections.filter(function (inf) {
+      if (!q) return true;
+      return (inf.label + ' ' + (inf.edition || '') + ' ' + (inf.cat || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    host.innerHTML = list.length ? list.map(function (inf) {
       var on = state.selected.indexOf(inf.id) >= 0;
       return '<button class="src" type="button" data-id="' + inf.id + '" aria-pressed="' + on + '">' +
         '<span><span class="n">' + esc(inf.label) + '</span><span class="m">' + (inf.cat ? esc(inf.cat) + ' · ' : '') + esc(inf.edition) + '</span></span>' +
         '<span class="box"></span></button>';
-    }).join('');
+    }).join('') : '<p class="empty">No source matches that search.</p>';
     Array.prototype.forEach.call(host.querySelectorAll('.src'), function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-id'), i = state.selected.indexOf(id);
@@ -635,6 +663,102 @@
     $('srcCount').textContent = state.selected.length + ' selected';
     $('fPjp').hidden = state.selected.indexOf('pjp') < 0;
     $('fProst').hidden = state.selected.indexOf('prostatitis') < 0;
+    paintSourceSummary();
+  }
+
+  function shortName(id) {
+    var inf = null;
+    for (var i = 0; i < DATA.infections.length; i++) if (DATA.infections[i].id === id) inf = DATA.infections[i];
+    if (!inf) return id;
+    var s = inf.label;
+    return s.length > 22 ? s.slice(0, 20).replace(/[\s,]+$/, '') + '…' : s;
+  }
+
+  function paintSourceSummary() {
+    var n = state.selected.length;
+    var sum = $('srcSummary'), names = $('srcNames');
+    if (!sum || !names) return;
+    sum.textContent = n === 0 ? 'Choose sources' : n + (n === 1 ? ' source selected' : ' sources selected');
+    names.textContent = n === 0
+      ? 'Tap to choose one or more sources'
+      : state.selected.slice(0, 3).map(shortName).join(' · ') + (n > 3 ? ' +' + (n - 3) : '');
+  }
+
+  var drawerOpen = false;
+  function openDrawer() {
+    var d = $('drawer'), sc = $('scrim');
+    if (!d || drawerOpen) return;
+    drawerOpen = true;
+    d.hidden = false; sc.hidden = false;
+    requestAnimationFrame(function () { d.classList.add('on'); sc.classList.add('on'); });
+    $('srcBtn').setAttribute('aria-expanded', 'true');
+    var done = $('srcDone');
+    if (done && done.focus) done.focus();
+  }
+  function closeDrawer() {
+    var d = $('drawer'), sc = $('scrim');
+    if (!d || !drawerOpen) return;
+    drawerOpen = false;
+    d.classList.remove('on'); sc.classList.remove('on');
+    $('srcBtn').setAttribute('aria-expanded', 'false');
+    setTimeout(function () { d.hidden = true; sc.hidden = true; }, 230);
+  }
+
+  function renderMdr() {
+    var host = $('mdrList');
+    if (!host) return;
+    var q = ($('mdrSearch') && $('mdrSearch').value || '').trim().toLowerCase();
+    var list = MDR.filter(function (m) {
+      if (!q) return true;
+      return (m.label + ' ' + m.src).toLowerCase().indexOf(q) >= 0;
+    });
+    host.innerHTML = list.length ? list.map(function (m) {
+      var on = state.mdr.indexOf(m.id) >= 0;
+      return '<button class="src" type="button" data-mdr="' + m.id + '" aria-pressed="' + on + '">' +
+        '<span><span class="n">' + esc(m.label) + '</span><span class="m">' + esc(m.src) + '</span></span>' +
+        '<span class="box"></span></button>';
+    }).join('') : '<p class="empty">No risk factor matches that search.</p>';
+    Array.prototype.forEach.call(host.querySelectorAll('.src'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-mdr'), i = state.mdr.indexOf(id);
+        if (i >= 0) state.mdr.splice(i, 1); else state.mdr.push(id);
+        renderMdr();
+      });
+    });
+    var high = state.mdr.length > 0;
+    if ($('mdrCount')) $('mdrCount').textContent = state.mdr.length + ' selected';
+    var badge = $('mdrBadge');
+    if (badge) {
+      badge.textContent = high ? 'High' : 'Low';
+      badge.className = 'mdrbadge ' + (high ? 'high' : 'low');
+    }
+    if ($('mdrNames')) {
+      $('mdrNames').textContent = high
+        ? state.mdr.length + (state.mdr.length === 1 ? ' factor selected' : ' factors selected')
+        : 'No risk factor selected';
+    }
+  }
+
+  function wireMdr() {
+    if (!$('mdrToggle')) return;
+    $('mdrToggle').addEventListener('click', function () {
+      var body = $('mdrBody');
+      var open = body.hidden;
+      body.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      $('mdrChev').textContent = open ? 'v' : '>';
+    });
+    $('mdrSearch').addEventListener('input', renderMdr);
+    renderMdr();
+  }
+
+  function wireDrawer() {
+    var btn = $('srcBtn'); if (!btn) return;
+    btn.addEventListener('click', openDrawer);
+    $('scrim').addEventListener('click', closeDrawer);
+    $('srcDone').addEventListener('click', closeDrawer);
+    $('srcSearch').addEventListener('input', renderSources);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
   }
 
   function renderNotCoveredList() {
@@ -684,7 +808,17 @@
     var host = $('results');
     if (!state.results.length) { host.innerHTML = ''; return; }
     var shared = state.sharedNote ? '<div class="note" style="margin-bottom:11px">' + esc(state.sharedNote) + '</div>' : '';
-    host.innerHTML = shared + state.results.map(cardHTML).join('');
+    var mdrBanner = '';
+    if (state.mdr.length) {
+      var names = state.mdr.map(function (id) {
+        for (var i = 0; i < MDR.length; i++) if (MDR[i].id === id) return MDR[i].label;
+        return id;
+      });
+      mdrBanner = '<div class="mdrbanner"><b>High risk for MDR — empiric regimen adjusted</b>' +
+        '<span>Risk factors: ' + esc(names.join('; ')) + '. Escalate cover for the organism and source per the guideline named on each card, and tailor to the patient\'s prior cultures and local susceptibilities.</span>' +
+        '<span class="mdrbanner-src">Risk factors: IDSA AMR guidance v4.0 2024 · Tamma et al., CID 2023 · ATS/IDSA 2016 HAP/VAP</span></div>';
+    }
+    host.innerHTML = shared + mdrBanner + state.results.map(cardHTML).join('');
   }
 
   // ---------- run ----------
@@ -885,6 +1019,8 @@
 
     loadCached();
     paintStamp();
+    wireDrawer();
+    wireMdr();
     renderSources();
     renderNotCoveredList();
     renderCultureFields();
