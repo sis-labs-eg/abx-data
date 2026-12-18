@@ -21,7 +21,9 @@
       influenza:  { name: 'IDSA 2018 influenza guideline', href: 'https://www.idsociety.org/practice-guideline/influenza/' },
       hsve:       { name: 'EAN/ESCMID 2026 encephalitis guideline (CMI 32:1996-2017)', href: 'https://www.clinicalmicrobiologyandinfection.org/article/S1198-743X(26)00123-0/pdf' },
       fn:         { name: 'IDSA 2010 febrile neutropenia guideline', href: 'https://www.idsociety.org/practice-guideline/neutropenic-patients-with-cancer/' },
-      pji:        { name: 'IDSA 2013 prosthetic joint infection guideline', href: 'https://www.idsociety.org/practice-guideline/prosthetic-joint-infection' }
+      pji:        { name: 'IDSA 2013 prosthetic joint infection guideline', href: 'https://www.idsociety.org/practice-guideline/prosthetic-joint-infection' },
+      vom:        { name: 'IDSA 2015 native vertebral osteomyelitis guideline', href: 'https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis' },
+      prostatitis: { name: 'EAU guidelines on urological infections, March 2025', href: 'https://uroweb.org/guidelines/urological-infections' }
     },
     infections: [
       { id: 'cdiff', label: 'Clostridioides difficile infection', edition: 'IDSA/SHEA 2021' },
@@ -37,14 +39,14 @@
       { id: 'influenza', label: 'Influenza, severe or hospitalised', edition: 'IDSA 2018', cat: 'Viral' },
       { id: 'hsve', label: 'HSV or VZV encephalitis', edition: 'EAN/ESCMID 2026', cat: 'Viral' },
       { id: 'fn', label: 'Febrile neutropenia, high risk', edition: 'IDSA 2010', cat: 'Low immunity' },
-      { id: 'pji', label: 'Prosthetic joint infection', edition: 'IDSA 2013', cat: 'Bacterial' }
+      { id: 'pji', label: 'Prosthetic joint infection', edition: 'IDSA 2013', cat: 'Bacterial' },
+      { id: 'vom', label: 'Native vertebral osteomyelitis', edition: 'IDSA 2015', cat: 'Bacterial' },
+      { id: 'prostatitis', label: 'Prostatitis and epididymitis', edition: 'EAU 2025', cat: 'Bacterial' }
     ],
     notCovered: [
       'Community-acquired pneumonia — ATS/IDSA 2019, dose table not loaded yet',
       'Aspiration pneumonia — SPILF 2025, dose table not loaded yet',
       'Catheter-related bloodstream infection — IDSA 2009, dose table not loaded yet',
-      'Native vertebral osteomyelitis — IDSA 2015, dose table not loaded yet',
-      'Prostatitis and epididymitis — EAU 2025, dose table not loaded yet',
       'Obstetric and gynaecological infection — ACOG 712, dose table not loaded yet',
       'Diabetic foot infection — IWGDF/IDSA 2023, dose table not loaded yet',
       'Cytomegalovirus and other viral regimens — CMV consensus 2025, dose table not loaded yet',
@@ -319,6 +321,38 @@
     }
 
 
+
+    if (id === 'vom') {
+      var vv = vanco(weight, crcl);
+      if (p.organism === 'MRSA' || p.organism === 'Coagulase-negative staphylococcus') {
+        return R('Vancomycin', vv.dose + ' (15 to 20 mg/kg)', 'Every 12 hours, consider a loading dose and monitor levels',
+          '6 weeks', 'For oxacillin-resistant staphylococcal vertebral osteomyelitis the guideline recommends vancomycin 15 to 20 mg/kg every 12 hours, with daptomycin 6 to 8 mg/kg every 24 hours or linezolid 600 mg every 12 hours as alternatives.',
+          id, { warning: vv.warning });
+      }
+      return R('Nafcillin or oxacillin', '1.5 to 2 g IV every 4 to 6 hours, or a continuous infusion',
+        'Every 4 to 6 hours', '6 weeks',
+        'For oxacillin-susceptible staphylococcal vertebral osteomyelitis the guideline recommends nafcillin or oxacillin, with vancomycin 15 to 20 mg/kg every 12 hours, daptomycin 6 to 8 mg/kg, linezolid 600 mg or levofloxacin 500 to 750 mg as alternatives. Penicillin G 20 to 24 million units a day covers enterococci.',
+        id, { warning: 'Six weeks is the guideline duration; get tissue or blood cultures before starting and involve spine surgery when there is instability or an abscess.' });
+    }
+
+    if (id === 'prostatitis') {
+      if (p.severity === 'epididymitis') {
+        return R('Ceftriaxone with doxycycline', 'Ceftriaxone 1 g IM or IV as a single dose, then doxycycline 200 mg by mouth once, then 100 mg twice daily',
+          'Single dose, then twice daily', '10 to 14 days',
+          'Sexually active men with acute epididymitis take a single dose of ceftriaxone plus doxycycline. Men who are not sexually active take a single agent: levofloxacin 500 mg once daily, or trimethoprim-sulfamethoxazole 160/800 mg twice daily, for 10 to 14 days.',
+          id);
+      }
+      if (p.severity === 'abp') {
+        return R('Broad-spectrum parenteral therapy', 'A broad-spectrum penicillin, a third-generation cephalosporin or a fluoroquinolone at the high parenteral dose, with or without an aminoglycoside',
+          'Per the chosen agent', '2 to 4 weeks in total, switching to oral once infection markers normalise',
+          'Acute bacterial prostatitis takes high-dose parenteral bactericidal therapy, with an aminoglycoside added for initial therapy if needed, then oral therapy to complete two to four weeks.',
+          id, { warning: 'Drain any prostatic abscess; do not massage the prostate.' });
+      }
+      return R('Fluoroquinolone', 'Optimal oral daily dose of a fluoroquinolone', 'Once daily', '4 to 6 weeks',
+        'Chronic bacterial prostatitis takes a fluoroquinolone for four to six weeks. Doxycycline 100 mg twice daily for 10 days covers Chlamydia, azithromycin 500 mg daily for up to 3 weeks covers Chlamydia, and metronidazole 500 mg three times daily for 14 days covers Trichomonas.',
+        id);
+    }
+
     if (id === 'pji') {
       var vp = vanco(weight, crcl);
       if (p.organism === 'MRSA' || p.organism === 'Coagulase-negative staphylococcus') {
@@ -430,7 +464,7 @@
     allergy: 'none', sepsis: false, risk: false, immuno: false,
     selected: [], other: '', severity: 'severe', valve: 'native',
     rtype: 'none', site: 'Blood', organism: 'MSSA', susc: 'unknown', panel: 'Blood Culture Identification', gene: 'none',
-    pjpSev: 'mild', results: []
+    pjpSev: 'mild', prostType: 'cbp', results: []
   };
 
   var ORGANISMS = ['MSSA', 'MRSA', 'Coagulase-negative staphylococcus', 'E. coli', 'Klebsiella pneumoniae', 'ESBL-producing Enterobacterales', 'Pseudomonas aeruginosa', 'Enterobacter species', 'Enterococcus faecalis', 'Enterococcus faecium', 'Streptococcus pneumoniae', 'Streptococcus species', 'Candida species', 'Other'];
@@ -487,6 +521,7 @@
     });
     $('srcCount').textContent = state.selected.length + ' selected';
     $('fPjp').hidden = state.selected.indexOf('pjp') < 0;
+    $('fProst').hidden = state.selected.indexOf('prostatitis') < 0;
   }
 
   function renderNotCoveredList() {
@@ -579,7 +614,7 @@
     var produced = [];
     ids.forEach(function (id) {
       var inf = DATA.infections.filter(function (x) { return x.id === id; })[0];
-      var p = Object.assign({}, state, { immuno: state.immuno, severity: id === 'pjp' ? (state.pjpSev === 'severe' ? 'pjpsevere' : 'pjp') : state.severity });
+      var p = Object.assign({}, state, { immuno: state.immuno, severity: id === 'pjp' ? (state.pjpSev === 'severe' ? 'pjpsevere' : 'pjp') : (id === 'prostatitis' ? state.prostType : state.severity) });
       var r = null;
       if (state.rtype === 'pcr' && state.gene && state.gene !== 'none') r = pcrResult(p, weight, crcl);
       else if (state.rtype === 'culture' && state.organism) r = definitive(state.organism, state.susc, p, weight, crcl, id) || empiric(id, p, weight, crcl);
@@ -619,8 +654,11 @@
   }
 
   function paintStamp() {
-    $('stamp').textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
-    $('ver').textContent = 'v' + (DATA.version || '1.0.0');
+    var foot = document.getElementById('foot') || document.querySelector('.foot');
+    var text = 'Sources checked ' + (DATA.checked || '18 Dec 2026') + ' · v' + (DATA.version || '1.0.0');
+    if (foot) foot.textContent = text;
+    var st = $('stamp'); if (st) st.textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
+    var vr = $('ver'); if (vr) vr.textContent = 'v' + (DATA.version || '1.0.0');
     $('syncLabel').textContent = DATA.live ? 'Live' : 'Sources';
   }
 
@@ -719,6 +757,7 @@
       $(id).addEventListener('change', function () { readInputs(); renderChips(); });
     });
     $('pjpSev').addEventListener('change', function () { state.pjpSev = this.value; });
+    $('prostType').addEventListener('change', function () { state.prostType = this.value; });
     ['rtype', 'site', 'organism', 'susc', 'panel', 'gene'].forEach(function (id) {
       $(id).addEventListener('change', function () { readInputs(); renderCultureFields(); });
     });
