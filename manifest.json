@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "checked": "18 Dec 2026 · live from abx-data",
+  "version": "1.3.0",
+  "checked": "18 Dec 2026",
   "manifestUrl": "https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/manifest.json",
   "sources": {
     "cdiff": {
@@ -54,6 +54,10 @@
     "fn": {
       "name": "IDSA 2010 febrile neutropenia guideline",
       "href": "https://www.idsociety.org/practice-guideline/neutropenic-patients-with-cancer/"
+    },
+    "pji": {
+      "name": "IDSA 2013 prosthetic joint infection guideline",
+      "href": "https://www.idsociety.org/practice-guideline/prosthetic-joint-infection"
     }
   },
   "infections": [
@@ -127,17 +131,29 @@
       "label": "Febrile neutropenia, high risk",
       "edition": "IDSA 2010",
       "cat": "Low immunity"
+    },
+    {
+      "id": "pji",
+      "label": "Prosthetic joint infection",
+      "edition": "IDSA 2013",
+      "cat": "Bacterial"
     }
   ],
   "notCovered": [
-    "Community-acquired pneumonia",
-    "Aspiration pneumonia",
-    "Catheter-related bloodstream infection",
-    "Osteomyelitis and prosthetic joint infection",
-    "Prostatitis and epididymitis",
-    "Obstetric and gynaecological infection",
-    "Diabetic foot infection",
-    "Cytomegalovirus and other viral regimens beyond influenza and herpes encephalitis",
-    "Mould-active antifungal therapy (aspergillosis, mucormycosis)"
-  ]
+    "Community-acquired pneumonia — ATS/IDSA 2019, dose table not loaded yet",
+    "Aspiration pneumonia — SPILF 2025, dose table not loaded yet",
+    "Catheter-related bloodstream infection — IDSA 2009, dose table not loaded yet",
+    "Native vertebral osteomyelitis — IDSA 2015, dose table not loaded yet",
+    "Prostatitis and epididymitis — EAU 2025, dose table not loaded yet",
+    "Obstetric and gynaecological infection — ACOG 712, dose table not loaded yet",
+    "Diabetic foot infection — IWGDF/IDSA 2023, dose table not loaded yet",
+    "Cytomegalovirus and other viral regimens — CMV consensus 2025, dose table not loaded yet",
+    "Mould-active antifungal therapy — IDSA 2016 and ECMM 2019, dose table not loaded yet"
+  ],
+  "uiVersion": 2,
+  "uiBase": "https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/ui/",
+  "uiSize": 49850,
+  "uiHash": "9a559101e280077e497176d32b3e48804e644fe9229ef208851955631443b33a",
+  "uiCssSize": 9314,
+  "uiCssHash": "79f243053010867d5e22fa7de885009b8de86fdb47f201afc22776f209a62da5"
 }
