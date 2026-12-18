@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "checked": "18 Dec 2026",
   "manifestUrl": "https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/manifest.json",
   "sources": {
@@ -66,6 +66,14 @@
     "prostatitis": {
       "name": "EAU guidelines on urological infections, March 2025",
       "href": "https://uroweb.org/guidelines/urological-infections"
+    },
+    "cap": {
+      "name": "ATS/IDSA 2019 community-acquired pneumonia guideline",
+      "href": "https://www.idsociety.org/practice-guideline/community-acquired-pneumonia-cap-in-adults"
+    },
+    "crbsi": {
+      "name": "IDSA 2009 catheter-related bloodstream infection guideline",
+      "href": "https://www.idsociety.org/practice-guideline/iv-catheter"
     }
   },
   "infections": [
@@ -157,18 +165,28 @@
       "label": "Prostatitis and epididymitis",
       "edition": "EAU 2025",
       "cat": "Bacterial"
+    },
+    {
+      "id": "cap",
+      "label": "Community-acquired pneumonia",
+      "edition": "ATS/IDSA 2019",
+      "cat": "Bacterial"
+    },
+    {
+      "id": "crbsi",
+      "label": "Catheter-related bloodstream infection",
+      "edition": "IDSA 2009",
+      "cat": "Bacterial"
     }
   ],
   "notCovered": [
-    "Community-acquired pneumonia — ATS/IDSA 2019, dose table not loaded yet",
     "Aspiration pneumonia — SPILF 2025, dose table not loaded yet",
-    "Catheter-related bloodstream infection — IDSA 2009, dose table not loaded yet",
-    "Obstetric and gynaecological infection — ACOG 712, dose table not loaded yet",
+    "Obstetric and gynaecological infection — ACOG 712, dose table not published openly",
     "Diabetic foot infection — IWGDF/IDSA 2023, dose table not loaded yet",
     "Cytomegalovirus and other viral regimens — CMV consensus 2025, dose table not loaded yet",
     "Mould-active antifungal therapy — IDSA 2016 and ECMM 2019, dose table not loaded yet"
   ],
-  "uiVersion": 3,
-  "uiSize": 53571,
-  "uiHash": "316ecfdd0d9a943f17123172ca84a37135cac0d82cdc80738f2ab5ef86d1f750"
+  "uiVersion": 4,
+  "uiSize": 58273,
+  "uiHash": "620d1d76a348a07af57f48edc11554b9f25c43eee09b02e90397fb77694c7ddb"
 }
