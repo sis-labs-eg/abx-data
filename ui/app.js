@@ -726,7 +726,8 @@
       });
     });
     var high = state.mdr.length > 0;
-    if ($('mdrCount')) $('mdrCount').textContent = state.mdr.length + ' selected';
+    if ($('mdrCount')) $('mdrCount').textContent = high ? 'High risk' : 'Low risk';
+    if ($('mdrSummary')) $('mdrSummary').textContent = high ? 'High risk for MDR' : 'Low risk';
     var badge = $('mdrBadge');
     if (badge) {
       badge.textContent = high ? 'High' : 'Low';
@@ -740,16 +741,28 @@
   }
 
   function wireMdr() {
-    if (!$('mdrToggle')) return;
-    $('mdrToggle').addEventListener('click', function () {
-      var body = $('mdrBody');
-      var open = body.hidden;
-      body.hidden = !open;
-      this.setAttribute('aria-expanded', open ? 'true' : 'false');
-      $('mdrChev').textContent = open ? 'v' : '>';
+    if (!$('mdrBtn')) return;
+    $('mdrBtn').addEventListener('click', function () {
+      var d = $('mdrDrawer'), sc = $('scrim');
+      d.hidden = false; sc.hidden = false;
+      requestAnimationFrame(function () { d.classList.add('on'); sc.classList.add('on'); });
+      this.setAttribute('aria-expanded', 'true');
+      mdrOpen = true;
     });
+    $('mdrDone').addEventListener('click', closeMdr);
+    $('scrim').addEventListener('click', function () { if (mdrOpen) closeMdr(); });
     $('mdrSearch').addEventListener('input', renderMdr);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mdrOpen) closeMdr(); });
     renderMdr();
+  }
+
+  var mdrOpen = false;
+  function closeMdr() {
+    var d = $('mdrDrawer'), sc = $('scrim');
+    d.classList.remove('on'); sc.classList.remove('on');
+    $('mdrBtn').setAttribute('aria-expanded', 'false');
+    setTimeout(function () { d.hidden = true; sc.hidden = true; }, 230);
+    mdrOpen = false;
   }
 
   function wireDrawer() {
@@ -762,9 +775,9 @@
   }
 
   function renderNotCoveredList() {
-    $('notCovered').innerHTML = DATA.notCovered.map(function (n) {
-      return '<div class="ncrow"><span>' + esc(n) + '</span><span>Not covered, review source</span></div>';
-    }).join('');
+    var host = $('notCovered');
+    if (!host) return;
+    host.innerHTML = '';
   }
 
   function renderCultureFields() {
@@ -901,9 +914,8 @@
   }
 
   function paintStamp() {
-    var foot = document.getElementById('foot') || document.querySelector('.foot');
-    var text = 'Sources checked ' + (DATA.checked || '18 Dec 2026') + ' · v' + (DATA.version || '1.0.0');
-    if (foot) foot.textContent = text;
+    var foot = document.getElementById('foot');
+    if (foot) foot.textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
     var st = $('stamp'); if (st) st.textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
     var vr = $('ver'); if (vr) vr.textContent = 'v' + (DATA.version || '1.0.0');
     $('syncLabel').textContent = DATA.live ? 'Live' : 'Sources';
@@ -994,6 +1006,100 @@
   }
 
   // ---------- boot ----------
+
+  // ---------- contact ----------
+  var CONTACT_TO = 'sis.support.eg@gmail.com';
+  function contactEndpoint() { return (DATA && DATA.contactEndpoint) || ''; }
+
+  function contactBody() {
+    var name = ($('cName').value || '').trim();
+    var email = ($('cEmail').value || '').trim();
+    var msg = ($('cMsg').value || '').trim();
+    var ver = (DATA.version || '1.0.0');
+    var dev = navigator.userAgent || 'unknown device';
+    return {
+      name: name, email: email, message: msg,
+      subject: '[Antibiotic of Choice] ' + (msg.split('\n')[0].slice(0, 70) || 'Message from the app'),
+      details: 'App version ' + ver + '\nDevice: ' + dev
+    };
+  }
+
+  function contactText() {
+    var b = contactBody();
+    return b.subject + '\n\nFrom: ' + b.name + ' <' + b.email + '>\n' + b.details + '\n\n' + b.message;
+  }
+
+  function setContactStatus(text, kind) {
+    var el = $('contactStatus');
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'contact-status ' + (kind || '');
+  }
+
+  function openContact() {
+    $('contactScrim').hidden = false; $('contactSheet').hidden = false;
+    requestAnimationFrame(function () {
+      $('contactScrim').classList.add('on'); $('contactSheet').classList.add('on');
+    });
+  }
+  function closeContact() {
+    $('contactScrim').classList.remove('on'); $('contactSheet').classList.remove('on');
+    setTimeout(function () { $('contactScrim').hidden = true; $('contactSheet').hidden = true; }, 220);
+  }
+
+  function sendContact() {
+    var b = contactBody();
+    if (!b.name || !b.email || !b.message) {
+      setContactStatus('Add your name, an email for the reply, and a message.', 'bad');
+      return;
+    }
+    var endpoint = contactEndpoint();
+    $('contactFallback').hidden = true;
+    if (!endpoint) {
+      setContactStatus('The message was not sent. Copy it or open it in your mail app, both go to ' + CONTACT_TO + '.', 'bad');
+      $('contactFallback').hidden = false;
+      return;
+    }
+    setContactStatus('Sending…', '');
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ subject: b.subject, name: b.name, email: b.email, message: b.message + '\n\n' + b.details })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      setContactStatus('Message sent. A reply comes to ' + b.email + '.', 'ok');
+      $('cMsg').value = '';
+    }).catch(function () {
+      setContactStatus('The message was not sent. Copy it or open it in your mail app, both go to ' + CONTACT_TO + '.', 'bad');
+      $('contactFallback').hidden = false;
+    });
+  }
+
+  function wireContact() {
+    if (!$('contactBtn')) return;
+    $('contactBtn').addEventListener('click', openContact);
+    $('contactClose').addEventListener('click', closeContact);
+    $('contactScrim').addEventListener('click', closeContact);
+    $('contactSend').addEventListener('click', sendContact);
+    $('contactCopy').addEventListener('click', function () {
+      var text = contactText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          setContactStatus('Message copied. Paste it into any mail to ' + CONTACT_TO + '.', 'ok');
+        }).catch(function () {
+          setContactStatus('Could not copy. Select the text and copy it by hand.', 'bad');
+        });
+      } else {
+        setContactStatus('Could not copy. Select the text and copy it by hand.', 'bad');
+      }
+    });
+    $('contactMail').addEventListener('click', function () {
+      var b = contactBody();
+      location.href = 'mailto:' + CONTACT_TO + '?subject=' + encodeURIComponent(b.subject) +
+        '&body=' + encodeURIComponent(b.message + '\n\n' + b.details + '\nFrom: ' + b.name + ' <' + b.email + '>');
+    });
+  }
+
   function boot() {
     $('site').innerHTML = SITES.map(function (s) { return '<option>' + s + '</option>'; }).join('');
     $('organism').innerHTML = ORGANISMS.map(function (o) { return '<option>' + o + '</option>'; }).join('');
@@ -1021,6 +1127,7 @@
     paintStamp();
     wireDrawer();
     wireMdr();
+    wireContact();
     renderSources();
     renderNotCoveredList();
     renderCultureFields();
