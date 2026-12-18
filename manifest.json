@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "checked": "18 Dec 2026",
   "manifestUrl": "https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/manifest.json",
   "sources": {
@@ -74,6 +74,14 @@
     "crbsi": {
       "name": "IDSA 2009 catheter-related bloodstream infection guideline",
       "href": "https://www.idsociety.org/practice-guideline/iv-catheter"
+    },
+    "dfi": {
+      "name": "IWGDF/IDSA 2023 diabetes-related foot infection guideline",
+      "href": "https://iwgdfguidelines.org/infection-guideline-2023/"
+    },
+    "mould": {
+      "name": "IDSA 2016 aspergillosis guideline and ECMM 2019 mucormycosis guideline",
+      "href": "https://www.ecmm.info/guidelines/mucormycosis-2019/"
     }
   },
   "infections": [
@@ -177,16 +185,26 @@
       "label": "Catheter-related bloodstream infection",
       "edition": "IDSA 2009",
       "cat": "Bacterial"
+    },
+    {
+      "id": "dfi",
+      "label": "Diabetes-related foot infection",
+      "edition": "IWGDF/IDSA 2023",
+      "cat": "Bacterial"
+    },
+    {
+      "id": "mould",
+      "label": "Mould-active antifungal therapy",
+      "edition": "IDSA 2016 + ECMM 2019",
+      "cat": "Fungal"
     }
   ],
   "notCovered": [
-    "Aspiration pneumonia — SPILF 2025, dose table not loaded yet",
+    "Aspiration pneumonia — SPILF 2025, dose table not available openly",
     "Obstetric and gynaecological infection — ACOG 712, dose table not published openly",
-    "Diabetic foot infection — IWGDF/IDSA 2023, dose table not loaded yet",
-    "Cytomegalovirus and other viral regimens — CMV consensus 2025, dose table not loaded yet",
-    "Mould-active antifungal therapy — IDSA 2016 and ECMM 2019, dose table not loaded yet"
+    "Cytomegalovirus and other viral regimens — CMV consensus 2025, full text not retrievable"
   ],
-  "uiVersion": 4,
-  "uiSize": 58273,
-  "uiHash": "620d1d76a348a07af57f48edc11554b9f25c43eee09b02e90397fb77694c7ddb"
+  "uiVersion": 5,
+  "uiSize": 61808,
+  "uiHash": "e63c6b6e89ac700ff8ea013bb215de6f25ce764feae05dae13f53951c151025f"
 }
