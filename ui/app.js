@@ -600,7 +600,7 @@
     allergy: 'none', sepsis: false, risk: false, immuno: false,
     selected: [], other: '', severity: 'severe', valve: 'native',
     rtype: 'none', site: 'Blood', organism: 'MSSA', susc: 'unknown', panel: 'Blood Culture Identification', gene: 'none',
-    pjpSev: 'mild', prostType: 'cbp', mdr: [], panel: 'bcid2', mrsa: 'nd', susc: {}, genes: [], results: []
+    pjpSev: 'mild', prostType: 'cbp', mdr: [], panel: 'bcid2', mrsa: 'nd', susc: {}, genes: [], markers: {}, mode: 'start', results: []
   };
 
   var ORGANISMS = ['MSSA', 'MRSA', 'Coagulase-negative staphylococcus', 'E. coli', 'Klebsiella pneumoniae', 'ESBL-producing Enterobacterales', 'Pseudomonas aeruginosa', 'Enterobacter species', 'Enterococcus faecalis', 'Enterococcus faecium', 'Streptococcus pneumoniae', 'Streptococcus species', 'Candida species', 'Other'];
@@ -894,6 +894,7 @@
       b.addEventListener('click', function () {
         state.susc[b.getAttribute('data-anti')] = b.getAttribute('data-val');
         renderSuscGrid();
+        if (typeof renderDecision === 'function') renderDecision();
       });
     });
   }
@@ -911,6 +912,7 @@
         var id = b.getAttribute('data-gene'), i = state.genes.indexOf(id);
         if (i >= 0) state.genes.splice(i, 1); else state.genes.push(id);
         renderGeneGrid();
+        if (typeof renderDecision === 'function') renderDecision();
       });
     });
   }
@@ -988,6 +990,7 @@
       if (anti) { state.susc[anti] = r.value.toLowerCase(); applied++; }
     });
     renderSuscGrid(); renderGeneGrid();
+    if (typeof renderDecision === 'function') renderDecision();
     setUploadStatus(applied + ' confirmed field' + (applied === 1 ? '' : 's') + ' applied to the form.', 'ok');
   }
 
@@ -1054,6 +1057,179 @@
     if (panelEl) panelEl.addEventListener('change', function () { state.panel = this.value; renderCultureFields(); });
     $('mrsa').addEventListener('change', function () { state.mrsa = this.value; });
     renderSuscGrid(); renderGeneGrid();
+  }
+
+  // ---------- sepsis markers ----------
+  var MARKERS = [
+    { id: 'wbc', label: 'White cell count', unit: '10^9/L' },
+    { id: 'crp', label: 'C-reactive protein', unit: 'mg/L' },
+    { id: 'pct', label: 'Procalcitonin', unit: 'ng/mL' }
+  ];
+
+  function markerRows(id) {
+    if (!state.markers[id]) state.markers[id] = [];
+    return state.markers[id];
+  }
+
+  function markerDelta(id) {
+    var rows = markerRows(id).filter(function (r) { return r.value !== '' && !isNaN(parseFloat(r.value)); });
+    if (rows.length < 2) return null;
+    var a = parseFloat(rows[0].value), b = parseFloat(rows[rows.length - 1].value);
+    var abs = b - a;
+    var pct = a === 0 ? null : (abs / a) * 100;
+    var dir = abs > 0 ? 'rising' : (abs < 0 ? 'falling' : 'unchanged');
+    return { from: a, to: b, abs: abs, pct: pct, dir: dir, n: rows.length };
+  }
+
+  function sparkline(id) {
+    var rows = markerRows(id).filter(function (r) { return r.value !== '' && !isNaN(parseFloat(r.value)); });
+    if (rows.length < 2) return '';
+    var vals = rows.map(function (r) { return parseFloat(r.value); });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var span = max - min || 1;
+    var w = 260, h = 46, step = rows.length > 1 ? w / (rows.length - 1) : w;
+    var pts = vals.map(function (v, i) {
+      var x = i * step;
+      var y = h - ((v - min) / span) * (h - 8) - 4;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' +
+      '<polyline points="' + pts + '" fill="none" stroke="#12696A" stroke-width="2.5" stroke-linecap="round"/></svg>';
+  }
+
+  function renderMarkers() {
+    var host = $('markersHost');
+    if (!host) return;
+    host.innerHTML = MARKERS.map(function (m) {
+      var rows = markerRows(m.id);
+      var d = markerDelta(m.id);
+      var deltaText = d
+        ? 'Change ' + (d.abs > 0 ? '+' : '') + d.abs.toFixed(2) + ' ' + m.unit +
+          (d.pct === null ? '' : ' (' + (d.pct > 0 ? '+' : '') + d.pct.toFixed(0) + '%)') +
+          ' · ' + d.dir
+        : (rows.length === 1 ? 'One reading so far, no trend yet' : 'No readings yet');
+      var body = rows.map(function (r, i) {
+        return '<div class="mrow"><input class="mdate" type="date" data-m="' + m.id + '" data-i="' + i + '" value="' + esc(r.date || '') + '">' +
+          '<input class="mval" type="number" step="any" inputmode="decimal" data-m="' + m.id + '" data-i="' + i + '" value="' + esc(r.value || '') + '" placeholder="value">' +
+          '<span class="munit">' + esc(m.unit) + '</span>' +
+          '<button class="mdel" type="button" data-m="' + m.id + '" data-i="' + i + '">x</button></div>';
+      }).join('');
+      return '<div class="marker"><div class="markerhead"><b>' + esc(m.label) + '</b><span class="munit">' + esc(m.unit) + '</span></div>' +
+        body + '<button class="ghost small" type="button" data-add="' + m.id + '">Add reading</button>' +
+        sparkline(m.id) + '<p class="mdelta">' + esc(deltaText) + '</p></div>';
+    }).join('') + '<p class="note">Trend is the direction between the first and last reading. No cut-off or decision rule for these markers is loaded in this app, so none is shown.</p>';
+
+    Array.prototype.forEach.call(host.querySelectorAll('.mval, .mdate'), function (el) {
+      el.addEventListener('change', function () {
+        var id = el.getAttribute('data-m'), i = parseInt(el.getAttribute('data-i'), 10);
+        var row = markerRows(id)[i];
+        if (el.classList.contains('mval')) row.value = el.value; else row.date = el.value;
+        renderMarkers();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-add]'), function (b) {
+      b.addEventListener('click', function () {
+        markerRows(b.getAttribute('data-add')).push({ date: '', value: '' });
+        renderMarkers();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('.mdel'), function (b) {
+      b.addEventListener('click', function () {
+        markerRows(b.getAttribute('data-m')).splice(parseInt(b.getAttribute('data-i'), 10), 1);
+        renderMarkers();
+      });
+    });
+  }
+
+  // ---------- start vs modify ----------
+  function setMode(mode) {
+    state.mode = mode;
+    var segs = document.querySelectorAll('#modeGate .seg');
+    Array.prototype.forEach.call(segs, function (s) {
+      s.classList.toggle('on', s.getAttribute('data-mode') === mode);
+    });
+    $('modifyBlock').hidden = mode !== 'modify';
+  }
+
+  function decisionCard() {
+    if (state.mode !== 'modify') return null;
+    var lines = [];
+    var current = ($('currentAgents').value || '').trim();
+    if (!current) {
+      lines.push({ kind: 'info', text: 'Enter the agents the patient is on now to get a decision.', src: '' });
+      return { decision: 'Waiting for the current regimen', lines: lines };
+    }
+    var cultureBased = $('wasCulture').value === 'yes';
+    var genes = state.genes || [];
+    var confirmed = extractRows.filter(function (r) { return r.confirmed; });
+    var res = [];
+
+    if (!cultureBased) {
+      res.push({ kind: 'change', text: 'The current choice was empirical. A culture or susceptibility result is what lets the app narrow or change it, so take one before changing the agent.', src: 'IDSA AMR guidance v4.0, 2024: prior organisms and their susceptibilities drive the choice' });
+    }
+    if (genes.length) {
+      res.push({ kind: 'escalate', text: 'A resistance gene is recorded (' + genes.join(', ') + '), so cover for it or confirm the agent is active against it.', src: 'Resistance gene detected on the molecular panel' });
+    }
+    if (state.mdr && state.mdr.length) {
+      res.push({ kind: 'escalate', text: 'MDR risk factors are selected, so the empirical choice needs to cover them until susceptibilities are back.', src: 'IDSA AMR guidance v4.0, 2024 / Tamma et al., CID 2023' });
+    }
+    var resistant = Object.keys(state.susc || {}).filter(function (a) { return state.susc[a] === 'r'; });
+    var susceptible = Object.keys(state.susc || {}).filter(function (a) { return state.susc[a] === 's'; });
+    if (resistant.length) {
+      var onResistant = resistant.filter(function (a) { return current.toLowerCase().indexOf(a.toLowerCase().split('-')[0]) >= 0; });
+      if (onResistant.length) {
+        res.push({ kind: 'change', text: 'The patient is on ' + onResistant.join(', ') + ' and the isolate is resistant to it. Change to an agent the isolate is susceptible to.', src: 'Susceptibility result entered in Cultures' });
+      }
+    }
+    if (susceptible.length) {
+      res.push({ kind: 'de-escalate', text: 'The isolate is susceptible to ' + susceptible.slice(0, 4).join(', ') + '. Narrowing to the smallest active agent is the guideline direction once susceptibilities are known.', src: 'IDSA AMR guidance v4.0, 2024' });
+    }
+    if (!res.length) {
+      res.push({ kind: 'continue', text: 'Nothing in the entered data argues for a change. Continue the current regimen and reassess against the source and the trend.', src: 'No conflicting result recorded in this app' });
+    }
+    var order = { escalate: 0, change: 1, 'de-escalate': 2, continue: 3 };
+    res.sort(function (a, b) { return order[a.kind] - order[b.kind]; });
+    return { decision: decisionLabel(res[0].kind), lines: res };
+  }
+
+  function decisionLabel(kind) {
+    if (kind === 'change') return 'Change the agent';
+    if (kind === 'escalate') return 'Escalate cover';
+    if (kind === 'de-escalate') return 'De-escalate';
+    if (kind === 'continue') return 'Continue';
+    if (kind === 'stop') return 'Stop';
+    return 'Review';
+  }
+
+  function renderDecision() {
+    var host = $('decisionHost');
+    if (!host) return;
+    var d = decisionCard();
+    if (!d) { host.innerHTML = ''; return; }
+    host.innerHTML = '<div class="decision"><p class="dl">Decision</p><p class="dv">' + esc(d.decision) + '</p>' +
+      d.lines.map(function (l) {
+        return '<div class="dline"><span class="dk ' + esc(l.kind) + '">' + esc(decisionLabel(l.kind)) + '</span>' +
+          '<span class="dt">' + esc(l.text) + '</span>' +
+          (l.src ? '<span class="ds">' + esc(l.src) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+  }
+
+  function wireMarkersGate() {
+    var segs = document.querySelectorAll('#modeGate .seg');
+    Array.prototype.forEach.call(segs, function (s) {
+      s.addEventListener('click', function () {
+        setMode(s.getAttribute('data-mode'));
+        renderDecision();
+      });
+    });
+    ['currentAgents', 'wasCulture', 'currentStart'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('input', renderDecision);
+      if (el && el.tagName === 'SELECT') el.addEventListener('change', renderDecision);
+    });
+    setMode(state.mode || 'start');
+    renderMarkers();
+    renderDecision();
   }
 
   function cardHTML(r, index) {
@@ -1393,6 +1569,7 @@
     wireMdr();
     wireContact();
     wireCultures();
+    wireMarkersGate();
     renderSources();
     renderNotCoveredList();
     renderCultureFields();
