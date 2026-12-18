@@ -27,7 +27,10 @@
       cap:        { name: 'ATS/IDSA 2019 community-acquired pneumonia guideline', href: 'https://www.idsociety.org/practice-guideline/community-acquired-pneumonia-cap-in-adults' },
       crbsi:      { name: 'IDSA 2009 catheter-related bloodstream infection guideline', href: 'https://www.idsociety.org/practice-guideline/iv-catheter' },
       dfi:        { name: 'IWGDF/IDSA 2023 diabetes-related foot infection guideline', href: 'https://iwgdfguidelines.org/infection-guideline-2023/' },
-      mould:      { name: 'IDSA 2016 aspergillosis guideline and ECMM 2019 mucormycosis guideline', href: 'https://www.ecmm.info/guidelines/mucormycosis-2019/' }
+      mould:      { name: 'IDSA 2016 aspergillosis guideline and ECMM 2019 mucormycosis guideline', href: 'https://www.ecmm.info/guidelines/mucormycosis-2019/' },
+      aspiration: { name: 'SPILF 2025 aspiration pneumonia guideline', href: 'https://doi.org/10.1016/j.idnow.2025.105081' },
+      obstetric:  { name: 'SOMANZ 2023 sepsis in pregnancy guideline', href: 'https://somanz.org/guidelines' },
+      cmv:        { name: 'ECIL-7 2017 cytomegalovirus guideline', href: 'https://ecil-leukaemia.com/en/resources/publications' }
     },
     infections: [
       { id: 'cdiff', label: 'Clostridioides difficile infection', edition: 'IDSA/SHEA 2021' },
@@ -49,13 +52,12 @@
       { id: 'cap', label: 'Community-acquired pneumonia', edition: 'ATS/IDSA 2019', cat: 'Bacterial' },
       { id: 'crbsi', label: 'Catheter-related bloodstream infection', edition: 'IDSA 2009', cat: 'Bacterial' },
       { id: 'dfi', label: 'Diabetes-related foot infection', edition: 'IWGDF/IDSA 2023', cat: 'Bacterial' },
-      { id: 'mould', label: 'Mould-active antifungal therapy', edition: 'IDSA 2016 + ECMM 2019', cat: 'Fungal' }
+      { id: 'mould', label: 'Mould-active antifungal therapy', edition: 'IDSA 2016 + ECMM 2019', cat: 'Fungal' },
+      { id: 'aspiration', label: 'Aspiration pneumonia', edition: 'SPILF 2025', cat: 'Bacterial' },
+      { id: 'obstetric', label: 'Sepsis in pregnancy', edition: 'SOMANZ 2023', cat: 'Bacterial' },
+      { id: 'cmv', label: 'Cytomegalovirus', edition: 'ECIL-7 2017', cat: 'Viral' }
     ],
-    notCovered: [
-      'Aspiration pneumonia — SPILF 2025, dose table not available openly',
-      'Obstetric and gynaecological infection — ACOG 712, dose table not published openly',
-      'Cytomegalovirus and other viral regimens — CMV consensus 2025, full text not retrievable'
-    ]
+    notCovered: []
   };
 
   var BUNDLED_NOTICES = {
@@ -428,6 +430,40 @@
         'Twice daily', 'A minimum of 6 to 12 weeks for invasive pulmonary aspergillosis',
         'Invasive aspergillosis is treated primarily with voriconazole, with isavuconazole or liposomal amphotericin B as alternatives, for a minimum of 6 to 12 weeks depending on the degree of immunosuppression. Therapeutic drug monitoring is recommended for voriconazole.',
         id, { warning: 'The 2016 guideline summary names the agents and the 6 to 12 week duration but not milligram doses: take those from the product label.' });
+    }
+
+
+    if (id === 'aspiration') {
+      return R('Amoxicillin-clavulanate', '1 g of amoxicillin (as 1 g/125 mg) every 8 hours by mouth, or intravenously if severe',
+        'Every 8 hours', '5 days when the clinical course is favourable',
+        'The first-line treatment for aspiration pneumonia is amoxicillin-clavulanate. When penicillin allergy or no oral or intravenous route rules it out, ceftriaxone 1 g subcutaneously once daily. True severe beta-lactam allergy takes co-trimoxazole 800/160 mg every 8 hours. If treatment fails at 72 hours, piperacillin-tazobactam 4 g/500 mg every 8 hours.',
+        id, { warning: 'Renal dosing: creatinine clearance 10 to 30 ml/min gives a 1 g loading dose then 0.5 g every 8 hours; below 10 ml/min, 1 g then 0.5 g every 24 hours. Anaerobic cover is only added for empyema or abscess.' });
+    }
+
+    if (id === 'obstetric') {
+      if (p.setting === 'inpatient' || p.severity === 'severe') {
+        return R('Piperacillin-tazobactam', '4 g/500 mg intravenously every 8 hours, with an aminoglycoside such as gentamicin 4 to 7 mg/kg as a first dose when Gram-negative cover is needed',
+          'Every 8 hours', 'Guided by the source and clinical response; review at 48 to 72 hours',
+          'For hospital-acquired sepsis in pregnancy the guideline gives piperacillin-tazobactam 4 g/500 mg every 8 hours, adding a first dose of gentamicin 4 to 7 mg/kg when local resistance patterns allow. Penicillin hypersensitivity takes ciprofloxacin 400 mg every 8 hours plus vancomycin 25 to 30 mg/kg as a loading dose.',
+          id, { warning: 'Deliver the baby and control the source alongside antibiotics. Seek local specialist advice early.' });
+      }
+      return R('Amoxicillin with gentamicin and metronidazole', 'Amoxicillin or ampicillin 2 g intravenously every 6 hours, plus gentamicin 4 to 7 mg/kg as a first dose, plus metronidazole 500 mg intravenously every 12 hours',
+        'Every 6 hours', 'Guided by the source and clinical response; review at 48 to 72 hours',
+        'For community-acquired sepsis in pregnancy with no apparent source the guideline gives amoxicillin or ampicillin 2 g every 6 hours plus a first dose of gentamicin 4 to 7 mg/kg plus metronidazole 500 mg every 12 hours. Add vancomycin 25 to 30 mg/kg loading when MRSA is a risk, and clindamycin 600 mg every 8 hours when Group A streptococcal sepsis is suspected. Penicillin hypersensitivity takes clindamycin 600 mg every 8 hours with gentamicin, or cefazolin 2 g every 6 hours with gentamicin and metronidazole.',
+        id, { warning: 'Gentamicin needs level monitoring if repeated doses are given. Source control, including delivery, is part of the treatment.' });
+    }
+
+    if (id === 'cmv') {
+      if (p.severity === 'severe') {
+        return R('Ganciclovir', '5 mg/kg intravenously twice daily for at least two weeks, then 5 to 6 mg/kg once daily as maintenance',
+          'Twice daily', 'At least 2 weeks of induction, then maintenance guided by viral load and immunity',
+          'For CMV disease in the immunocompromised the guideline gives intravenous ganciclovir 5 mg/kg twice daily for at least two weeks, with maintenance at 5 to 6 mg/kg daily; valganciclovir 900 mg twice daily is the oral alternative for at least two weeks. Foscarnet 60 mg/kg twice daily for at least two weeks, then 90 mg/kg daily, is used for resistant disease or when ganciclovir cannot be given.',
+          id, { warning: 'Both agents are myelosuppressive or nephrotoxic: monitor counts and renal function. Combination foscarnet with ganciclovir is not recommended.' });
+      }
+      return R('Valganciclovir', '900 mg by mouth twice daily for at least two weeks',
+        'Twice daily', 'At least 2 weeks, then maintenance guided by viral load',
+        'Pre-emptive or mild CMV disease in the immunocompromised is treated with valganciclovir 900 mg twice daily for at least two weeks, or intravenous ganciclovir 5 mg/kg twice daily. Foscarnet 60 mg/kg twice daily is the alternative when ganciclovir cannot be used.',
+        id);
     }
 
     if (id === 'pji') {
