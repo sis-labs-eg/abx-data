@@ -609,7 +609,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -621,7 +621,7 @@
    },
    "moa": "AVYCAZ is an antibacterial drug [ see Clinical Pharmacology ( 12.4 ) ].",
    "spectrum": "AVYCAZ is a combination of ceftazidime, a cephalosporin, and avibactam, a beta-lactamase inhibitor, indicated for the treatment of the following infections caused by designated susceptible Gram-negative microorganisms in adult and pediatric patients (at least 31 weeks gestational age): Complicated Intra-abdominal Infections (cIAI), used in combination with metronidazole ( 1.1 ) Complicated Urinary Tract Infections (cUTI), including Pyelonephritis ( 1.2 ) Hospital-acquired Bacterial Pneumonia and Ventilator-associated Bacterial Pneumonia (HABP/VABP) ( 1.3 ) To reduce the development of drug-resistant bacteria and maintain the effectiveness of AVYCAZ and other antibacterial drugs, AVYCAZ should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.",
-   "admin": "See Full Prescribing Information for instructions for constituting supplied dry powder and subsequent required dilution.",
+   "admin": "",
    "renal": "of AVYCAZ in Adult Patients with Creatinine Clearance (CrCl) greater than 50 mL/min ( 2.1 ) Infection Dose Frequency Infusion Time cIAI * , cUTI including Pyelonephritis, and HABP/VABP AVYCAZ 2.5 grams (ceftazidime 2 grams and avibactam 0.5 grams) Every 8 hours 2 hours * Used in conjunction with metronidazole 0.5 g intravenously every 8 hours in adult cIAI patients Dosage of AVYCAZ in Pediatric Patients aged 2 years to less than 18 years with Estimated Glomerular Filtration Rate (eGFR) greater than 50 mL/min/1.73 m 2 and in Pediatric Patients less than 2 years of age without Renal Impairment ( 2.2 ) Infection Age Range Dose Infusion Time/ Frequency cIAI * , cUTI including Pyelonephritis, HABP/VABP 2 years to less than 18 years AVYCAZ 62.5 mg/kg to a maximum of 2.5 grams (ceftazidime 50 mg/kg and avibactam 12.5 mg/kg to a maximum dose of ceftazidime 2 grams and avibactam 0.5 grams) 2…",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the 1809 patients treated with AVYCAZ in the Phase 2 and Phase 3 clinical trials 621 (34.5%) were 65 years of age and older, including 302 (16.7 %) patients 75 years of age and older.",
@@ -629,7 +629,29 @@
    "side": "The following adverse reactions are discussed in greater detail in the Warnings and Precautions section: Hypersensitivity Reactions [ see Warnings and Precautions ( 5.2 ) ] Clostridi oid e s difficile -Associated Diarrhea [ see Warnings and Precautions ( 5.3 ) ] Central Nervous System Reactions [ see Warnings and Precautions ( 5.4 ) ] Adult Patients : The most common adverse reactions in cIAI (≥ 5%, when used with metronidazole) patients are diarrhea, nausea and vomiting.",
    "contra": "AVYCAZ is contraindicated in patients with known serious hypersensitivity to the components of AVYCAZ (ceftazidime and avibactam), avibactam containing products, or other members of the cephalosporin class [see Warnings and Precautions ( 5.2 )] .",
    "interact": "Probenecid In vitro , avibactam is a substrate of OAT1 and OAT3 transporters which might contribute to the active uptake from the blood compartment, and thereby its excretion. As a potent OAT inhibitor, probenecid inhibits OAT uptake of avibactam by 56% to 70% in vitro and, therefore, has the potential to decrease the elimination of avibactam when co-administered.",
-   "pregnancy": "Risk Summary There are no adequate and well-controlled studies of AVYCAZ, ceftazidime, or avibactam in pregnant women."
+   "pregnancy": "Risk Summary There are no adequate and well-controlled studies of AVYCAZ, ceftazidime, or avibactam in pregnant women.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Constitute the powder with 10 mL of sterile water for injection, 0.9% sodium chloride injection, 5% dextrose injection, combinations of dextrose and sodium chloride containing up to 2.5% dextrose and 0.45% sodium chloride, or lactated Ringer's injection; mix gently until completely dissolved.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation of the Solution for Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "After constitution the solution is about 167 mg/mL ceftazidime. Withdraw 12 mL (the entire contents) for the 2.5 g dose and further dilute to 50 to 250 mL. Diluted concentrations range from ceftazidime 8 mg/mL with avibactam 2 mg/mL up to ceftazidime 40 mg/mL with avibactam 10 mg/mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4; 2.5 Drug Compatibility"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Infuse over 2 hours.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Compatible infusion fluids are 0.9% sodium chloride, 5% dextrose, dextrose and sodium chloride combinations with up to 2.5% dextrose and 0.45% sodium chloride, and lactated Ringer's injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Drug Compatibility"
+    }
+   ]
   },
   {
    "name": "Ceftolozane-tazobactam",
@@ -1125,7 +1147,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1137,7 +1159,7 @@
    },
    "moa": "Imipenem and Cilastatin for Injection (I.V.) is a combination of imipenem and cilastatin. Imipenem is a penem antibacterial drug [see Microbiology ( 12.4 )] . Cilastatin is a renal dehydropeptidase inhibitor that limits the renal metabolism of imipenem.",
    "spectrum": "Imipenem and Cilastatin for Injection, USP for intravenous use is a combination of imipenem, a penem antibacterial, and cilastatin, a renal dehydropeptidase inhibitor, indicated for the treatment of the following serious infections caused by designated susceptible bacteria: Lower respiratory tract infections.",
-   "admin": "Reconstitute Imipenem and Cilastatin for Injection, USP (I.V.) vial with appropriate diluent and dilute the reconstituted suspension with an appropriate infusion solution before administering by intravenous infusion ( 2.5 ).",
+   "admin": "",
    "renal": "Imipenem and Cilastatin for Injection (I.V.) is not recommended in pediatric patients < 30 kg with renal impairment, as no data are available [see Use in Specific Populations ( 8.4 )] .",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the approximately 3,600 subjects ≥ 18 years of age in clinical studies of Imipenem and Cilastatin for Injection (I.V.), including postmarketing studies, approximately 2,800 received Imipenem and Cilastatin for Injection (I.V.).",
@@ -1145,7 +1167,29 @@
    "side": "The following serious adverse reactions are described in greater detail in the Warnings and Precautions section.",
    "contra": "Imipenem and Cilastatin for Injection (I.V.) is contraindicated in patients who have shown hypersensitivity to any component of this product. Known hypersensitivity to any component of Imipenem and Cilastatin for Injection (I.V.) ( 4 )",
    "interact": "Ganciclovir: Generalized seizures have been reported in patients who received ganciclovir. Do not co-administer unless benefit outweighs risk ( 7.1 ). Probenecid: Concomitant administration of Imipenem and Cilastatin for Injection (I.V.) and probenecid results in increases in the plasma level and half-life of imipenem. Concomitant administration is not recommended ( 7.2 ).",
-   "pregnancy": "Risk Summary Available data from a small number of postmarketing cases with Imipenem and Cilastatin for Injection (I.V.) use in pregnancy are not sufficient to identify any drug-associated risks for major birth defects, miscarriage, or adverse maternal or fetal outcomes."
+   "pregnancy": "Risk Summary Available data from a small number of postmarketing cases with Imipenem and Cilastatin for Injection (I.V.) use in pregnancy are not sufficient to identify any drug-associated risks for major birth defects, miscarriage, or adverse maternal or fetal outcomes.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the vial with approximately 10 mL of 0.9% sodium chloride injection, 5% dextrose injection, or 5% dextrose and 0.9% sodium chloride injection. Do not use diluents containing benzyl alcohol for neonates.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Reconstitution and Preparation"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Contents of the vial are reconstituted with approximately 10 mL of the appropriate diluent. Vials are supplied as 250 mg imipenem with 250 mg cilastatin, and 500 mg imipenem with 500 mg cilastatin.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Reconstitution and Preparation; 16.1 How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Doses of 500 mg or less are given by intravenous infusion over 20 to 30 minutes.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1; dosage table footnote"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not mix with, or physically add to, other antibacterial drugs; it may be given concomitantly with other antibacterials such as aminoglycosides. Reconstituted solutions keep satisfactory potency for 4 hours at room temperature or 24 hours refrigerated at 5 C, and must not be frozen.",
+     "src": "FDA approved labelling (openFDA SPL), 2.6 Storage of Reconstituted Solutions; 2.7 Incompatibility and Compatibility"
+    }
+   ]
   },
   {
    "name": "Imipenem-relebactam",
