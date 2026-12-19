@@ -1,7 +1,14 @@
 {
-  "version": "2.10",
-  "updated": "18 Dec 2026",
+  "version": "2.11",
+  "updated": "19 Dec 2026",
   "notices": [
+    {
+      "id": "2026-12-19-v211",
+      "date": "19 Dec 2026",
+      "kind": "update",
+      "title": "Version 2.11",
+      "body": "Multiple files at once: images and PDFs, each file assigned to a culture with tick boxes, every field marked not confirmed until you confirm it. The antibiotic profile opens from any regimen card, and the interface and the drug profiles now update from the server without installing a new build."
+    },
     {
       "id": "2026-12-18-v210",
       "date": "18 Dec 2026",
