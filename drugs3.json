@@ -191,7 +191,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -203,7 +203,7 @@
    },
    "moa": "Anidulafungin is an anti-fungal drug [see Microbiology (12.4) ].",
    "spectrum": "ERAXIS is an echinocandin antifungal indicated for the treatment of the following infections: • Candidemia and other forms of Candida infections (intra-abdominal abscess and peritonitis) in adults and pediatric patients (1 month of age and older) ( 1.1 ) • Esophageal candidiasis in adults ( 1.2 ) Limitations of use • ERAXIS has not been studied in adult and pediatric patients with endocarditis, osteomyelitis, and meningitis due to Candida or in sufficient numbers of neutropenic patients.",
-   "admin": "Preparation for Administration ERAXIS for Injection must be reconstituted with sterile Water for Injection and subsequently diluted only with 5% Dextrose Injection, USP or 0.9% Sodium Chloride Injection, USP (normal saline), prior to administration.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the total number of subjects (N = 197) in the pivotal clinical studies of anidulafungin, 35% were 65 years and over, while 18% were 75 years and over.",
@@ -211,7 +211,29 @@
    "side": "The following most serious adverse reactions are described elsewhere in other labeling sections: • Hepatic Adverse Reactions [see Warnings and Precautions (5.1) ] • Anaphylactic and Hypersensitivity Reactions [see Warnings and Precautions (5.2) ] Adults • Candidemia and other forms of Candida infections: Most common adverse reactions (≥15%) are hypokalemia, nausea, diarrhea, vomiting, pyrexia, insomnia, hypotension.",
    "contra": "ERAXIS is contraindicated in: • Patients with known hypersensitivity to anidulafungin, any component of ERAXIS, or other echinocandins [see Warnings and Precautions (5.2) ] • Patients with known or suspected Hereditary Fructose Intolerance (HFI) [see Warnings and Precautions (5.4) ] • Known hypersensitivity to anidulafungin, any component of ERAXIS, or other echinocandins ( 4 , 5.2 ) • Known or suspected Hereditary Fructose Intolerance (HFI) ( 4 , 5.4 )",
    "interact": "Cyclosporine Administration of multiple doses of anidulafungin and cyclosporine to healthy subjects resulted in no significant alteration in the steady state pharmacokinetics of either drug. No dosage adjustment of cyclosporine or anidulafungin is needed when the two drugs are co-administered [see Clinical Pharmacology (12.3) ] .",
-   "pregnancy": "Based on findings from animal studies, ERAXIS can cause fetal harm when administered to a pregnant woman."
+   "pregnancy": "Based on findings from animal studies, ERAXIS can cause fetal harm when administered to a pregnant woman.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute each 50 mg vial with 15 mL of sterile water for injection (3.33 mg/mL); the 100 mg vial is reconstituted the same way. Dilute only with 5% dextrose injection or 0.9% sodium chloride injection. Do not dilute with other solutions, co-infuse with other medications or electrolytes, or freeze the infusion solution.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation for Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Dilute to a final concentration of 0.77 mg/mL: 50 mg dose, 15 mL reconstituted into 50 mL, total 65 mL; 100 mg dose, 30 mL into 100 mL, total 130 mL; 200 mg dose, 60 mL into 200 mL, total 260 mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Dilution and Administration, Table 1"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "The rate of infusion must not exceed 1.1 mg per minute, equivalent to 1.4 mL per minute or 84 mL per hour. That gives 45 minutes for the 50 mg dose, 90 minutes for 100 mg and 180 minutes for 200 mg.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Dilution and Administration, Table 1"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Store unopened vials in a refrigerator at 2 to 8 C, do not freeze; excursions for 96 hours up to 25 C are permitted. Reconstituted solution may be kept at up to 25 C for up to 24 hours.",
+     "src": "FDA approved labelling (openFDA SPL), 16.2 Storage"
+    }
+   ]
   },
   {
    "name": "Azithromycin",
@@ -317,7 +339,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -329,7 +351,7 @@
    },
    "moa": "Caspofungin is an echinocandin antifungal drug [see Microbiology ( 12.4 )].",
    "spectrum": "Caspofungin acetate for injection is an echinocandin antifungal indicated in adults and pediatric patients (3 months of age and older) for: Empirical therapy for presumed fungal infections in febrile, neutropenic patients.",
-   "admin": "for All Patients ( 2.1 ): Administer by slow intravenous (IV) infusion over approximately 1 hour.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Adjustments in Patients with Hepatic Impairment ( 2.4 ): Reduce dosage for adult patients with moderate hepatic impairment (35 mg once daily, with a 70 mg loading dose on Day 1 where appropriate).",
    "geriatric": "Clinical studies of caspofungin did not include sufficient numbers of patients aged 65 and over to determine whether they respond differently from younger patients.",
@@ -337,7 +359,29 @@
    "side": "The following serious adverse reactions are discussed in detail in another section of the labeling: Hypersensitivity [see Warnings and Precautions ( 5.1 )] Hepatic Effects [see Warnings and Precautions ( 5.2 )] Elevated Liver Enzymes During Concomitant Use with Cyclosporine [see Warnings and Precautions ( 5.3 )] Adults: Most common adverse reactions (incidence 10% or greater) are diarrhea, pyrexia, ALT/AST increased, blood alkaline phosphatase increased, and blood potassium decreased.",
    "contra": "Caspofungin is contraindicated in patients with known hypersensitivity (e.g., anaphylaxis) to any component of this product [see Adverse Reactions ( 6 )]. Caspofungin is contraindicated in patients with known hypersensitivity to any component of this product. ( 4 )",
    "interact": "Cyclosporine : In two adult clinical studies, cyclosporine (one 4 mg/kg dose or two 3 mg/kg doses) increased the AUC of caspofungin. Caspofungin did not increase the plasma levels of cyclosporine. There were transient increases in liver ALT and AST when caspofungin and cyclosporine were co-administered.",
-   "pregnancy": "Based on animal data, may cause fetal harm."
+   "pregnancy": "Based on animal data, may cause fetal harm.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Equilibrate the refrigerated vial to room temperature, then aseptically add 10.8 mL of 0.9% sodium chloride injection, sterile water for injection, or bacteriostatic water for injection. Do not use diluents containing dextrose.",
+     "src": "FDA approved labelling (openFDA SPL), 2.6 Preparation for Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstitution gives 5 mg/mL from the 50 mg vial and 7 mg/mL from the 70 mg vial (both with 10.8 mL, because of the overfill). Transfer the appropriate volume to an intravenous bag containing 250 mL of 0.9%, 0.45% or 0.225% sodium chloride, or lactated Ringer's.",
+     "src": "FDA approved labelling (openFDA SPL), 2.6 Preparation for Administration, Table 1"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Slow intravenous infusion over approximately 1 hour. Do not give as an intravenous bolus.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Important Administration Instructions"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not mix or co-infuse with other medications. The reconstituted vial may be kept up to one hour at 25 C or less before it is added to the infusion bag; vials are single dose only.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1; 2.6 Preparation for Administration"
+    }
+   ]
   },
   {
    "name": "Cefazolin",
