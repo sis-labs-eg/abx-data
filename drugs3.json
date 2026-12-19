@@ -605,7 +605,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -617,7 +617,7 @@
    },
    "moa": "Ciprofloxacin Ophthalmic Solution is a synthetic, sterile, multiple dose, antimicrobial for topical ophthalmic use. Ciprofloxacin is a fluoroquinolone antibacterial active against a broad spectrum of gram-positive and gram-negative ocular pathogens.",
    "spectrum": "Ciprofloxacin Ophthalmic Solution is indicated for the treatment of infections caused by susceptible strains of the designated microorganisms in the conditions listed below: Corneal Ulcers: Pseudomonas aeruginosa Serratia marcescens * Staphylococcus aureus Staphylococcus epidermidis Streptococcus pneumoniae Streptococcus (Viridans Group) * Conjunctivitis: Haemophilus influenzae Staphylococcus aureus Staphylococcus epidermidis Streptococcus pneumoniae *Efficacy for this organism was studied in fewer than 10 infections.",
-   "admin": "Corneal Ulcers: The recommended dosage regimen for the treatment of corneal ulcers is two drops into the affected eye every 15 minutes for the first six hours and then two drops into the affected eye every 30 minutes for the remainder of the first day.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -625,7 +625,29 @@
    "side": "The most frequently reported drug related adverse reaction was local burning or discomfort. In corneal ulcer studies with frequent administration of the drug, white crystalline precipitates were seen in approximately 17% of patients ( see Precautions ).",
    "contra": "A history of hypersensitivity to ciprofloxacin or any other component of the medication is a contraindication to its use. A history of hypersensitivity to other quinolones may also contraindicate the use of ciprofloxacin.",
    "interact": "Specific drug interaction studies have not been conducted with ophthalmic ciprofloxacin.",
-   "pregnancy": "Not specified in the label."
+   "pregnancy": "Not specified in the label.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Ciprofloxacin injection is supplied as a 0.2% premixed solution in 5% dextrose in 100 mL or 200 mL flexible containers. These solutions do not need to be diluted.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation of Ciprofloxacin Injection for Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "400 mg per 200 mL single-dose flexible container, that is 2 mg per mL in 5% dextrose.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4; 16 How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Administer by intravenous infusion over a period of 60 minutes. Slow infusion of a dilute solution into a larger vein minimises discomfort and reduces the risk of venous irritation.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Important Administration Instructions"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Store between 5 and 25 C, protect from light, avoid excessive heat, protect from freezing, and discard any unused portion.",
+     "src": "FDA approved labelling (openFDA SPL), 16 How Supplied/Storage and Handling"
+    }
+   ]
   },
   {
    "name": "Clarithromycin",
@@ -939,7 +961,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -951,7 +973,7 @@
    },
    "moa": "Levofloxacin is a member of the fluoroquinolone class of antibacterial agents [see Microbiology ( 12.4)].",
    "spectrum": "Levofloxacin is a fluoroquinolone antibacterial indicated in adults (18 years of age and older) with infections caused by designated, susceptible bacteria and in pediatric patients where indicated (1, 12.4).",
-   "admin": "levofloxacin tablets cannot be administered to patients who weigh less than 30 kg because of the limitations of the available strength.",
+   "admin": "",
    "renal": "In patients with renal impairment (creatinine clearance less than 50 mL/min), adjustment of the dosage regimen is necessary to avoid the accumulation of levofloxacin due to decreased clearance [see Use in Specific Populations ( 8.6 )].",
    "hepatic": "Not specified in the label.",
    "geriatric": "Geriatric patients are at increased risk for developing severe tendon disorders including tendon rupture when being treated with a fluoroquinolone such as levofloxacin.",
@@ -959,7 +981,29 @@
    "side": "The most common reactions (≥3%) were nausea, headache, diarrhea, insomnia, constipation and dizziness ( 6.2 ). To report SUSPECTED ADVERSE REACTIONS, contact Hetero Labs Limited at 1-866-495-1995 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch .",
    "contra": "Levofloxacin tablets are contraindicated in persons with known hypersensitivity to levofloxacin, or other quinolone antibacterials [see Warnings and Precautions ( 5.3 )]. Known hypersensitivity to levofloxacin or other quinolones ( 4 , 5.7 )",
    "interact": "Interacting Drug Interaction Multivalent cation-containing products including antacids, metal cations or didanosine Absorption of levofloxacin is decreased when the tablets are taken within 2 hours of these products. (2.4, 7.1) Warfarin Effect may be enhanced.",
-   "pregnancy": "Risk-benefit appropriate only for the treatment of inhalational anthrax (post-exposure) (1.7, 2.2, 8.4, 14.9) and plague (1.8, 2.2, 8.4, 14.10) Pregnancy Pregnancy Category C."
+   "pregnancy": "Risk-benefit appropriate only for the treatment of inhalational anthrax (post-exposure) (1.7, 2.2, 8.4, 14.9) and plague (1.8, 2.2, 8.4, 14.10) Pregnancy Pregnancy Category C.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Levofloxacin injection is a concentrate that must be diluted before infusion, in 0.9% sodium chloride injection, 5% dextrose injection, or 5% dextrose and 0.9% sodium chloride injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.6 Preparation of Intravenous Product; 16.3"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "The single-dose vials hold 500 mg in 20 mL and 750 mg in 30 mL, both at 25 mg/mL, and are diluted before use in a compatible infusion solution.",
+     "src": "FDA approved labelling (openFDA SPL), 16.3 Levofloxacin Injection, Single-Dose Vials; 2.6"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Infuse slowly over not less than 60 minutes for the 250 mg and 500 mg doses, and over 90 minutes for the 750 mg dose. Rapid or bolus intravenous infusion has been associated with hypotension and must be avoided. It is for intravenous infusion only, not intramuscular, intrathecal, intraperitoneal or subcutaneous.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Administration Instructions; 2.1"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not add other drugs to the single-dose vial and do not infuse it simultaneously through the same line. If the line is used for other drugs, flush before and after with a compatible infusion solution. Store the vials at 20 to 25 C and keep them in the carton until use.",
+     "src": "FDA approved labelling (openFDA SPL), 2.6 Preparation of Intravenous Product; 16.3"
+    }
+   ]
   },
   {
    "name": "Linezolid",
@@ -967,7 +1011,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -979,7 +1023,7 @@
    },
    "moa": "Linezolid is an antibacterial drug [see Microbiology ( 12.4 )] .",
    "spectrum": "Linezolid for Oral Suspension is an oxazolidinone-class antibacterial indicated in adults and children for the treatment of the following infections caused by susceptible Gram-positive bacteria: Nosocomial pneumonia ( 1.1 ); Community-acquired pneumonia ( 1.",
-   "admin": ", Route, and Frequency of Administration Infection Pediatric Patients (Birth through Years of Age) Adults and Adolescents (Years and Older) Duration (Days) Nosocomial pneumonia Community-acquired pneumonia, including concurrent bacteremia 10 mg/kg intravenous or oral every 8 hours 600 mg intravenous or oral every 12 hours 10 to Complicated skin and skin structure infections Vancomycin-resistant Enterococcus faecium infections, including concurrent bacteremia 10 mg/kg intravenous or oral every 8 hours 600 mg intravenous or oral every 12 hours 14 to Uncomplicated skin and skin structure infections less than 5 yrs: 10 mg/kg oral every 8 hours 5 to 11 yrs: 10 mg/kg oral every 12 hours Adults: 400 mg oral every 12 hours Adolescents: 600 mg oral every 12 hours 10 to 14 General Dosage and Administration The recommended dosage for linezolid formulations for the treatment of infections is…",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the 2,046 patients treated with linezolid in Phase 3 comparator-controlled clinical trials, 589 (29%) were 65 years or older and 253 (12%) were 75 years or older.",
@@ -987,7 +1031,29 @@
    "side": "Most common adverse reactions (>5% of adult and/or pediatric patients treated with linezolid) include diarrhea, vomiting, headache, nausea, and anemia. ( 6 ) To report SUSPECTED ADVERSE REACTIONS, contact Hikma Pharmaceuticals USA Inc. at 1-800-962-8364 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.",
    "contra": "Known hypersensitivity to linezolid or any of the other product components. ( 4.1 ) • Patients taking any monoamine oxidase inhibitors (MAOI) or within two weeks of taking an MAOI.",
    "interact": "Monoamine oxidase inhibitors and potential for interaction with adrenergic and serotonergic agents. ( 4.2 , 5.3 , 5.6 , 7 , 12.3 ) Monoamine Oxidase Inhibitors Linezolid is a reversible, nonselective inhibitor of monoamine oxidase [see Contraindications ( 4.2 ) and Clinical Pharmacology ( 12.3 )].",
-   "pregnancy": "Risk Summary Available data from published and postmarketing case reports with linezolid use in pregnant women have not identified a drug-associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes."
+   "pregnancy": "Risk Summary Available data from published and postmarketing case reports with linezolid use in pregnant women have not identified a drug-associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Linezolid injection comes in a single-use, ready-to-use flexible plastic container and needs no reconstitution. Compatible intravenous solutions are 0.9% sodium chloride injection, 5% dextrose injection and lactated Ringer's injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.2 Intravenous Administration; 2.3 Compatibilities"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "600 mg per 300 mL, that is 2 mg per mL, in a ready-to-use flexible container.",
+     "src": "FDA approved labelling (openFDA SPL), 16.1 Injection; 2.2"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Administer by intravenous infusion over a period of 30 to 120 minutes.",
+     "src": "FDA approved labelling (openFDA SPL), 2.2 Intravenous Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not use the container in series connections and do not add additives to the solution. Physical incompatibilities at a Y-site: amphotericin B, chlorpromazine, diazepam, pentamidine, erythromycin lactobionate, phenytoin and trimethoprim-sulfamethoxazole; chemical incompatibility with ceftriaxone. Keep the bag in the overwrap, protect from light and from freezing.",
+     "src": "FDA approved labelling (openFDA SPL), 2.2; 2.3; 2.4 Incompatibilities"
+    }
+   ]
   },
   {
    "name": "Meropenem",
@@ -1241,7 +1307,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1253,7 +1319,7 @@
    },
    "moa": "Piperacillin and tazobactam is an antibacterial drug [see Microbiology ( 12.4 )] .",
    "spectrum": "Piperacillin and Tazobactam for Injection, for intravenous use is a combination of piperacillin, a penicillin-class antibacterial and tazobactam, a β-lactamase inhibitor indicated for the treatment of: • Intra-abdominal infections in adult and pediatric patients 2 months of age and older ( 1.1 ) • Nosocomial pneumonia in adult and pediatric patients 2 months of age and older ( 1.2 ) • Skin and skin structure infections in adults ( 1.3 ) • Female pelvic infections in adults ( 1.4 ) • Community-acquired pneumonia in adults ( 1.5 ) To reduce the development of drug-resistant bacteria and maintain the effectiveness of Piperacillin and Tazobactam for Injection, USP and other antibacterial drugs, Piperacillin and Tazobactam for Injection, USP should be used only to treat or prevent infections that are proven or strongly suspected to be caused by bacteria.",
-   "admin": "in Adult Patients With Indications Other Than Nosocomial Pneumonia The usual total daily dosage of Piperacillin and Tazobactam for Injection for adult patients with indications other than nosocomial pneumonia is 3.375 g every six hours [totaling 13.5 g (12 g piperacillin and 1.5 g tazobactam)], to be administered by intravenous infusion over 30 minutes.",
+   "admin": "",
    "renal": "• Adult Patients with Renal Impairment: Dosage in patients with renal impairment (creatinine clearance ≤40 mL/min) and dialysis patients should be reduced, based on the degree of renal impairment.",
    "hepatic": "adjustment of piperacillin and tazobactam is not warranted in patients with hepatic cirrhosis [ see Clinical Pharmacology ( 12.3 ) ] .",
    "geriatric": "Patients over 65 years are not at an increased risk of developing adverse effects solely because of age.",
@@ -1261,7 +1327,29 @@
    "side": "The following clinically signiﬁcant adverse reactions are described elsewhere in the labeling: • Hypersensitivity Adverse Reactions [see Warnings and Precautions ( 5.1 )] • Severe Cutaneous Adverse Reactions [see Warnings and Precautions ( 5.2 )] • Hemophagocytic Lymphohistiocytosis [see Warnings and Precautions ( 5.3 )] • Rhabdomyolysis [ see Warnings and Precautions (5.4) ] • Hematologic Adverse Reactions [see Warnings and Precautions ( 5.5 )] • Central Nervous System Adverse Reactions [see Warnings and Precautions ( 5.6 )] • Nephrotoxicity in Critically Ill Patients [see Warnings and Precautions ( 5.7 )] • Clostridioides difﬁcile -Associated Diarrhea [see Warnings and Precautions ( 5.9 )] The most common adverse reactions (incidence >5%) are diarrhea, constipation, nausea, headache and insomnia.",
    "contra": "Piperacillin and tazobactam is contraindicated in patients with a history of allergic reactions to any of the penicillins, cephalosporins, or beta-lactamase inhibitors. Patients with a history of allergic reactions to any of the penicillins, cephalosporins, or beta-lactamase inhibitors. ( 4 )",
    "interact": "Piperacillin and tazobactam administration can significantly reduce tobramycin concentrations in hemodialysis patients. Monitor tobramycin concentrations in these patients. ( 7.1 ) • Probenecid prolongs the half-lives of piperacillin and tazobactam and should not be co-administered with piperacillin and tazobactam unless the benefit outweighs the risk.",
-   "pregnancy": "Risk Summary Piperacillin and tazobactam cross the placenta in humans."
+   "pregnancy": "Risk Summary Piperacillin and tazobactam cross the placenta in humans.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the pharmacy bulk bottle with exactly 152 mL of a compatible diluent (0.9% sodium chloride, sterile water for injection, 5% dextrose, bacteriostatic saline or water). Then dilute each dose in 50 mL to 150 mL of 0.9% sodium chloride, sterile water for injection (maximum 50 mL), dextran 6% in saline, or 5% dextrose. Lactated Ringer's solution is not compatible.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Reconstitution and Dilution"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "The 40.5 g bulk bottle (36 g piperacillin and 4.5 g tazobactam) reconstituted with 152 mL gives 225 mg/mL, that is 200 mg/mL piperacillin and 25 mg/mL tazobactam. Recommended volume per dose after dilution: 50 mL to 150 mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Reconstitution and Dilution, Table 4"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Administer by infusion over a period of at least 30 minutes. During the infusion it is desirable to discontinue the primary infusion solution.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Reconstitution and Dilution"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not mix with other drugs in a syringe or infusion bottle, since compatibility has not been established. It is not chemically stable in solutions containing only sodium bicarbonate or solutions that significantly change the pH, and must not be added to blood products or albumin hydrolysates. Reconstituted bulk solution keeps 24 hours at 20 to 25 C or 48 hours at 2 to 8 C.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Reconstitution and Dilution"
+    }
+   ]
   },
   {
    "name": "Polymyxin B",
