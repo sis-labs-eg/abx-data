@@ -348,3 +348,7 @@ section{margin-bottom:18px}
 .dlines{display:flex;flex-direction:column;gap:9px}
 .dline p{margin:0;font-size:13px;line-height:1.5}
 .dline .dsrc{display:block;margin-top:2px;font-size:10.5px;color:var(--muted)}
+
+/* server-driven evaluation banner */
+.eval-banner{position:sticky;top:0;z-index:70;background:#FDF0D5;color:#7A4A00;border-bottom:1px solid #E9C46A;
+  font-size:12px;line-height:1.35;padding:8px 14px;text-align:center}
