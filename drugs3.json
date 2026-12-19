@@ -995,7 +995,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1007,7 +1007,7 @@
    },
    "moa": "Meropenem is an antibacterial drug [see Microbiology (12.4) ].",
    "spectrum": "Meropenem for Injection, USP is a penem antibacterial indicated for the treatment of: Complicated skin and skin structure infections (adult patients and pediatric patients 3 months of age and older only). ( 1.1 ) Complicated intra-abdominal infections (adult and pediatric patients).",
-   "admin": "500 mg every 8 hours by intravenous infusion over 15 to 30 minutes for complicated skin and skin structure infections (cSSSI) for adult patients.",
+   "admin": "",
    "renal": "Recommended Meropenem for Injection, USP Dosage Schedule for Adult Patients with Renal Impairment Creatinine Clearance (mL/min) Dose (dependent on type of infection) Dosing Interval Greater than Recommended dose (500 mg cSSSI and 1 gram Intra-abdominal) Every 8 hours 26 to Recommended dose Every 12 hours 10 to One-half recommended dose Every 12 hours Less than One-half recommended dose Every 24 hours Pediatric patients 3 months of age and older Recommended Meropenem for Injection, USP Dosage Schedule for Pediatric Patients Months of Age and Older with Normal Renal Function ( 2.3 ) Type of Infection Dose (mg/kg) Up to a Maximum Dose Dosing Interval - Intravenous infusion is to be given over approximately 15 minutes to 30 minutes.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the total number of subjects in clinical studies of Meropenem for Injection, USP, approximately 1100 (30%) were 65 years of age and older, while 400 (11%) were 75 years and older.",
@@ -1015,7 +1015,29 @@
    "side": "The following are discussed in greater detail in other sections of labeling: Hypersensitivity Reactions [see Warnings and Precautions (5.1) ] Severe Cutaneous Adverse Reactions [ see Warnings and Precautions (5.2) ] Seizure Potential [see Warnings and Precautions (5.3) ] Risk of Breakthrough Seizures Due to Drug Interaction with Valproic Acid [see Warnings and Precautions (5.4) ] Clostridium difficile – associated Diarrhea [see Warnings and Precautions (5.5) ] Development of Drug-Resistant Bacteria [see Warnings and Precautions (5.6) ] Overgrowth of Nonsusceptible Organisms [see Warnings and Precautions (5.7) ] Thrombocytopenia [see Warnings and Precautions (5.8) ] Potential for Neuromotor Impairment [see Warnings and Precautions (5.9) ] Most common adverse reactions (2% or less) are: headache, nausea, constipation, diarrhea, anemia, vomiting, and rash.",
    "contra": "Meropenem for Injection, USP is contraindicated in patients with known hypersensitivity to any component of this product or to other drugs in the same class or in patients who have demonstrated anaphylactic reactions to beta (β)-lactams.",
    "interact": "Co-administration of Meropenem for Injection, USP with probenecid inhibits renal excretion of meropenem and is therefore not recommended. ( 7.1 ) The concomitant use of Meropenem for Injection, USP and valproic acid or divalproex sodium is generally not recommended.",
-   "pregnancy": "Risk Summary There are insufficient human data to establish whether there is a drug-associated risk of major birth defects or miscarriages with meropenem in pregnant women."
+   "pregnancy": "Risk Summary There are insufficient human data to establish whether there is a drug-associated risk of major birth defects or miscarriages with meropenem in pregnant women.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Intravenous bolus: reconstitute the 500 mg and 1 g vials with Sterile Water for Injection. Intravenous infusion: the vials may be reconstituted directly with a compatible infusion fluid, such as 0.9% sodium chloride injection or 5% dextrose injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Bolus: 500 mg in 10 mL and 1 g in 20 mL, giving about 50 mg/mL, with a withdrawable volume of 10 mL and 20 mL. Solutions for infusion are prepared at 1 mg/mL to 20 mg/mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation and Administration; 2.6 Stability and Storage"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous bolus over 3 to 5 minutes (5 mL to 20 mL). Intravenous infusion over 15 to 30 minutes.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration; 2.1 Adult Patients"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not mix with or physically add to solutions containing other drugs. Reconstituted solutions should not be frozen. Bolus solutions up to 50 mg/mL keep for 3 hours at up to 25 C or 13 hours at up to 5 C; infusion solutions of 1 to 20 mg/mL in 0.9% sodium chloride are stored as described in section 2.6.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Compatibility; 2.6 Stability and Storage"
+    }
+   ]
   },
   {
    "name": "Meropenem-vaborbactam",
