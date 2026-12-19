@@ -141,7 +141,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -153,7 +153,7 @@
    },
    "moa": "Ampicillin and Sulbactam for Injection, USP is an injectable antibacterial combination consisting of the semisynthetic antibacterial ampicillin sodium and the beta-lactamase inhibitor sulbactam sodium for intravenous and intramuscular administration. Ampicillin sodium is derived from the penicillin nucleus, 6-aminopenicillanic acid.",
    "spectrum": "Ampicillin and Sulbactam for Injection, USP is indicated for the treatment of infections due to susceptible strains of the designated microorganisms in the conditions listed below.",
-   "admin": "THE INTENT OF THIS PHARMACY BULK PACKAGE IS FOR PREPARATION OF SOLUTIONS FOR IV INFUSION ONLY.",
+   "admin": "",
    "renal": "The dose of ampicillin and sulbactam for injection in such patients should be administered less frequently in accordance with the usual practice for ampicillin and according to the following recommendations: TABLE Ampicillin and Sulbactam for Injection Dosage Guide for Patients with Renal Impairment Creatinine Clearance (mL/min/1.73m 2 ) Ampicillin/Sulbactam Half-Life (Hours) Recommended Ampicillin and Sulbactam for Injection Dosage ≥ 30 1 1.5 to 3 grams q 6 h to q 8 h 15 to 29 5 1.5 to 3 grams q 12 h 5 to 14 9 1.5 to 3 grams q 24 h When only serum creatinine is available, the following formula (based on sex, weight, and age of the patient) may be used to convert this value into creatinine clearance.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -161,7 +161,29 @@
    "side": "Adult Patients Ampicillin and sulbactam for injection is generally well tolerated. The following adverse reactions have been reported in clinical trials.",
    "contra": "The use of ampicillin and sulbactam for injection is contraindicated in individuals with a history of serious hypersensitivity reactions (e.g., anaphylaxis or Stevens-Johnson syndrome) to ampicillin, sulbactam or to other beta-lactam antibacterial drugs (e.g., penicillins and cephalosporins).",
    "interact": "Probenecid decreases the renal tubular secretion of ampicillin and sulbactam. Concurrent use of probenecid with ampicillin and sulbactam for injection may result in increased and prolonged blood levels of ampicillin and sulbactam.",
-   "pregnancy": "Reproduction studies have been performed in mice, rats, and rabbits at doses up to ten (10) times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to ampicillin and sulbactam for injection. There are, however, no adequate and well-controlled studies in pregnant women."
+   "pregnancy": "Reproduction studies have been performed in mice, rats, and rabbits at doses up to ten (10) times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to ampicillin and sulbactam for injection. There are, however, no adequate and well-controlled studies in pregnant women.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the 1.5 g and 3 g vials with Sterile Water for Injection, 3.2 mL and 6.4 mL. For intravenous infusion, immediately dilute with a suitable parenteral diluent to a total concentration between 3 mg/mL and 45 mg/mL.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation for Intravenous Use, Table 4"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstitution gives 375 mg/mL in total, that is ampicillin 250 mg/mL and sulbactam 125 mg/mL, with about 4 mL from the 1.5 g vial and 8 mL from the 3 g vial. For infusion, give the dose in 50 mL to 100 mL of a compatible diluent.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation for Intravenous Use; Dosage and Administration"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Slow intravenous injection over at least 10 to 15 minutes, or intravenous infusion in 50 mL to 100 mL over 15 to 30 minutes.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Reconstitute and administer aminoglycosides separately, because aminopenicillins inactivate them in vitro. Use freshly prepared solutions and administer within one hour after preparation.",
+     "src": "FDA approved labelling (openFDA SPL), Compatibility, Reconstitution and Stability; Preparation for Intramuscular Injection"
+    }
+   ]
   },
   {
    "name": "Anidulafungin",
