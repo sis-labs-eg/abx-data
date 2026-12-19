@@ -85,7 +85,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -97,7 +97,7 @@
    },
    "moa": "Amphotericin B liposome for injection is a sterile, non-pyrogenic lyophilized product for intravenous infusion.",
    "spectrum": "Amphotericin B liposome for injection is indicated for the following: Empirical therapy for presumed fungal infection in febrile, neutropenic patients. Treatment of Cryptococcal Meningitis in HIV-infected patients (see DESCRIPTION OF CLINICAL STUDIES) .",
-   "admin": "Amphotericin B liposome for injection should be administered by intravenous infusion, using a controlled infusion device, over a period of approximately 120 minutes.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -105,7 +105,29 @@
    "side": "The following adverse events are based on the experience of 592 adult patients (295 treated with amphotericin B liposome for injection and 297 treated with amphotericin B deoxycholate) and 95 pediatric patients (48 treated with amphotericin B liposome for injection and 47 treated with amphotericin B deoxycholate) in Study 94-0-002, a randomized double-blind, multicenter study in febrile, neutropenic patients.",
    "contra": "Amphotericin B liposome for injection is contraindicated in those patients who have demonstrated or have a known hypersensitivity to amphotericin B deoxycholate or any other constituents of the product unless, in the opinion of the treating physician, the benefit of therapy outweighs the risk.",
    "interact": "No formal clinical studies of drug interactions have been conducted with amphotericin B liposome for injection; however, the following drugs are known to interact with amphotericin B and may interact with amphotericin B liposome for injection: Antineoplastic Agents Concurrent use of antineoplastic agents may enhance the potential for renal toxicity, bronchospasm, and hypotension.",
-   "pregnancy": "There have been no adequate and well-controlled studies of amphotericin B liposome for injection in pregnant women. Systemic fungal infections have been successfully treated in pregnant women with amphotericin B deoxycholate, but the number of cases reported has been small."
+   "pregnancy": "There have been no adequate and well-controlled studies of amphotericin B liposome for injection in pregnant women. Systemic fungal infections have been successfully treated in pregnant women with amphotericin B deoxycholate, but the number of cases reported has been small.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute with 12 mL of Sterile Water for Injection without a bacteriostatic agent, then shake the vial vigorously for 30 seconds. Do not reconstitute with saline, do not add saline to the reconstituted concentrate, and do not mix with other drugs. Dilute only with 5% dextrose injection.",
+     "src": "FDA approved labelling (openFDA SPL), Directions for Reconstitution, Filtration and Dilution"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "12 mL of water gives 4 mg per mL. Withdraw the calculated volume, pass it through the 5 micron filter supplied with the vial, and inject it into 5% dextrose injection to a final concentration of 1 to 2 mg per mL; 0.2 to 0.5 mg per mL may be used for infants and small children.",
+     "src": "FDA approved labelling (openFDA SPL), Directions for Reconstitution, Filtration and Dilution"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion using a controlled infusion device over approximately 120 minutes. The infusion time may be reduced to about 60 minutes in patients who tolerate it well, and lengthened if the patient has discomfort during the infusion.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "An in-line membrane filter may be used provided its mean pore diameter is not less than 1.0 micron. An existing intravenous line must be flushed with 5% dextrose injection before the infusion, otherwise use a separate line. Amphotericin B liposome is not interchangeable mg for mg with other amphotericin B products. Discard partially used vials.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration; Directions for Reconstitution"
+    }
+   ]
   },
   {
    "name": "Ampicillin",
