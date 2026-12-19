@@ -343,3 +343,8 @@ section{margin-bottom:18px}
 #noticesSheet .sheet-body,#noticesSheet #noticesList{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 #reloadUI{position:sticky;bottom:0;margin-top:10px;flex:0 0 auto}
 #uiState{display:block;margin-top:6px;font-size:10.5px;color:var(--ink-2)}
+
+/* drug profile: structured administration lines */
+.dlines{display:flex;flex-direction:column;gap:9px}
+.dline p{margin:0;font-size:13px;line-height:1.5}
+.dline .dsrc{display:block;margin-top:2px;font-size:10.5px;color:var(--muted)}
