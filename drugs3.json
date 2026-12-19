@@ -1881,7 +1881,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1893,7 +1893,7 @@
    },
    "moa": "Tedizolid is an antibacterial drug [see Microbiology (12.4) ] .",
    "spectrum": "SIVEXTRO is an oxazolidinone antibacterial indicated for the treatment of acute bacterial skin and skin structure infections (ABSSSI) caused by designated susceptible microorganisms in adult and pediatric patients (at least 26 weeks gestational age and weighing at least 1 kg) ( 1.1 ) Usage to Reduce Development of Drug-Resistant Bacteria To reduce the development of drug-resistant bacteria and maintain the effectiveness of SIVEXTRO and other antibacterial drugs, SIVEXTRO should be used only to treat or prevent infections that are proven or strongly suspected to be caused by bacteria.",
-   "admin": "Adult Patients Intravenous and Oral Dosage : 200 mg administered once daily orally or as an intravenous (IV) infusion over 1 hour for 6 days as specified in Table 1 in the full prescribing information.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Clinical studies of SIVEXTRO did not include sufficient numbers of subjects aged 65 and over to determine whether they respond differently from younger subjects.",
@@ -1901,7 +1901,29 @@
    "side": "The following clinically significant adverse reactions are described elsewhere in the labeling: Serotonin Syndrome [see Warnings and Precautions (5.1) ] Clostridioides difficile -Associated Diarrhea [see Warnings and Precautions (5.3) ] The most common adverse reactions (≥2%) in adult patients are nausea, headache, diarrhea, infusion- or injection-related adverse reactions, vomiting, and dizziness.",
    "contra": "None. None ( 4 )",
    "interact": "SIVEXTRO (when administered orally) can increase the plasma concentrations of orally administered Breast Cancer Resistance Protein (BCRP) substrates. Monitor for adverse reactions related to the concomitant BCRP substrates if coadministration cannot be avoided. ( 7 , 12.3 ) SIVEXTRO has the potential for interaction with serotonergic agents.",
-   "pregnancy": "Based on animal data, SIVEXTRO may cause fetal harm."
+   "pregnancy": "Based on animal data, SIVEXTRO may cause fetal harm.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the 200 mg vial with 4 mL of Sterile Water for Injection (avoiding vigorous agitation to limit foaming), then dilute the withdrawn volume in 250 mL of 0.9% sodium chloride injection or 5% dextrose injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation and Administration of Intravenous Solution"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstitution gives 50 mg per mL. Withdraw 4 mL for the 200 mg dose without inverting the vial, and inject it into a 250 mL bag of 0.9% sodium chloride or 5% dextrose, then invert gently to mix without shaking.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation and Administration of Intravenous Solution"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over 1 hour, once daily for 6 days.",
+     "src": "FDA approved labelling (openFDA SPL), 2.2; Table 1"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Total time from reconstitution to the end of administration must not exceed 24 hours, at room temperature or refrigerated at 2 to 8 C. Vials contain no preservative: single dose only, discard any unused portion.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation and Administration of Intravenous Solution"
+    }
+   ]
   },
   {
    "name": "Teicoplanin",
@@ -1965,7 +1987,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1977,7 +1999,7 @@
    },
    "moa": "Tigecycline is a tetracycline class antibacterial [see Microbiology ( 12.4 )] .",
    "spectrum": "Tigecycline for injection is a tetracycline class antibacterial indicated in patients 18 years of age and older for: Complicated skin and skin structure infections ( 1.1 ) Complicated intra-abdominal infections ( 1.2 ) Community-acquired bacterial pneumonia ( 1.3 ) Limitations of Use: Tigecycline for injection is not indicated for treatment of diabetic foot infection or hospital-acquired pneumonia, including ventilator-associated pneumonia ( 1.4 ).",
-   "admin": "Initial dose of 100 mg, followed by 50 mg every 12 hours administered intravenously over approximately 30 to 60 minutes.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Severe hepatic impairment (Child Pugh C): Initial dose of 100 mg followed by 25 mg every 12 hours.",
    "geriatric": "Of the total number of subjects who received tigecycline for injection in Phase 3 clinical studies (n=2,514), 664 were 65 and over, while 288 were 75 and over.",
@@ -1985,7 +2007,29 @@
    "side": "The following serious adverse reactions are described elsewhere in the labeling: All-Cause Mortality [see Boxed Warning and Warnings and Precautions ( 5.1 )] Mortality Imbalance and Lower Cure Rates in Hospital-Acquired Pneumonia [see Warnings and Precautions ( 5.2 )] Anaphylaxis [Warning and Precautions ( 5.3 )] Hepatic Adverse Effects [Warnings and Precautions ( 5.4 )] Pancreatitis [Warnings and Precautions ( 5.5 )] The most common adverse reactions (incidence >5%) are nausea, vomiting, diarrhea, abdominal pain, headache, and increased SGPT.",
    "contra": "Tigecycline for injection is contraindicated for use in patients who have known hypersensitivity to tigecycline or to any of the excipients. Reactions have included anaphylactic reactions [ see Warnings and Precautions ( 5.3 ) and Adverse Reactions ( 6.2 ) ] . Known hypersensitivity to tigecycline. ( 4 )",
    "interact": "Warfarin: Suitable anticoagulation test should be monitored if tigecycline for injection is administered to patients receiving warfarin. ( 7.1 ) Calcineurin Inhibitors: Serum concentrations of calcineurin inhibitors (e.g., tacrolimus, cyclosporine) should be monitored during treatment with tigecycline for injection due to risk of toxicity.",
-   "pregnancy": "Pediatric trials were not conducted because of the higher risk of mortality seen in adult trials ( 8.4 ) Pregnancy Risk Summary Tigecycline for injection, like other tetracycline class antibacterial drugs, may cause permanent discoloration of deciduous teeth and reversible inhibition of bone growth when administered during the second and third trimesters of pregnancy [see Warnings and Precautions ( 5.7 , 5.8), Data, and Use in Specific Populations ( 8.4 )] ."
+   "pregnancy": "Pediatric trials were not conducted because of the higher risk of mortality seen in adult trials ( 8.4 ) Pregnancy Risk Summary Tigecycline for injection, like other tetracycline class antibacterial drugs, may cause permanent discoloration of deciduous teeth and reversible inhibition of bone growth when administered during the second and third trimesters of pregnancy [see Warnings and Precautions ( 5.7 , 5.8), Data, and Use in Specific Populations ( 8.4 )] .",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute each vial with 5.3 mL of 0.9% sodium chloride injection, 5% dextrose injection, or lactated Ringer's injection, and swirl gently until dissolved. The reconstituted solution must be transferred and further diluted for infusion.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstitution gives 10 mg per mL (each vial has a 6% overage, so 5 mL equals 50 mg). Withdraw 5 mL and add it to a 100 mL intravenous bag; one vial for a 50 mg dose, two vials for a 100 mg dose. The maximum concentration in the bag is 1 mg per mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation and Administration"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over approximately 30 to 60 minutes every 12 hours.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Recommended Adult Dosage"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not give through the same Y-site as amphotericin B, amphotericin B lipid complex, diazepam, esomeprazole or omeprazole. The reconstituted solution may be kept at up to 25 C for up to 24 hours, of which up to 6 hours in the vial and the rest in the infusion bag.",
+     "src": "FDA approved labelling (openFDA SPL), 2.7 Drug Incompatibilities; 16 How Supplied"
+    }
+   ]
   },
   {
    "name": "Tobramycin",
