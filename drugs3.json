@@ -531,10 +531,10 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
-    "renal": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
+    "renal": "FDA approved labelling (openFDA SPL), Dosage and Administration and Geriatric Use",
     "hepatic": "FDA approved labelling (openFDA SPL)",
-    "geriatric": "FDA approved labelling (openFDA SPL)",
+    "geriatric": "FDA approved labelling (openFDA SPL), Geriatric Use",
     "monitor": "FDA approved labelling (openFDA SPL)",
     "side": "FDA approved labelling (openFDA SPL)",
     "contra": "FDA approved labelling (openFDA SPL)",
@@ -542,14 +542,36 @@
    },
    "moa": "Ceftriaxone for injection, USP is a sterile, semisynthetic, broad-spectrum cephalosporin antibiotic for intravenous or intramuscular administration.",
    "spectrum": "Before instituting treatment with ceftriaxone, appropriate specimens should be obtained for isolation of the causative organism and for determination of its susceptibility to the drug. Therapy may be instituted prior to obtaining results of susceptibility testing.",
-   "admin": "Ceftriaxone may be administered intravenously or intramuscularly.",
-   "renal": "Not specified in the label.",
+   "admin": "",
+   "renal": "No dosage adjustment is needed for renal impairment alone: the label states that no modification of dosage is necessary in elderly patients, up to 2 g a day, provided there is no severe renal and hepatic impairment together. In combined severe renal and hepatic impairment the dose should not exceed 2 g a day without monitoring concentrations.",
    "hepatic": "The dosages recommended for adults require no modification in elderly patients, up to 2 g per day, provided there is no severe renal and hepatic impairment (see PRECAUTIONS ).",
-   "geriatric": "Not specified in the label.",
+   "geriatric": "Of the total number of subjects in clinical studies of ceftriaxone, 32% were 60 and over; no overall differences in safety or effectiveness were observed between these subjects and younger subjects, but greater sensitivity of some older individuals cannot be ruled out. Dosages recommended for adults require no modification in elderly patients, up to 2 g a day, provided there is no severe renal and hepatic impairment.",
    "monitor": "Hypersensitivity Reactions Before therapy with ceftriaxone for injection is instituted, careful inquiry should be made to determine whether the patient has had previous hypersensitivity reactions to cephalosporins, penicillins and other beta-lactam agents or other drugs. This product should be given cautiously to penicillin and other beta-lactam agent-sensitive patients.",
    "side": "Ceftriaxone is generally well tolerated. In clinical trials, the following adverse reactions, which were considered to be related to ceftriaxone therapy or of uncertain etiology, were observed: Local Reactions Pain, induration and tenderness was 1% overall. Phlebitis was reported in <1% after IV administration.",
    "contra": "Hypersensitivity Ceftriaxone for injection is contraindicated in patients with known hypersensitivity to ceftriaxone, any of its excipients or to any other cephalosporin.",
-   "pregnancy": "Teratogenic Effects Reproductive studies have been performed in mice and rats at doses up to 20 times the usual human dose and have no evidence of embryotoxicity, fetotoxicity or teratogenicity. In primates, no embryotoxicity or teratogenicity was demonstrated at a dose approximately 3 times the human dose."
+   "pregnancy": "Teratogenic Effects Reproductive studies have been performed in mice and rats at doses up to 20 times the usual human dose and have no evidence of embryotoxicity, fetotoxicity or teratogenicity. In primates, no embryotoxicity or teratogenicity was demonstrated at a dose approximately 3 times the human dose.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Intramuscular: reconstitute the vial with an appropriate diluent (compatible diluents and storage times are in Compatibility and Stability: sterile water for injection, 0.9% sodium chloride, 5% dextrose). Intravenous: reconstitute the vial with an appropriate IV diluent. Do not use diluents containing calcium, such as Ringer's or Hartmann's solution: particulate formation can result.",
+     "src": "FDA approved labelling (openFDA SPL), Intramuscular Administration; Intravenous Administration; Compatibility and Stability"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Intramuscular, amount of diluent per vial: 250 mg in 0.9 mL, 500 mg in 1.8 mL or 1 mL, 1 g in 3.6 mL or 2.1 mL, 2 g in 7.2 mL or 4.2 mL, giving about 250 mg/mL or 350 mg/mL. A 350 mg/mL concentration is not recommended for the 250 mg vial. Intravenous: 250 mg in 2.4 mL, 500 mg in 4.8 mL, 1 g in 9.6 mL, 2 g in 19.2 mL (about 100 mg/mL), then dilute to the desired concentration; 10 to 40 mg/mL is recommended.",
+     "src": "FDA approved labelling (openFDA SPL), Intramuscular Administration; Intravenous Administration"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over 30 minutes. In neonates, infuse over 60 minutes to reduce the risk of bilirubin encephalopathy.",
+     "src": "FDA approved labelling (openFDA SPL), Intravenous Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "The admixture is stable for 24 hours at room temperature only in 0.9% sodium chloride injection or 5% dextrose in water. Do not refrigerate the admixture: precipitation will occur. Vancomycin, amsacrine, aminoglycosides and calcium-containing solutions are incompatible in the same line.",
+     "src": "FDA approved labelling (openFDA SPL), Compatibility and Stability"
+    }
+   ]
   },
   {
    "name": "Cefuroxime",
@@ -1431,7 +1453,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1443,7 +1465,7 @@
    },
    "moa": "Vancomycin Hydrochloride for Injection, USP is a lyophilized powder, for preparing intravenous (IV) infusions, in vials each containing the equivalent of 500 mg or 1 gram vancomycin base. 500 mg of the base are equivalent to 0.34 mmol.",
    "spectrum": "Vancomycin Hydrochloride for Injection, USP is indicated for the treatment of serious or severe infections caused by susceptible strains of methicillin-resistant (β-lactam-resistant) staphylococci.",
-   "admin": "Infusion-related events are related to both the concentration and the rate of administration of vancomycin.",
+   "admin": "",
    "renal": "If creatinine clearance can be measured or estimated accurately, the dosage for most patients with renal impairment can be calculated using the following table. The dosage of vancomycin hydrochloride for injection per day in mg is about 15 times the glomerular filtration rate in mL/min (see following table).",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -1451,7 +1473,29 @@
    "side": "Infusion-Related Events During or soon after rapid infusion of vancomycin hydrochloride for injection, patients may develop anaphylactoid reactions, including hypotension (see ANIMAL PHARMACOLOGY ), wheezing, dyspnea, urticaria, or pruritus. Rapid infusion may also cause flushing of the upper body (“red neck”) or pain and muscle spasm of the chest and back.",
    "contra": "Vancomycin hydrochloride for injection is contraindicated in patients with known hypersensitivity to this antibiotic.",
    "interact": "Concomitant administration of vancomycin and anesthetic agents has been associated with erythema and histamine-like flushing (see Pediatric Use, PRECAUTIONS ) and anaphylactoid reactions (see ADVERSE REACTIONS ).",
-   "pregnancy": "Teratogenic Effects Animal reproduction studies have not been conducted with vancomycin. It is not known whether vancomycin can affect reproduction capacity."
+   "pregnancy": "Teratogenic Effects Animal reproduction studies have not been conducted with vancomycin. It is not known whether vancomycin can affect reproduction capacity.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the vial with Sterile Water for Injection to 50 mg of vancomycin/mL, then further dilute for infusion in a suitable infusion solution, such as 5% Dextrose Injection or 0.9% Sodium Chloride Injection.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, Preparation and Stability"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Volume of diluent per vial: 500 mg in 10 mL, 1 g in 20 mL (50 mg/mL). A 500 mg dose must be further diluted in at least 100 mL of infusion solution, and a 1 g dose in at least 200 mL. For infusion, no more than 5 mg/mL is recommended in adults; up to 10 mg/mL may be used in patients who need fluid restriction, with more infusion-related events.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, Preparation and Stability"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intermittent intravenous infusion over at least 60 minutes. A rate of no more than 10 mg/min is recommended in adults; 10 mg/min or less is associated with fewer infusion-related events.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Reconstituted vials may be stored in a refrigerator for 14 days without significant loss of potency. Solutions diluted with 5% Dextrose Injection or 0.9% Sodium Chloride Injection may be stored in a refrigerator for 14 days; with the other listed infusion fluids, 96 hours.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, Preparation and Stability"
+    }
+   ]
   },
   {
    "name": "Voriconazole",
