@@ -230,8 +230,9 @@
     }
   ],
   "notCovered": [],
-  "uiVersion": 912,
-  "uiSize": 153523,
-  "uiHash": "334d220bc8bd3090a842c21977def462657ed17f5bbb68830629e88582fd06ec",
-  "contactEndpoint": "https://formspree.io/f/xyejddbe"
+  "uiVersion": 913,
+  "uiSize": 154037,
+  "uiHash": "f81ec6c14002feb5df4761b32f879b30e644911b2199eb97567d5a307002e255",
+  "contactEndpoint": "https://formspree.io/f/xyejddbe",
+  "banner": ""
 }
