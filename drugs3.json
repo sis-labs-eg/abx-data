@@ -423,7 +423,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -435,7 +435,7 @@
    },
    "moa": "FETROJA is an antibacterial drug [see Microbiology (12.4) ] .",
    "spectrum": "FETROJA is a cephalosporin antibacterial indicated in patients 18 years of age or older for the treatment of the following infections caused by susceptible Gram-negative microorganisms: Complicated Urinary Tract Infections (cUTI), including Pyelonephritis ( 1.1 ) Hospital-acquired Bacterial Pneumonia and Ventilator-associated Bacterial Pneumonia (HABP/VABP) ( 1.2 ) To reduce the development of drug-resistant bacteria and maintain the effectiveness of FETROJA and other antibacterial drugs, FETROJA should be used only to treat or prevent infections that are proven or strongly suspected to be caused by bacteria.",
-   "admin": "Administer 2 grams of FETROJA for injection every 8 hours by intravenous (IV) infusion over 3 hours in patients with creatinine clearance (CLcr) 60 to 119 mL/min.",
+   "admin": "",
    "renal": "Patients with CLcr 60 to 89 mL/min No dosage adjustment of FETROJA is recommended in patients with CLcr 60 to 89 mL/min.",
    "hepatic": "Not specified in the label.",
    "geriatric": "cUTI Of the 300 patients treated with FETROJA in the cUTI trial, 158 (52.7%) were 65 years of age and older, and 67 (22.3%) were 75 years of age and older.",
@@ -443,7 +443,29 @@
    "side": "The following serious adverse reactions are described in greater detail in the Warnings and Precautions section: Increase in All-Cause Mortality in Patients with Carbapenem-Resistant Gram-Negative Bacterial Infections [see Warnings and Precautions (5.1) ] Hypersensitivity Reactions [see Warnings and Precautions (5.2) ] Clostridioides difficile -associated Diarrhea (CDAD) [see Warnings and Precautions (5.3) ] Seizures and Other Central Nervous System Adverse Reactions [see Warnings and Precautions (5.4) ] cUTI: The most frequently occurring adverse reactions in greater than or equal to 2% of cUTI patients treated with FETROJA were diarrhea, infusion site reactions, constipation, rash, candidiasis, cough, elevations in liver tests, headache, hypokalemia, nausea, and vomiting.",
    "contra": "FETROJA is contraindicated in patients with a known history of severe hypersensitivity to cefiderocol or other beta-lactam antibacterial drugs, or any other component of FETROJA [see Warnings and Precautions (5.2) and Adverse Reactions (6.1) ] .",
    "interact": "Use alternate testing methods to confirm positive results of dipstick tests (urine protein, ketones, or occult blood). ( 7.1 ) Drug/Laboratory Test Interactions Cefiderocol may result in false-positive results in dipstick tests (urine protein, ketones, or occult blood). Use alternate clinical laboratory methods of testing to confirm positive tests.",
-   "pregnancy": "Risk Summary There are no available data on FETROJA use in pregnant women to evaluate for a drug-associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes."
+   "pregnancy": "Risk Summary There are no available data on FETROJA use in pregnant women to evaluate for a drug-associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the vial with 10 mL of 0.9% sodium chloride injection or 5% dextrose injection and shake gently; let it stand until the surface foam disappears, usually within 2 minutes. The reconstituted solution is for intravenous infusion only after dilution in an infusion bag.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation of Solution"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstitution gives about 11.2 mL at 0.089 g/mL. Volumes to withdraw: 2 g dose, 11.2 mL from each of two vials (22.4 mL); 1.5 g, 11.2 mL from the first vial plus 5.6 mL from a second (16.8 mL); 1 g, 11.2 mL from one vial. The withdrawn volume goes into a 100 mL infusion bag of 0.9% sodium chloride or 5% dextrose.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation of Solution, Table 3"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over 3 hours every 8 hours.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Inspect the solution for particulate matter and discoloration before administration and discard any unused solution in the vial.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation of Solution"
+    }
+   ]
   },
   {
    "name": "Cefoperazone-sulbactam",
@@ -981,7 +1003,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -993,7 +1015,7 @@
    },
    "moa": "Daptomycin is an antibacterial drug [see Clinical Pharmacology ( 12.4 )] .",
    "spectrum": "Daptomycin for injection is a lipopeptide antibacterial indicated for the treatment of: • Complicated skin and skin structure infections (cSSSI) in adult and pediatric patients (1 to 17 years of age) ( 1.1 ) and, • Staphylococcus aureus bloodstream infections (bacteremia), in adult patients including those with right-sided infective endocarditis, ( 1.2 ) • Staphylococcus aureus bloodstream infections (bacteremia) in pediatric patients (1 to 17 years of age).",
-   "admin": "Adult Patients · Administer to adult patients intravenously in 0.9% sodium chloride, either by injection over a 2-minute period or by infusion over a 30-minute period.",
+   "admin": "",
    "renal": "adjustment for pediatric patients with renal impairment has not been established. Recommended dosage regimen for pediatric patients (1 to 17 years of age) with S.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Daptomycin has not been studied in pediatric patients with other bacterial infections Geriatric Use Of the 534 adult patients treated with daptomycin in Phase 3 controlled clinical trials of complicated skin and skin structure infections (cSSSI), 27% were 65 years of age or older and 12% were 75 years of age or older.",
@@ -1001,7 +1023,29 @@
    "side": "The following adverse reactions are described, or described in greater detail, in other sections: Anaphylaxis/Hypersensitivity Reactions [see Warnings and Precautions ( 5.1 )] Myopathy and Rhabdomyolysis [see Warnings and Precautions ( 5.2 )] Eosinophilic Pneumonia [see Warnings and Precautions ( 5.3 )] Drug Reaction with Eosinophilia and Systemic Symptoms [see Warnings and Precautions ( 5.4 )] Tubulointerstitial Nephritis [see Warnings and Precautions ( 5.5 )] Peripheral Neuropathy [see Warnings and Precautions ( 5.6 )] Increased International Normalized Ratio (INR)/Prolonged Prothrombin Time [see Warnings and Precautions ( 5.11 ) and Drug Interactions ( 7.2 )] • Adult cSSSI Patients : The most common adverse reactions that occurred in ≥2% of adult cSSSI patients receiving daptomycin 4 mg/kg were diarrhea, headache, dizziness, rash, abnormal liver function tests, elevated creatine…",
    "contra": "Daptomycin for injection is contraindicated in patients with known hypersensitivity to daptomycin. [see Warnings and Precautions ( 5.1 )]. • Known hypersensitivity to daptomycin ( 4 )",
    "interact": "CoA Reductase Inhibitors In healthy adult subjects, concomitant administration of daptomycin and simvastatin had no effect on plasma trough concentrations of simvastatin, and there were no reports of skeletal myopathy [see Clinical Pharmacology ( 12.3 )] .",
-   "pregnancy": "Risk Summary Limited published data on use of daptomycin in pregnant women are insufficient to inform a drug-associated risk for major birth defects and miscarriage."
+   "pregnancy": "Risk Summary Limited published data on use of daptomycin in pregnant women are insufficient to inform a drug-associated risk for major birth defects and miscarriage.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the 350 mg vial to 50 mg per mL using aseptic technique and avoiding vigorous agitation or shaking, then further dilute into a 50 mL intravenous infusion bag of 0.9% sodium chloride injection for infusion.",
+     "src": "FDA approved labelling (openFDA SPL), 2.7 Preparation and Administration; 2 Dosage and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstituted concentration is 50 mg per mL; the appropriate volume is then diluted into a 50 mL bag of 0.9% sodium chloride.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Important Administration Duration Instructions; 2 Dosage and Administration"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Adults: intravenous injection over 2 minutes, or intravenous infusion over 30 minutes. Children must not receive the 2-minute injection; those aged 7 to 17 years get a 30-minute infusion.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Important Administration Duration Instructions"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Follow the reconstitution and storage procedures in this labelling exactly, since other daptomycin formulations differ.",
+     "src": "FDA approved labelling (openFDA SPL), 2.7 Preparation and Administration"
+    }
+   ]
   },
   {
    "name": "Doxycycline",
