@@ -1917,7 +1917,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1929,7 +1929,7 @@
    },
    "moa": "Oxacillin for Injection, USP is a semisynthetic penicillin antibiotic derived from 6-amino-penicillanic acid. It is the sodium salt in a parenteral dosage form. Each Pharmacy Bulk Package of Oxacillin for Injection, USP contains oxacillin sodium monohydrate equivalent to 10 grams of oxacillin. The sodium content is 57.30 mg [2.5 mEq] per gram oxacillin.",
    "spectrum": "Oxacillin is indicated in the treatment of infections caused by penicillinase producing staphylococci which have demonstrated susceptibility to the drug.",
-   "admin": "The intent of the pharmacy bulk package for this product is for preparation of solutions for IV infusion only.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -1937,7 +1937,29 @@
    "side": "Body as a Whole The reported incidence of allergic reactions to penicillin ranges from 0.7 to 10 percent (see WARNINGS ). Sensitization is usually the result of treatment but some individuals have had immediate reactions when first treated. In such cases, it is thought that the patients may have had prior exposure to the drug via trace amounts present in milk and vaccines.",
    "contra": "A history of a hypersensitivity (anaphylactic) reaction to any penicillin is a contraindication.",
    "interact": "Tetracycline, a bacteriostatic antibiotic, may antagonize the bactericidal effect of penicillin and concurrent use of these drugs should be avoided. Oxacillin blood levels may be increased and prolonged by concurrent administration of probenecid which blocks the renal tubular secretion of penicillins.",
-   "pregnancy": "Teratogenic Effects Reproduction studies performed in the mouse, rat, and rabbit have revealed no evidence of impaired fertility or harm to the fetus due to the penicillinase-resistant penicillins. Human experience with the penicillins during pregnancy has not shown any positive evidence of adverse effects on the fetus."
+   "pregnancy": "Teratogenic Effects Reproduction studies performed in the mouse, rat, and rabbit have revealed no evidence of impaired fertility or harm to the fetus due to the penicillinase-resistant penicillins. Human experience with the penicillins during pregnancy has not shown any positive evidence of adverse effects on the fetus.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "This presentation is a pharmacy bulk package for preparing intravenous infusion solutions: reconstitute the bulk package as directed and further dilute before use. Compatible solutions listed in the label are sterile water for injection, 0.9% sodium chloride injection, M/6 molar sodium lactate solution, 5% dextrose in water, 5% dextrose in 0.45% sodium chloride, 10% invert sugar injection and lactated Ringer's solution.",
+     "src": "FDA approved labelling (openFDA SPL), Directions for Use"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Stability depends on the final concentration: at 10 to 100 mg per mL the solution keeps 4 days at 25 C or 7 days at 4 C; at 10 to 30 mg per mL, 24 hours at 25 C or 4 days refrigerated; at 0.5 to 2 mg per mL, 6 hours at 25 C.",
+     "src": "FDA approved labelling (openFDA SPL), Stability Periods table"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "For administration by intravenous drip after reconstitution and further dilution. The label gives no minutes figure for the infusion.",
+     "src": "FDA approved labelling (openFDA SPL), Directions for Use"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Oxacillin sodium at 0.5 and 2 mg per mL loses less than 10% activity at room temperature over 6 hours in the listed intravenous solutions; observe the stability periods above and discard solutions kept beyond them.",
+     "src": "FDA approved labelling (openFDA SPL), Stability periods; Directions for Use"
+    }
+   ]
   },
   {
    "name": "Piperacillin-tazobactam",
