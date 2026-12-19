@@ -2063,7 +2063,8 @@
     "geriatric": "FDA approved labelling (openFDA SPL)",
     "monitor": "FDA approved labelling (openFDA SPL)",
     "side": "FDA approved labelling (openFDA SPL)",
-    "pregnancy": "FDA approved labelling (openFDA SPL)"
+    "pregnancy": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration"
    },
    "spectrum": "3. How Rifadin Infusion is given Rifadin Infusion is given by a doctor or nurse. This is because it needs to be given as a slow drip into a vein (infusion).",
    "renal": "Not specified in the label.",
@@ -2071,7 +2072,30 @@
    "geriatric": "Not specified in the label.",
    "monitor": "Inform your doctor immediately while taking this medicine: ▲ If your symptoms of tuberculosis return or get worse (see section 4). Talk to your doctor, nurse or pharmacist before having Rifadin Infusion if: ▲ You have liver problems ▲ You have any kidney problems and if you are having more than 600mg rifampicin per day ▲ You have diabetes.",
    "side": "4. Possible side effects Like all medicines, Rifadin Infusion can cause side effects, although not everybody gets them. Tell a nurse or doctor straight away if you notice any of the following serious side effects: You have an allergic reaction . The signs may include: a rash, swallowing or breathing problems, wheezing, swelling of your lips, face, throat or tongue.",
-   "pregnancy": "Not specified in the label."
+   "pregnancy": "Not specified in the label.",
+   "admin": "",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the lyophilized powder by transferring 10 mL of sterile water for injection to the 600 mg vial and swirling gently until completely dissolved. Withdraw the calculated dose and add it to 500 mL of infusion medium, or to 100 mL of infusion medium for the shorter infusion.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation of Solution for IV Infusion"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstitution gives 60 mg of rifampin per mL. The dose is then added to 500 mL (complete infusion within 3 hours) or to 100 mL (infused in 30 minutes).",
+     "src": "FDA approved labelling (openFDA SPL), Preparation of Solution for IV Infusion"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "In 500 mL, infuse at a rate allowing complete infusion within 3 hours; alternatively, in 100 mL, infuse over 30 minutes.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation of Solution for IV Infusion"
+    },
+    {
+     "label": "Other conditions",
+     "text": "The reconstituted solution is stable at room temperature for up to 30 hours. Dilutions in 5% dextrose are stable at room temperature for up to 8 hours and must be prepared and used within that time. Physical incompatibility (precipitate) occurs with diltiazem at a Y-site.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation of Solution; Incompatibilities"
+    }
+   ]
   },
   {
    "name": "Tedizolid",
