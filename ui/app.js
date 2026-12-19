@@ -2145,7 +2145,17 @@
     var foot = document.getElementById('foot');
     if (foot) foot.textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
     var st = $('stamp'); if (st) st.textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
-    var vr = $('ver'); if (vr) vr.textContent = 'v' + APP_VERSION;
+    var vr = $('ver');
+    if (!vr) {
+      var credit = document.querySelector('.foot-credit');
+      var host = document.querySelector('footer.foot') || document.body;
+      vr = document.createElement('span');
+      vr.id = 'ver';
+      vr.className = 'foot-ver';
+      if (credit && credit.parentNode) credit.parentNode.insertBefore(vr, credit);
+      else host.appendChild(vr);
+    }
+    vr.textContent = 'v' + APP_VERSION;
     $('syncLabel').textContent = DATA.live ? 'Live' : 'Sources';
   }
 
@@ -2177,7 +2187,7 @@
   }
 
   // ---------- interface version indicator ----------
-  var UI_BUILD = 913;
+  var UI_BUILD = 914;
   function paintUIState() {
     var el = $('uiState');
     if (!el) return;
