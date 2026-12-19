@@ -197,7 +197,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -209,7 +209,7 @@
    },
    "moa": "Azithromycin is a macrolide antibacterial drug. [see ]",
    "spectrum": "Azithromycin is a macrolide antibacterial drug indicated for the treatment of patients with mild to moderate infections caused by susceptible strains of the designated microorganisms in the specific conditions listed below.",
-   "admin": "Adult Patients ( ) Infection Recommended Dose/Duration of Therapy Community-acquired pneumonia (mild severity) Pharyngitis/tonsillitis (second-line therapy) Skin/skin structure (uncomplicated) 500 mg as a single dose on Day 1, followed by 250 mg once daily on Days 2 through 5.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "() • Geriatric use: Elderly patients may be more susceptible to development of torsades de pointes arrhythmias.",
@@ -217,7 +217,29 @@
    "side": "The following clinically significant adverse reactions are described elsewhere in labeling: • Hypersensitivity [see ] • Hepatotoxicity [see ] • Infantile Hypertrophic Pyloric Stenosis (IHPS) [see ] • QT Prolongation [see Warnings and Precautions (5.4) ] • Cardiovascular Death [see ] • Clostridioides difficile- Associated Diarrhea (CDAD) [see ] • Exacerbation of Myasthenia Gravis [see ] Most common adverse reactions are diarrhea (5 to 14%), nausea (3 to 18%), abdominal pain (3 to 7%), or vomiting (2 to 7%).",
    "contra": "Patients with known hypersensitivity to azithromycin, erythromycin, any macrolide or ketolide drug. () • Patients with a history of cholestatic jaundice/hepatic dysfunction associated with prior use of azithromycin.",
    "interact": "Nelfinavir: Close monitoring for known adverse reactions of azithromycin, such as liver enzyme abnormalities and hearing impairment, is warranted. () • Warfarin: Use with azithromycin may increase coagulation times; monitor prothrombin time.",
-   "pregnancy": "() Pregnancy Risk Summary Available data from published literature and postmarketing experience over several decades with azithromycin use in pregnant women have not identified any drug-associated risks for major birth defects, miscarriage, or adverse maternal or fetal outcomes (see Data) ."
+   "pregnancy": "() Pregnancy Risk Summary Available data from published literature and postmarketing experience over several decades with azithromycin use in pregnant women have not identified any drug-associated risks for major birth defects, miscarriage, or adverse maternal or fetal outcomes (see Data) .",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the 500 mg vial with 4.8 mL of Sterile Water for Injection and shake until dissolved, giving 100 mg per mL; then dilute in a compatible intravenous solution. It must not be given as a bolus or by intramuscular injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation of the Solution for Intravenous Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "The infusate must be either 1 mg/mL in 500 mL or 2 mg/mL in 250 mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation of the Solution for Intravenous Administration"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "1 mg/mL over 3 hours, or 2 mg/mL over 1 hour.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation of the Solution for Intravenous Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Reconstituted solution is stable for 24 hours. Store the vial at 20 to 25 C.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3; 16 How Supplied"
+    }
+   ]
   },
   {
    "name": "Aztreonam",
@@ -749,7 +771,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -761,7 +783,7 @@
    },
    "moa": "The mechanism of action of clindamycin in treating acne vulgaris is unknown.",
    "spectrum": "Clindamycin phosphate topical lotion is indicated in the treatment of acne vulgaris. In view of the potential for diarrhea, bloody diarrhea and pseudomembranous colitis, the physician should consider whether other agents are more appropriate (see CONTRAINDICATIONS , WARNINGS and ADVERSE REACTIONS ).",
-   "admin": "Apply a thin film of clindamycin phosphate topical lotion twice daily to affected area.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -769,7 +791,29 @@
    "side": "In 18 clinical studies of various formulations of clindamycin phosphate using placebo vehicle and/or active comparator drugs as controls, patients experienced a number of treatment emergent adverse dermatologic events [see table below].",
    "contra": "Clindamycin phosphate topical lotion is contraindicated in individuals with a history of hypersensitivity to preparations containing clindamycin or lincomycin, a history of regional enteritis or ulcerative colitis, or a history of antibiotic-associated colitis.",
    "interact": "Clindamycin has been shown to have neuromuscular blocking properties that may enhance the action of other neuromuscular blocking agents. Therefore, it should be used with caution in patients receiving such agents.",
-   "pregnancy": "Teratogenic effects In clinical trials with pregnant women, the systemic administration of clindamycin during the second and third trimesters has not been associated with an increased frequency of congenital abnormalities. There are no adequate studies in pregnant women during the first trimester of pregnancy."
+   "pregnancy": "Teratogenic effects In clinical trials with pregnant women, the systemic administration of clindamycin during the second and third trimesters has not been associated with an increased frequency of congenital abnormalities. There are no adequate studies in pregnant women during the first trimester of pregnancy.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Clindamycin phosphate for intravenous use must be diluted before infusion; the concentration in the diluent must not exceed 18 mg per mL. It is compatible in intravenous solutions containing sodium chloride, glucose, calcium or potassium, and with vitamin B complex at usual clinical concentrations.",
+     "src": "FDA approved labelling (openFDA SPL), Dilution for IV use and IV Infusion Rates; Dilution and Compatibility"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Usual dilutions: 300 mg in 50 mL, 600 mg in 50 mL, 900 mg in 50 to 100 mL, 1200 mg in 100 mL.",
+     "src": "FDA approved labelling (openFDA SPL), Dilution for IV use and IV Infusion Rates"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Infusion times: 300 mg over 10 minutes, 600 mg over 20 minutes, 900 mg over 30 minutes, 1200 mg over 40 minutes. The infusion rate must not exceed 30 mg per minute, and more than 1200 mg in a single one-hour infusion is not recommended.",
+     "src": "FDA approved labelling (openFDA SPL), Dilution for IV use and IV Infusion Rates"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Physically incompatible with ampicillin sodium, phenytoin sodium, barbiturates, aminophylline, calcium gluconate and magnesium sulfate.",
+     "src": "FDA approved labelling (openFDA SPL), Dilution and Compatibility"
+    }
+   ]
   },
   {
    "name": "Colistin",
@@ -833,7 +877,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -845,7 +889,7 @@
    },
    "moa": "To reduce the development of drug-resistant bacteria and maintain the effectiveness of doxycycline and other antibacterial drugs, doxycycline should be used only to treat or prevent infections that are proven or strongly suspected to be caused by bacteria.",
    "spectrum": "To reduce the development of drug-resistant bacteria and maintain effectiveness of doxycycline and other antibacterial drugs, doxycycline should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.",
-   "admin": "Adults: The usual dose of oral doxycycline is 200 mg on the first day of treatment (administered 100 mg every 12 hours) followed by a maintenance dose of 100 mg/day.",
+   "admin": "",
    "renal": "Studies to date have indicated that administration of doxycycline at the usual recommended doses does not lead to excessive accumulation of doxycycline in patients with renal impairment. Uncomplicated gonococcal infections in adults (except anorectal infections in men): 100 mg, by mouth, twice a day for 7 days.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -853,7 +897,29 @@
    "side": "Due to oral doxycycline's virtually complete absorption, side effects of the lower bowel, particularly diarrhea, have been infrequent.",
    "contra": "This drug is contraindicated in persons who have shown hypersensitivity to any of the tetracyclines.",
    "interact": "Because tetracyclines have been shown to depress plasma prothrombin activity, patients who are on anticoagulant therapy may require downward adjustment of their anticoagulant dosage. Since bacteriostatic drugs may interfere with the bactericidal action of penicillin, it is advisable to avoid giving tetracyclines in conjunction with penicillin.",
-   "pregnancy": "Teratogenic Effects There are no adequate and well-controlled studies on the use of doxycycline in pregnant women. The vast majority of reported experience with doxycycline during human pregnancy is short-term, first trimester exposure."
+   "pregnancy": "Teratogenic Effects There are no adequate and well-controlled studies on the use of doxycycline in pregnant women. The vast majority of reported experience with doxycycline during human pregnancy is short-term, first trimester exposure.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the 100 mg vial with 10 mL of Sterile Water for Injection or any of the listed infusion solutions: sodium chloride injection, 5% dextrose injection, Ringer's injection, 10% invert sugar in water, lactated Ringer's injection, 5% dextrose in lactated Ringer's, Normosol-M in D5-W, Normosol-R in D5-W, Plasma-Lyte 56 in 5% dextrose, Plasma-Lyte 148 in 5% dextrose.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation of Solution"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstituting with 10 mL gives 10 mg per mL. Each 100 mg is then further diluted with 100 mL to 1,000 mL of the listed solutions, giving 0.1 to 1 mg per mL.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation of Solution"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Rapid administration is to be avoided; the label gives no minutes figure for the infusion and warns that prolonged intravenous therapy may cause thrombophlebitis.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Stable for 48 hours at 25 C in sodium chloride or 5% dextrose at 1 to 0.1 mg/mL; refrigerated reconstituted solutions may be kept up to 72 hours before the infusion starts, and the infusion must then be completed within 12 hours. Protect from direct sunlight.",
+     "src": "FDA approved labelling (openFDA SPL), Stability"
+    }
+   ]
   },
   {
    "name": "Ertapenem",
@@ -1227,7 +1293,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1239,7 +1305,7 @@
    },
    "moa": "Metronidazole tablets, USP 250 mg or 500 mg is an oral formulation of the synthetic nitroimidazole antimicrobial, 2-methyl-5-nitro-1H-imidazole-1-ethanol, which has the following structural formula: Metronidazole tablets USP contain 250 mg or 500 mg of metronidazole.",
    "spectrum": "Symptomatic Trichomoniasis. Metronidazole tablets are indicated for the treatment of T. vaginalis infection in females and males when the presence of the trichomonad has been confirmed by appropriate laboratory procedures (wet smears and/or cultures). Asymptomatic Trichomoniasis.",
-   "admin": "Single-dose treatment can assure compliance, especially if administered under supervision, in those patients who cannot be relied on to continue the seven-day regimen.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Adjustments Patients with Severe Hepatic Impairment For patients with severe hepatic impairment (Child-Pugh C), the dose of metronidazole tablets should be reduced by 50% (see CLINICAL PHARMACOLOGY and PRECAUTIONS ).",
    "geriatric": "Not specified in the label.",
@@ -1247,7 +1313,29 @@
    "side": "The following reactions have been reported during treatment with metronidazole: Central Nervous System: The most serious adverse reactions reported in patients treated with metronidazole have been convulsive seizures, encephalopathy, aseptic meningitis, optic and peripheral neuropathy, the latter characterized mainly by numbness or paresthesia of an extremity.",
    "contra": "Hypersensitivity Metronidazole tablet are contraindicated in patients with a prior history of hypersensitivity to metronidazole or other nitroimidazole derivatives. In patients with trichomoniasis, metronidazole tablet are contraindicated during the first trimester of pregnancy (see PRECAUTIONS ).",
    "interact": "Disulfiram Psychotic reactions have been reported in alcoholic patients who are using metronidazole and disulfiram concurrently. Metronidazole should not be given to patients who have taken disulfiram within the last two weeks (see CONTRAINDICATIONS ).",
-   "pregnancy": "Teratogenic Effects There are no adequate and well controlled studies of metronidazole in pregnant women. There are published data from case-control studies, cohort studies, and 2 meta-analyses that include more than 5000 pregnant women who used metronidazole during pregnancy. Many studies included first trimester exposures."
+   "pregnancy": "Teratogenic Effects There are no adequate and well controlled studies of metronidazole in pregnant women. There are published data from case-control studies, cohort studies, and 2 meta-analyses that include more than 5000 pregnant women who used metronidazole during pregnancy. Many studies included first trimester exposures.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Metronidazole injection is a ready-to-use isotonic solution; no dilution or buffering is required. Additives must not be introduced into the solution.",
+     "src": "FDA approved labelling (openFDA SPL), Important Preparation and Administration Instructions"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "500 mg per 100 mL single-dose flexible container, that is 5 mg per mL, containing 13.5 mEq of sodium.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Slow intravenous drip infusion only, continuous or intermittent. The loading dose of 15 mg/kg is infused over one hour, and each maintenance dose of 7.5 mg/kg over one hour every six hours.",
+     "src": "FDA approved labelling (openFDA SPL), Important Preparation and Administration Instructions; Table 1"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Avoid intravenous admixtures containing metronidazole and other drugs. If used with a primary intravenous fluid system, discontinue the primary solution during the infusion. Do not use equipment containing aluminium that would come into contact with the solution. Do not refrigerate; protect from light until use.",
+     "src": "FDA approved labelling (openFDA SPL), Important Preparation and Administration Instructions; How Supplied"
+    }
+   ]
   },
   {
    "name": "Micafungin",
