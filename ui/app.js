@@ -2139,11 +2139,13 @@
     } catch (e) { }
   }
 
+  var APP_VERSION = '2.11';
+
   function paintStamp() {
     var foot = document.getElementById('foot');
     if (foot) foot.textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
     var st = $('stamp'); if (st) st.textContent = 'Sources checked ' + (DATA.checked || '18 Dec 2026');
-    var vr = $('ver'); if (vr) vr.textContent = 'v' + (DATA.version || '1.0.0');
+    var vr = $('ver'); if (vr) vr.textContent = 'v' + APP_VERSION;
     $('syncLabel').textContent = DATA.live ? 'Live' : 'Sources';
   }
 
@@ -2164,7 +2166,7 @@
         obj.live = true;
         DATA = obj;
         localStorage.setItem(KEY, JSON.stringify(obj));
-        paintStamp(); renderSources(); renderNotCoveredList(); renderCultureFields();
+        paintStamp(); paintEvalBanner(); renderSources(); renderNotCoveredList(); renderCultureFields();
         label.textContent = 'Updated';
         setTimeout(paintStamp, 2500);
       })
@@ -2175,7 +2177,7 @@
   }
 
   // ---------- interface version indicator ----------
-  var UI_BUILD = 912;
+  var UI_BUILD = 913;
   function paintUIState() {
     var el = $('uiState');
     if (!el) return;
@@ -2411,6 +2413,21 @@
     var seen = readSeen();
     return (NOTICES.notices || []).filter(function (n) { return seen.indexOf(n.id) < 0; });
   }
+  function paintEvalBanner() {
+    var text = (DATA && DATA.banner) || '';
+    var host = $('evalBanner');
+    if (!text) { if (host) host.hidden = true; return; }
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'evalBanner';
+      host.className = 'eval-banner';
+      host.setAttribute('role', 'note');
+      document.body.insertBefore(host, document.body.firstChild);
+    }
+    host.textContent = text;
+    host.hidden = false;
+  }
+
   function paintNotices() {
     var unread = unreadNotices();
     var badge = $('bellCount');
@@ -2440,6 +2457,7 @@
     requestAnimationFrame(function () { nsOpen.classList.add('on'); });
     markSeen((NOTICES.notices || []).map(function (n) { return n.id; }));
     paintNotices();
+    paintEvalBanner();
     paintUIState();
     // the Reload UI control must be reachable without scrolling on any screen height
     (function () {
@@ -2480,7 +2498,7 @@
     var name = ($('cName').value || '').trim();
     var email = ($('cEmail').value || '').trim();
     var msg = ($('cMsg').value || '').trim();
-    var ver = (DATA.version || '1.0.0');
+    var ver = APP_VERSION;
     var dev = navigator.userAgent || 'unknown device';
     return {
       name: name, email: email, message: msg,
@@ -2534,7 +2552,7 @@
         name: b.name,
         email: b.email,
         message: b.message + '\n\n' + b.details,
-        version: (DATA && DATA.version) || '',
+        version: APP_VERSION,
         device: (navigator.userAgent || '').slice(0, 240)
       })
     }).then(function (r) {
@@ -2615,6 +2633,7 @@
     renderChips();
     checkUpdates().then(loadNotices);
     paintNotices();
+    paintEvalBanner();
     var rl = $('reloadUI');
     if (rl) rl.addEventListener('click', function () {
       rl.textContent = 'Checking…';
