@@ -2175,7 +2175,7 @@
   }
 
   // ---------- interface version indicator ----------
-  var UI_BUILD = 908;
+  var UI_BUILD = 909;
   function paintUIState() {
     var el = $('uiState');
     if (!el) return;
@@ -2330,6 +2330,18 @@
     markSeen((NOTICES.notices || []).map(function (n) { return n.id; }));
     paintNotices();
     paintUIState();
+    // the Reload UI control must be reachable without scrolling on any screen height
+    (function () {
+      var sheet = $('noticesSheet'), rl = $('reloadUI'), list = $('noticesList');
+      if (!sheet || !rl || !list) return;
+      if (rl.parentNode === sheet && sheet.firstElementChild && sheet.firstElementChild.nextElementSibling !== list) return;
+      var head = sheet.querySelector('.sheet-head');
+      if (head && head.parentNode === sheet) head.parentNode.insertBefore(rl, head.nextSibling);
+      else sheet.insertBefore(rl, sheet.firstChild);
+      rl.style.position = 'sticky';
+      rl.style.top = '0';
+      rl.style.zIndex = '2';
+    })();
   }
   function loadNotices() {
     var urls = NOTICE_URLS;
