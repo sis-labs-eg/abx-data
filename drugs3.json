@@ -1219,7 +1219,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1231,7 +1231,7 @@
    },
    "moa": "Fluconazole, the first of a new subclass of synthetic triazole antifungal agents, is available as tablets for oral administration. Fluconazole is designated chemically as 2,4-difluoro-α,α 1 -bis(1H-1,2,4-triazol-1-ylmethyl) benzyl alcohol with a molecular formula of C 13 H 12 F 2 N 6 O and molecular weight of 306.3.",
    "spectrum": "Fluconazole tablets are indicated for the treatment of: Vaginal candidiasis (vaginal yeast infections due to Candida ). Oropharyngeal and esophageal candidiasis.",
-   "admin": "Treatment should be administered for at least 2 weeks to decrease the likelihood of relapse.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -1239,7 +1239,29 @@
    "side": "Fluconazole is generally well tolerated. In some patients, particularly those with serious underlying diseases such as AIDS and cancer, changes in renal and hematological function test results and hepatic abnormalities have been observed during treatment with fluconazole and comparative agents, but the clinical significance and relationship to treatment is uncertain.",
    "contra": "Fluconazole tablets are contraindicated in patients who have shown hypersensitivity to fluconazole or to any of its excipients. There is no information regarding cross-hypersensitivity between fluconazole and other azole antifungal agents.",
    "interact": "Drug Interaction Studies (See PRECAUTIONS, Drug Interactions) Oral contraceptives: Oral contraceptives were administered as a single dose both before and after the oral administration of fluconazole 50 mg once daily for 10 days in 10 healthy women. There was no significant difference in ethinyl estradiol or levonorgestrel AUC after the administration of 50 mg of fluconazole.",
-   "pregnancy": "Teratogenic Effects Potential for Fetal Harm: Use in pregnancy should be avoided except in patients with severe or potentially life-threatening fungal infections in whom fluconazole may be used if the anticipated benefit outweighs the possible risk to the fetus."
+   "pregnancy": "Teratogenic Effects Potential for Fetal Harm: Use in pregnancy should be avoided except in patients with severe or potentially life-threatening fungal infections in whom fluconazole may be used if the anticipated benefit outweighs the possible risk to the fetus.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Fluconazole in sodium chloride injection is supplied ready to use as an iso-osmotic solution; no dilution is required, and the plastic container is intended only for intravenous administration using sterile equipment.",
+     "src": "FDA approved labelling (openFDA SPL), Administration; How Supplied"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "2 mg per mL: 200 mg per 100 mL and 400 mg per 200 mL in flexible containers.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Administer by intravenous infusion at a maximum rate of approximately 200 mg per hour, given as a continuous infusion.",
+     "src": "FDA approved labelling (openFDA SPL), Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Store at 20 to 25 C, avoid excessive heat and protect from light. Fluconazole in sodium chloride injection has been used safely for up to 14 days of intravenous therapy.",
+     "src": "FDA approved labelling (openFDA SPL), Administration; How Supplied"
+    }
+   ]
   },
   {
    "name": "Fosfomycin",
