@@ -533,7 +533,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -544,14 +544,36 @@
    },
    "moa": "Ceftaroline is a cephalosporin antibacterial drug [see Microbiology ( 12.4 )] .",
    "spectrum": "Ceftaroline fosamil for injection is a cephalosporin antibacterial indicated in adult and pediatric patients for the treatment of the following infection caused by designated susceptible bacteria: Acute bacterial skin and skin structure infections (ABSSSI) in adult and pediatric patients (at least 34 weeks gestational age and 12 days postnatal age) ( 1.1 ) Community-acquired bacterial pneumonia (CABP) in adult and pediatric patients 2 months of age and older ( 1.2 ) To reduce the development of drug-resistant bacteria and maintain the effectiveness of ceftaroline fosamil for injection and other antibacterial drugs, ceftaroline fosamil for injection should be used only to treat or prevent infections that are proven or strongly suspected to be caused by bacteria.",
-   "admin": "c Ceftaroline fosamil for injection is hemodialyzable; thus, ceftaroline fosamil for injection should be administered after hemodialysis on hemodialysis days.",
+   "admin": "",
    "renal": "Adjustments in Patients with Renal Impairment Adults : No dosage adjustment is required in adult patients with CrCL > 50 mL/min.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the 1,300 adult patients treated with ceftaroline fosamil for injection in the Phase 3 ABSSSI and CABP trials, 397 (30.5%) were ≥ 65 years of age.",
    "monitor": "Serious hypersensitivity (anaphylactic) reactions have been reported with beta-lactam antibacterial drugs, including ceftaroline. If a hypersensitivity reaction occurs, discontinue ceftaroline fosamil for injection.",
    "side": "The following serious adverse reactions are described in greater detail in the Warnings and Precautions section Hypersensitivity Reactions [see Warnings and Precautions ( 5.1 )] Clostridioides difficile -Associated diarrhea [see Warnings and Precautions ( 5.2 )] Neurological Adverse Reactions [see Warnings and Precautions ( 5.3 )] Direct Coombs’ Test Seroconversion [see Warnings and Precautions ( 5.4 )] The most common adverse reactions occurring in >2 % of adult patients and ≥3% of pediatric patients are diarrhea, nausea, and rash.",
    "contra": "Ceftaroline fosamil for injection is contraindicated in patients with known serious hypersensitivity to ceftaroline or other members of the cephalosporin class. Anaphylaxis has been reported with ceftaroline. Known serious hypersensitivity to ceftaroline or other members of the cephalosporin class. ( 4 )",
-   "pregnancy": "Risk Summary There are no adequate studies with ceftaroline fosamil in pregnant women that informed any drug associated risks."
+   "pregnancy": "Risk Summary There are no adequate studies with ceftaroline fosamil in pregnant women that informed any drug associated risks.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Constitute the vial with 20 mL of Sterile Water for Injection, 0.9% sodium chloride injection, 5% dextrose injection, or lactated Ringer's injection, using aseptic technique; constitution takes less than 2 minutes and the contents must dissolve completely.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation for Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "400 mg constituted with 20 mL gives about 20 mg per mL; 600 mg constituted with 20 mL gives about 30 mg per mL. Withdraw the total volume for adults.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation for Administration, Table 5"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over 5 to 60 minutes in adults; in infants under 2 months, over 30 to 60 minutes.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Compatibility with other drugs has not been established: do not mix with, or physically add to, solutions containing other drugs. Store unopened vials at 25 C, with excursions permitted to 15 to 30 C.",
+     "src": "FDA approved labelling (openFDA SPL), 2.6 Drug Compatibilities; 16 How Supplied"
+    }
+   ]
   },
   {
    "name": "Ceftazidime",
@@ -733,7 +755,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -744,14 +766,36 @@
    },
    "moa": "Cefuroxime for Injection USP and Dextrose Injection USP is a sterile, nonpyrogenic, single use, packaged combination of Cefuroxime Sodium USP (crystalline) and Dextrose Injection USP (diluent) in the DUPLEX® sterile container. The DUPLEX® Container is a flexible dual chamber container.",
    "spectrum": "Cefuroxime for Injection USP and Dextrose Injection USP is indicated for the treatment of patients with infections caused by susceptible strains of the designated organisms in the following diseases: Lower Respiratory Tract Infections, including pneumonia, caused by Streptococcus pneumoniae, Haemophilus influenzae (including ampicillin-resistant strains), Klebsiella spp., Staphylococcus aureus (penicillinase- and non-penicillinase-producing strains), Streptococcus pyogenes, and Escherichia coli .",
-   "admin": "A course of oral antibacterials was administered when appropriate following the completion of parenteral administration of cefuroxime.",
+   "admin": "",
    "renal": "should be determined by the degree of renal impairment and the susceptibility of the causative organism (see Table 2 ).",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
    "monitor": "BEFORE THERAPY WITH CEFUROXIME FOR INJECTION USP AND DEXTROSE INJECTION USP IS INSTITUTED, CAREFUL INQUIRY SHOULD BE MADE TO DETERMINE WHETHER THE PATIENT HAS HAD PREVIOUS HYPERSENSITIVITY REACTIONS TO CEPHALOSPORINS, PENICILLINS OR OTHER DRUGS. THIS PRODUCT SHOULD BE GIVEN CAUTIOUSLY TO PENICILLIN-SENSITIVE PATIENTS.",
    "side": "Cefuroxime is generally well tolerated. The most common adverse effects have been local reactions following IV administration. Other adverse reactions have been encountered only rarely. Local Reactions: Thrombophlebitis has occurred with IV administration in 1 in 60 patients.",
    "contra": "Cefuroxime for Injection USP and Dextrose Injection USP is contraindicated in patients with known allergy to the cephalosporin group of antibacterials. Solutions containing dextrose may be contraindicated in patients with hypersensitivity to corn products.",
-   "pregnancy": "Teratogenic Effects Reproduction studies have been performed in mice at doses up to 6,400 mg/kg/day (6.3 times the recommended maximum human dose based on mg/m 2 ), and rabbits at doses up to 400 mg/kg/day (2.1 times the recommended maximum human dose based on mg/m 2 ) and have revealed no evidence of impaired fertility or harm to the fetus due to cefuroxime."
+   "pregnancy": "Teratogenic Effects Reproduction studies have been performed in mice at doses up to 6,400 mg/kg/day (6.3 times the recommended maximum human dose based on mg/m 2 ), and rabbits at doses up to 400 mg/kg/day (2.1 times the recommended maximum human dose based on mg/m 2 ) and have revealed no evidence of impaired fertility or harm to the fetus due to cefuroxime.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "The product is supplied as cefuroxime for injection with dextrose injection in a dual-chamber container; the diluent chamber holds about 50 mL of dextrose injection, adjusted to 4.1% for the 750 mg dose and 2.9% for the 1.5 g dose so the reconstituted solution is iso-osmotic.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied; Directions for Use"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "After reconstitution the container holds 750 mg in 50 mL or 1.5 g in 50 mL of dextrose injection, that is 15 mg/mL or 30 mg/mL.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Not specified in the label.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Check for minute leaks by squeezing the container firmly before attaching the intravenous set.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration; Directions for Use"
+    }
+   ]
   },
   {
    "name": "Ciprofloxacin",
