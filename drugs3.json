@@ -963,7 +963,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -975,7 +975,7 @@
    },
    "moa": "Clarithromycin is a macrolide antimicrobial drug [see Microbiology ( 12.4 )] .",
    "spectrum": "Clarithromycin is a macrolide antimicrobial indicated for mild to moderate infections caused by designated, susceptible bacteria in the following: Acute Bacterial Exacerbation of Chronic Bronchitis in Adults ( 1.1 ) Acute Maxillary Sinusitis ( 1.2 ) Community-Acquired Pneumonia ( 1.3 ) Pharyngitis/Tonsillitis ( 1.4 ) Uncomplicated Skin and Skin Structure Infections ( 1.5 ) Acute Otitis Media in Pediatric Patients ( 1.6 ) Treatment and Prophylaxis of Disseminated Mycobacterial Infections ( 1.7 ) Helicobacter pylori Infection and Duodenal Ulcer Disease in Adults ( 1.8 ) Limitations of Use To reduce the development of drug-resistant bacteria and maintain the effectiveness of clarithromycin tablets and other antibacterial drugs, clarithromycin tablets should be used only to treat or prevent infections that are proven or strongly suspected to be caused by bacteria.",
-   "admin": "Clarithromycin Tablets Dosage Adjustments in Patients with Renal Impairment Recommended Clarithromycin Tablets Dosage Reduction Patients with severe renal impairment (CL cr of <30 mL/min) Reduce the dosage of clarithromycin tablets by 50% Patients with moderate renal impairment (CL cr of 30 to 60 mL/min) taking concomitant atazanavir or ritonavir-containing regimens Reduce the dosage of clarithromycin tablets by 50% Patients with severe renal impairment (CL cr of <30 mL/min) taking concomitant atazanavir or ritonavir-containing regimens Reduce the dosage of clarithromycin tablets by 75% Dosage Adjustment Due to Drug Interactions Decrease the dose of clarithromycin tablets by 50 % when co-administered with atazanavir [see Drug Interactions ( 7 )] .",
+   "admin": "",
    "renal": "Pediatric Patients : clarithromycin 15 mg/kg/day divided every 12 hours for 10 days ( 2.4 ) Mycobacterial Infections : clarithromycin tablets 500 mg every 12 hours; clarithromycin tablets 7.5 mg/kg up to 500 mg every 12 hours in pediatric patients ( 2.5 ) Reduce dose in moderate renal impairment with concomitant atazanavir or ritonavir-containing regimens and in severe renal impairment ( 2.6 ) Important Administration Instructions Clarithromycin tablets may be given with or without food.",
    "hepatic": "Clarithromycin tablets may be administered without dosage adjustment to patients with hepatic impairment and normal renal function. However, in the presence of severe renal impairment with or without coexisting hepatic impairment, decreased dosage or prolonged dosing intervals may be appropriate [see Dosage and Administration ( 2.5 )] .",
    "geriatric": "In a steady-state study in which healthy elderly subjects (65 years to 81 years of age) were given 500 mg of clarithromycin tablets every 12 hours, the maximum serum concentrations and area under the curves of clarithromycin and 14-OH clarithromycin were increased compared to those achieved in healthy young adults.",
@@ -983,7 +983,29 @@
    "side": "The following serious adverse reactions are described below and elsewhere in the labeling: Acute Hypersensitivity Reactions [see Warnings and Precautions ( 5.1 )] QT Prolongation [see Warnings and Precautions ( 5.2 )] Hepatotoxicity [see Warnings and Precautions ( 5.3 )] Serious Adverse Reactions Due to Concomitant Use with Other Drugs [see Warnings and Precautions ( 5.4 )] Clostridium difficile Associated Diarrhea [see Warnings and Precautions ( 5.6 )] Exacerbation of Myasthenia Gravis [see Warnings and Precautions ( 5.8 )] Most frequent adverse reactions for both adult and pediatric populations in clinical trials: abdominal pain, diarrhea, nausea, vomiting, dysgeusia ( 6.1 ) To report SUSPECTED ADVERSE REACTIONS, contact Sandoz Inc.",
    "contra": "Hypersensitivity to clarithromycin or any macrolide drug ( 4.1 ) Cisapride and pimozide ( 4.2 ) History of cholestatic jaundice/hepatic dysfunction with use of clarithromycin ( 4.3 ) Colchicine in renal or hepatic impairment ( 4.4 ) Lomitapide, lovastatin, and simvastatin ( 4.5 ) Ergot alkaloids (ergotamine or dihydroergotamine) ( 4.6 ) Lurasidone ( 4.7 ) Hypersensitivity Clarithromycin tablets are contraindicated in patients with a known hypersensitivity to clarithromycin, erythromycin, or any of the macrolide antibacterial drugs [see Warnings and Precautions ( 5.1 )] .",
    "interact": "Co-administration of clarithromycin tablets is known to inhibit CYP3A, and a drug primarily metabolized by CYP3A may be associated with elevations in drug concentrations that could increase or prolong both therapeutic and adverse effects of the concomitant drug.",
-   "pregnancy": "Geriatric : Increased risk of torsades de pointes ( 8.5 ) Pregnancy Risk Summary Based on findings from animal studies, clarithromycin tablets are not recommended for use in pregnant women except in clinical circumstances where no alternative therapy is appropriate."
+   "pregnancy": "Geriatric : Increased risk of torsades de pointes ( 8.5 ) Pregnancy Risk Summary Based on findings from animal studies, clarithromycin tablets are not recommended for use in pregnant women except in clinical circumstances where no alternative therapy is appropriate.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Not applicable to this oral presentation: clarithromycin tablets are swallowed whole with liquid.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Important Administration Instructions"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Tablets of 250 mg and 500 mg.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Not applicable to an oral dose. Adults take 250 mg or 500 mg every 12 hours for 7 to 14 days.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Tablets may be given with or without food.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Important Administration Instructions"
+    }
+   ]
   },
   {
    "name": "Clindamycin",
@@ -1291,7 +1313,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1303,7 +1325,7 @@
    },
    "moa": "Fosfomycin Tromethamine Granules for Oral Solution contains fosfomycin tromethamine, USP, a synthetic, broad spectrum, bactericidal antibiotic for oral administration.",
    "spectrum": "Fosfomycin Tromethamine Granules for Oral Solution is indicated only for the treatment of uncomplicated urinary tract infections (acute cystitis) in women due to susceptible strains of Escherichia coli and Enterococcus faecalis .",
-   "admin": "The recommended dosage for women 18 years of age and older for uncomplicated urinary tract infection (acute cystitis) is one sachet of Fosfomycin Tromethamine Granules for Oral Solution.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -1311,7 +1333,29 @@
    "side": "Clinical Trials: In clinical studies, drug related adverse events which were reported in greater than 1% of the fosfomycin-treated study population are listed below: Drug-Related Adverse Events (%) in Fosfomycin and Comparator Populations Adverse Events Fosfomycin N=Nitrofurantoin N=Trimethoprim/ sulfamethoxazole N=Ciprofloxacin N=Diarrhea 9.0 6.4 2.3 Vaginitis 5.5 5.3 4.7 Nausea 4.1 7.2 8.6 Headache 3.9 5.9 5.4 Dizziness 1.3 1.9 2.3 Asthenia 1.1 0.3 0.5 Dyspepsia 1.1 2.1 0.7 In clinical trials, the most frequently reported adverse events occurring in >1 % of the study population regardless of drug relationship were: diarrhea 10.4%, headache 10.3%, vaginitis 7.6%, nausea 5.2%, rhinitis 4.5%, back pain 3.0%, dysmenorrheal 2.6%, pharyngitis 2.5%, dizziness 2.3%, abdominal pain 2.2%, pain 2.2%, dyspepsia 1.8%, asthenia 1.7%, and rash 1.4%.",
    "contra": "Fosfomycin Tromethamine Granules for Oral Solution is contraindicated in patients with known hypersensitivity to the drug.",
    "interact": "Metoclopramide: When coadministered with fosfomycin tromethamine, metoclopramide, a drug which increases gastrointestinal motility, lowers the serum concentration and urinary excretion of fosfomycin. Other drugs that increase gastrointestinal motility may produce similar effects.",
-   "pregnancy": "Teratogenic Effects When administered intramuscularly as the sodium salt at a dose of 1 gm to pregnant women, fosfomycin crosses the placental barrier."
+   "pregnancy": "Teratogenic Effects When administered intramuscularly as the sodium salt at a dose of 1 gm to pregnant women, fosfomycin crosses the placental barrier.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Not applicable as an intravenous preparation: fosfomycin tromethamine is an oral sachet. Dissolve the whole sachet in 3 to 4 ounces (half a cup) of water; do not use hot water.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "One single-dose sachet contains the equivalent of 3 grams of fosfomycin, dissolved in 3 to 4 ounces of water.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation; How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Not applicable to an oral dose. The adult dose for uncomplicated cystitis is one sachet as a single dose.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Never take the granules dry; take the solution immediately after dissolving. It may be taken with or without food. Store at 25 C, with excursions permitted to 15 to 30 C.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration; Preparation; How Supplied"
+    }
+   ]
   },
   {
    "name": "Gentamicin",
@@ -1773,7 +1817,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1785,7 +1829,7 @@
    },
    "moa": "Moxifloxacin hydrochloride is a member of the fluoroquinolone class of antibacterial agents [see Microbiology (12.4) ] .",
    "spectrum": "Moxifloxacin tablets are a fluoroquinolone antibacterial indicated for treating infections in adults 18 years of age and older caused by designated susceptible bacteria, in the conditions listed below: Community Acquired Pneumonia ( 1.1 ) Skin and Skin Structure Infections: Uncomplicated ( 1.2 ) and Complicated ( 1.3 ) Complicated Intra-Abdominal Infections ( 1.4 ) Plague ( 1.5 ) Acute Bacterial Sinusitis ( 1.6 ) Acute Bacterial Exacerbation of Chronic Bronchitis ( 1.7 ) To reduce the development of drug-resistant bacteria and maintain the effectiveness of moxifloxacin tablets and other antibacterial drugs.",
-   "admin": "Type of Infection Dose Every 24 hours Duration (days) Community Acquired Pneumonia ( 1.1 ) 400 mg 7 to Uncomplicated Skin and Skin Structure Infections (SSSI) ( 1.2 ) 400 mg Complicated SSSI ( 1.3 ) 400 mg 7 to Complicated Intra-Abdominal Infections ( 1.4 ) 400 mg 5 to Plague ( 1.5 ) 400 mg 10 to Acute Bacterial Sinusitis ( 1.6 ) 400 mg Acute Bacterial Exacerbation of Chronic Bronchitis ( 1.7 ) 400 mg No dosage adjustment in patients with renal or hepatic impairment.",
+   "admin": "",
    "renal": "No dosage adjustment is necessary in patients with renal impairment, including those patients requiring hemodialysis (HD) or continuous ambulatory peritoneal dialysis (CAPD) [see Dosage and Administration (2) , and Clinical Pharmacology (12.3) ].",
    "hepatic": "Type of Infection Dose Every 24 hours Duration (days) Community Acquired Pneumonia ( 1.1 ) 400 mg 7 to Uncomplicated Skin and Skin Structure Infections (SSSI) ( 1.2 ) 400 mg Complicated SSSI ( 1.3 ) 400 mg 7 to Complicated Intra-Abdominal Infections ( 1.4 ) 400 mg 5 to Plague ( 1.5 ) 400 mg 10 to Acute Bacterial Sinusitis ( 1.6 ) 400 mg Acute Bacterial Exacerbation of Chronic Bronchitis ( 1.7 ) 400 mg No dosage adjustment in patients with renal or hepatic impairment.",
    "geriatric": "Moxifloxacin Hydrochloride n (%) Comparator n (%) Difference 2 (95% CI) mITT Population1 N=248 N=Cure 208 (83.9) 127 (95.5) -12.2 (-17.9, -6.4) Failure 17 (6.9) 3 (2.3) Indeterminate 21 (8.5) 3 (2.3) Missing 2 (0.8) Geriatric Use Geriatric patients are at increased risk for developing severe tendon disorders including tendon rupture when being treated with a fluoroquinolone such as moxifloxacin hydrochloride.",
@@ -1793,7 +1837,29 @@
    "side": "The following serious and otherwise important adverse reactions are discussed in greater detail in the warnings and precautions section of the label: Disabling and Potentially Irreversible Serious Adverse Reactions Including Tendinitis and Tendon Rupture, Peripheral Neuropathy, and Central Nervous System Effects [see Warnings and Precautions (5.1) ] Tendinitis and Tendon Rupture [see Warnings and Precautions (5.2) ] Peripheral Neuropathy [see Warnings and Precautions (5.3) ] Central Nervous System Effects [see Warnings and Precautions (5.4) ] Exacerbation of Myasthenia Gravis [see Warnings and Precautions (5.5) ] QT Prolongation [see Warnings and Precautions (5.6) ] Other Serious and Sometimes Fatal Adverse Reactions [see Warnings and Precautions (5.7) ] Risk of Aortic Aneurysm and Dissection [see Warnings and Precautions (5.9) ] Hypersensitivity Reactions [see Warnings and Precautions…",
    "contra": "Moxifloxacin tablets are contraindicated in persons with a history of hypersensitivity to moxifloxacin or any member of the quinolone class of antibacterials [see Warnings and Precautions (5.8) ] . Known hypersensitivity to moxifloxacin tablets or other quinolones (4, 5.8 )",
    "interact": "Interacting Drug Interaction Multivalent cation-containing products including: antacids, sucralfate, multivitamins Decreased moxifloxacin hydrochloride absorption. Take moxifloxacin tablet at least 4 hours before or 8 hours after these products. ( 2.2 , 7.1 , 12.3 ) Warfarin Anticoagulant effect enhanced. Monitor prothrombin time/INR, and bleeding.",
-   "pregnancy": "Based on animal data may cause fetal harm."
+   "pregnancy": "Based on animal data may cause fetal harm.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Moxifloxacin injection 400 mg/250 mL is a ready-to-use solution in a single-use flexible plastic container; no further dilution is necessary.",
+     "src": "FDA approved labelling (openFDA SPL), 16 How Supplied; 2.3 Preparation for Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "400 mg per 250 mL, that is 1.6 mg per mL.",
+     "src": "FDA approved labelling (openFDA SPL), 16 How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Slow intravenous infusion over 60 minutes, either by direct infusion or through a Y-type set already in place. Rapid or bolus intravenous infusion must be avoided.",
+     "src": "FDA approved labelling (openFDA SPL), 2.2 Administration Instructions; 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not mix with other medications in the intravenous bag or line. Do not refrigerate, because the product precipitates on refrigeration, and use it immediately once removed from the overwrap. Discard any unused portion.",
+     "src": "FDA approved labelling (openFDA SPL), 2.2; 16 How Supplied"
+    }
+   ]
   },
   {
    "name": "Nitrofurantoin",
@@ -1801,7 +1867,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1813,7 +1879,7 @@
    },
    "moa": "Nitrofurantoin is an antibacterial drug [ see Microbiology (12.4)] .",
    "spectrum": "Nitrofurantoin is indicated in adults and pediatric patients 1 month of age and older for the treatment of urinary tract infections due to susceptible strains of Escherichia coli , Enterococcus species, Staphylococcus aureus , Klebsiella species and Enterobacter species.",
-   "admin": "Administer nitrofurantoin with food to improve drug absorption [see Clinical Pharmacology (12.3)] and, in some patients, tolerance.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -1821,7 +1887,29 @@
    "side": "The following clinically significant adverse reactions are discussed in more detail in other sections of the labeling: Hypersensitivity Reactions [see Warnings and Precautions (5.1)] Pulmonary Reactions [see Warnings and Precautions (5.2)] Hepatotoxicity [see Warnings and Precautions (5.3)] Neuropathy [see Warnings and Precautions (5.4)] Hemolytic anemia [see Warnings and Precautions (5.5)] Clostridioides difficile -associated Diarrhea [see Warnings and Precautions (5.6)] Persistence or Reappearance of Bacteriuria [see Warnings and Precautions (5.7)] The following adverse reactions associated with the use of nitrofurantoin formulations, including nitrofurantoin oral suspension, were identified in clinical studies or post-marketing reports.",
    "contra": "Nitrofurantoin is contraindicated in: patients with known hypersensitivity to nitrofurantoin [see Warnings and Precautions (5.1)]. patients with a previous history of cholestatic jaundice/hepatic dysfunction associated with nitrofurantoin [see Warnings and Precautions (5.3)].",
    "interact": "Antacids : Decreased absorption of nitrofurantoin. (7.1) Uricosuric drugs: Inhibit renal tubular secretion of nitrofurantoin. (7.2) Antacids Antacids containing magnesium trisilicate, when administered concomitantly with nitrofurantoin, reduce both the rate and extent of absorption.",
-   "pregnancy": "Risk Summary Nitrofurantoin is contraindicated in pregnant women at term (38 weeks to 42 weeks gestation), during labor and delivery, or when the onset of labor is imminent because of the possibility of hemolytic anemia in the infant (see Clinical Considerations)."
+   "pregnancy": "Risk Summary Nitrofurantoin is contraindicated in pregnant women at term (38 weeks to 42 weeks gestation), during labor and delivery, or when the onset of labor is imminent because of the possibility of hemolytic anemia in the infant (see Clinical Considerations).",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Not applicable: nitrofurantoin is given by mouth, as capsules or as a 25 mg/5 mL oral suspension.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Oral suspension 25 mg per 5 mL; capsules are supplied as oral unit doses.",
+     "src": "FDA approved labelling (openFDA SPL), 2.2 and Table 1"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Not applicable to an oral dose. Adults take 50 mg to 100 mg four times a day.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Recommended Dosage"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Give with food to improve absorption and, in some patients, tolerance.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Recommended Dosage"
+    }
+   ]
   },
   {
    "name": "Oxacillin",
