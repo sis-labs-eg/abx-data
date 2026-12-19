@@ -411,7 +411,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -423,7 +423,7 @@
    },
    "moa": "Cefazolin for Injection, USP is a semi-synthetic cephalosporin for parenteral administration. It is the sodium salt of 3-{[(5-methyl-1,3,4-thiadiazol-2-yl)thio]-methyl}-8-oxo-7-[2-(1H-tetrazol-1-yl) acetamido]-5-thia-1-azabicyclo [4.2.0]oct-2-ene-2-carboxylic acid. Structural Formula: C 14 H 13 N NaO 4 S 3 M.W.",
    "spectrum": "Cefazolin for Injection, USP is indicated for the treatment of the following serious infections when due to susceptible organisms. Respiratory Tract Infections: Due to S. pneumoniae, Klebsiella species , H. influenzae, S. aureus (penicillin-sensitive and penicillin-resistant), and group A beta-hemolytic streptococci.",
-   "admin": "administered ½ hour to 1 hour prior to the start of surgery.",
+   "admin": "",
    "renal": "needed with dilution of 225 mg/mL 10 20 30 40 50 4.5 9 13.6 18.1 22.7 75 mg 150 mg 225 mg 300 mg 375 mg 0.35 mL 0.7 mL 1 mL 1.35 mL 1.7 mL 55 mg 110 mg 170 mg 225 mg 285 mg 0.25 mL 0.5 mL 0.75 mL 1 mL 1.25 mL In pediatric patients with mild to moderate renal impairment (creatinine clearance of 70 to 40 mL/min.), 60 percent of the normal daily dose given in equally divided doses every 12 hours should be sufficient.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -431,7 +431,29 @@
    "side": "The following reactions have been reported: Gastrointestinal: Diarrhea, oral candidiasis (oral thrush), vomiting, nausea, stomach cramps, anorexia, and pseudomembranous colitis. Onset of pseudomembranous colitis symptoms may occur during or after antibiotic treatment (see WARNINGS). Nausea and vomiting have been reported rarely.",
    "contra": "CEFAZOLIN FOR INJECTION IS CONTRAINDICATED IN PATIENTS WITH KNOWN ALLERGY TO THE CEPHALOSPORIN GROUP OF ANTIBIOTICS.",
    "interact": "Probenecid may decrease renal tubular secretion of cephalosporins when used concurrently, resulting in increased and more prolonged cephalosporin blood levels.",
-   "pregnancy": "Teratogenic Effects: Pregnancy Category B. Reproduction studies have been performed in rats, mice, and rabbits at doses up to 25 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to Cefazolin for Injection. There are, however, no adequate and well-controlled studies in pregnant women."
+   "pregnancy": "Teratogenic Effects: Pregnancy Category B. Reproduction studies have been performed in rats, mice, and rabbits at doses up to 25 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to Cefazolin for Injection. There are, however, no adequate and well-controlled studies in pregnant women.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute with Sterile Water for Injection and shake well. For intermittent or continuous infusion, dilute the reconstituted solution in 50 to 100 mL of sodium chloride injection, 5% or 10% dextrose injection, 5% dextrose in lactated Ringer's, or 5% dextrose with 0.9%, 0.45% or 0.2% sodium chloride.",
+     "src": "FDA approved labelling (openFDA SPL), Reconstitution; Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Single-dose vials: 1 g with 2.5 mL, 2 g with 5 mL, 3 g with 7.5 mL, giving about 330 mg/mL and available volumes of 3.0 mL, 6.0 mL and 9.0 mL. For infusion, dilute in 50 to 100 mL.",
+     "src": "FDA approved labelling (openFDA SPL), Reconstitution, dilution table"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Direct (bolus) injection: after reconstitution, further dilute the vial with approximately 5 mL of Sterile Water for Injection and inject slowly over 3 to 5 minutes, directly or through the tubing of a running infusion.",
+     "src": "FDA approved labelling (openFDA SPL), Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Reconstituted or diluted cefazolin is stable for 24 hours at room temperature or 10 days refrigerated at 5 C. Shake well and inspect for particulate matter before use, and discard if particulate matter is evident.",
+     "src": "FDA approved labelling (openFDA SPL), Reconstitution"
+    }
+   ]
   },
   {
    "name": "Cefepime",
@@ -1761,7 +1783,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1773,7 +1795,7 @@
    },
    "moa": "Micafungin for Injection USP is a sterile, lyophilized product for intravenous (IV) infusion that contains Micafungin Sodium USP. Micafungin Sodium USP is a semisynthetic lipopeptide (echinocandin) synthesized by a chemical modification of a fermentation product of Coleophoma empetri F-11899.",
    "spectrum": "Micafungin for Injection is indicated for: Treatment of Candidemia, Acute Disseminated Candidiasis, Candida Peritonitis and Abscesses in adult and pediatric patients 4 months of age and older [see Clinical Studies (14.1) and Use in Specific Populations (8.4)] .",
-   "admin": "Micafungin for Injection Dosage in Adult Patients ​​Indication Recommended Reconstituted Dose Once Daily Treatment of Candidemia, Acute Disseminated Candidiasis, Candida Peritonitis and Abscesses * 100 mg Treatment of Esophageal Candidiasis † 150 mg Prophylaxis of Candida Infections in HSCT Recipients ‡ 50 mg *In patients treated successfully for candidemia and other Candida infections, the mean duration of treatment was 15 days (range 10 to 47 days).",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Use in Patients with Hepatic Impairment Dose adjustment of micafungin for injection is not required in patients with mild, moderate, or severe hepatic impairment [see Clinical Pharmacology (12.3)] .",
    "geriatric": "Treatment of Esophageal Candidiasis and Prophylaxis of Candida Infections in Patients Undergoing Hematopoietic Stem Cell Transplantation in Pediatric Patients Younger Than Months of Age The safety and effectiveness of micafungin for injection in pediatric patients younger than 4 months of age have not been established for the: Treatment of esophageal candidiasis Prophylaxis of Candida infections in patients undergoing hematopoietic stem cell transplantation Geriatric Use A total of 418 subjects in clinical studies of micafungin for injection were 65 years of age and older, and 124 subjects were 75 years of age and older.",
@@ -1781,7 +1803,29 @@
    "side": "The following clinically significant adverse reactions are described elsewhere in the labeling: Hypersensitivity Reactions [see Warnings and Precautions (5.1)] Hematological Effects [see Warnings and Precautions (5.2)] Hepatic Effects [see Warnings and Precautions (5.3)] Renal Effects [see Warnings and Precautions (5.4)] Infusion and Injection Site Reactions [see Warnings and Precautions (5.5)] Most common adverse reactions across adult and pediatric clinical trials for all indications include diarrhea, nausea, vomiting, abdominal pain, pyrexia, thrombocytopenia, neutropenia, and headache.",
    "contra": "Micafungin for injection is contraindicated in persons with known hypersensitivity to micafungin, any component of micafungin for injection, or other echinocandins.",
    "interact": "Monitor for sirolimus, itraconazole or nifedipine toxicity, and dosage of sirolimus, itraconazole or nifedipine should be reduced, if necessary.",
-   "pregnancy": "Risk Summary Based on findings from animal studies, micafungin for injection may cause fetal harm when administered to a pregnant woman (see Data) ."
+   "pregnancy": "Risk Summary Based on findings from animal studies, micafungin for injection may cause fetal harm when administered to a pregnant woman (see Data) .",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the vial with 5 mL of 0.9% sodium chloride injection (without a bacteriostatic agent) or 5% dextrose injection, swirling gently to dissolve and avoiding vigorous shaking.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Directions for Reconstitution, Dilution and Preparation"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "After reconstitution the 50 mg vial contains 10 mg per mL and the 100 mg vial contains 20 mg per mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Directions for Reconstitution, Dilution and Preparation"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Infuse over 1 hour.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Dosage for Adults"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not mix or co-infuse micafungin with other medications; it precipitates when mixed directly with a number of commonly used drugs. Protect the reconstituted product from light.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Directions for Reconstitution, Dilution and Preparation"
+    }
+   ]
   },
   {
    "name": "Minocycline",
