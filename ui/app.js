@@ -2175,7 +2175,7 @@
   }
 
   // ---------- interface version indicator ----------
-  var UI_BUILD = 911;
+  var UI_BUILD = 912;
   function paintUIState() {
     var el = $('uiState');
     if (!el) return;
@@ -2198,7 +2198,77 @@
   var DRUGS = { list: [], byName: {}, updated: '' };
   var DRUG_URLS = [RAW + 'drugs3.json', RAW + 'drugs2.json', RAW + 'drugs.json', CDN + 'drugs3.json', CDN + 'drugs2.json', CDN + 'drugs.json', 'drugs3.json', 'drugs2.json', 'drugs.json'];
 
-  function drugKey(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  // Card labels carry qualifiers ("(empirical)", "high dose", "IV") and brand or short
+  // names (Pip-Tazo, Co-trimoxazole). Match on the base molecule name.
+  var DRUG_ALIASES = {
+    vanc: 'vancomycin', vanco: 'vancomycin',
+    piptazo: 'piperacillintazobactam', ptazo: 'piperacillintazobactam', tazocin: 'piperacillintazobactam', zosyn: 'piperacillintazobactam',
+    cotrimoxazole: 'trimethoprimsulfamethoxazole', cotrimoxazol: 'trimethoprimsulfamethoxazole',
+    tmpsmx: 'trimethoprimsulfamethoxazole', tmpsmx: 'trimethoprimsulfamethoxazole', smxtmp: 'trimethoprimsulfamethoxazole', bactrim: 'trimethoprimsulfamethoxazole', septra: 'trimethoprimsulfamethoxazole',
+    unasyn: 'ampicillinsulbactam', maxipime: 'cefepime', flagyl: 'metronidazole', meronem: 'meropenem',
+    targocid: 'teicoplanin', sulperazon: 'cefoperazonesulbactam',
+    augmentin: 'amoxicillinclavulanate', clavulin: 'amoxicillinclavulanate', coamoxiclav: 'amoxicillinclavulanate',
+    fortum: 'ceftazidime', rocephin: 'ceftriaxone', zyvox: 'linezolid', cubicin: 'daptomycin',
+    cancidas: 'caspofungin', mycamine: 'micafungin', ambisome: 'amphotericinb',
+    diflucan: 'fluconazole', vfend: 'voriconazole', tazobactam: 'piperacillintazobactam'
+  };
+  var DRUG_QUALIFIERS = ['empirical', 'empiric', 'iv', 'i v', 'po', 'oral', 'intravenous', 'high dose', 'low dose', 'loading dose', 'extended pulsed', 'extendedpulsed', 'once daily', 'adjunctive', 'prophylaxis', 'targeted', 'directed'];
+
+  function drugKey(n) {
+    var t = String(n || '').toLowerCase();
+    t = t.replace(/&/g, ' and ').replace(/\([^)]*\)/g, ' ');
+    t = t.replace(/[^a-z0-9]+/g, ' ');
+    var words = t.split(' ').filter(function (w) {
+      if (!w) return false;
+      if (DRUG_QUALIFIERS.indexOf(w) >= 0) return false;
+      return true;
+    });
+    t = words.join('');
+    return DRUG_ALIASES[t] || t;
+  }
+
+  function drugParts(n) {
+    var raw = String(n || '');
+    raw = raw.replace(/\([^)]*\)/g, ' ');
+    var parts = raw.split(/\s+with\s+|\s+or\s+|\s+plus\s+|\s*\+\s*|\s*,\s*|\s+and\s+/i)
+      .map(function (x) { return x.trim(); })
+      .filter(function (x) { return x.length > 2; });
+    return parts;
+  }
+
+  function findDrug(name) {
+    var k = drugKey(name);
+    if (k && DRUGS.byName[k]) return { drug: DRUGS.byName[k], exact: true };
+    // prefix match: "vancomycin hydrochloride" -> "vancomycin"
+    var keys = Object.keys(DRUGS.byName);
+    for (var i = 0; i < keys.length; i++) {
+      var dk = keys[i];
+      if (dk.length < 5) continue;
+      if (k.indexOf(dk) === 0 || dk.indexOf(k) === 0) return { drug: DRUGS.byName[dk], exact: false };
+    }
+    return null;
+  }
+
+  function findDrugsForCard(name) {
+    var hits = [], seen = {};
+    var direct = findDrug(name);
+    if (direct) { return { list: [direct.drug], unresolved: [] }; }
+    drugParts(name).forEach(function (part) {
+      var m = findDrug(part);
+      if (m && !seen[drugKey(m.drug.name)]) { seen[drugKey(m.drug.name)] = 1; hits.push(m.drug); }
+    });
+    return { list: hits, unresolved: [] };
+  }
+
+  var NO_PROFILE = {
+    'prednisone': 'Adjunctive corticosteroid, not an antibiotic. The dose and duration are on the regimen card and in the guideline it names.',
+    'aciclovir': 'Antiviral, not an antibiotic. No antibiotic profile applies; the regimen card and its guideline carry the dose.',
+    'ganciclovir': 'Antiviral, not an antibiotic. No antibiotic profile applies; the regimen card and its guideline carry the dose.',
+    'valganciclovir': 'Antiviral, not an antibiotic. No antibiotic profile applies; the regimen card and its guideline carry the dose.',
+    'oseltamivir': 'Antiviral, not an antibiotic. No antibiotic profile applies; the regimen card and its guideline carry the dose.',
+    'teicoplanin': 'No US label. European SmPC (Targocid) profile is being added.',
+    'cefoperazonesulbactam': 'No US label. European SmPC profile is being added.'
+  };
 
   function indexDrugs(obj) {
     var out = { list: [], byName: {}, updated: '' };
@@ -2260,18 +2330,38 @@
 
   function renderDrug(name) {
     ensureDrugSheet();
-    var d = DRUGS.byName[drugKey(name)];
+    var found = findDrugsForCard(name);
+    var d = found.list.length === 1 ? found.list[0] : null;
     $('drugTitle').textContent = name;
-    $('drugSub').textContent = d ? (d.cls || '') : '';
+    $('drugSub').textContent = d ? (d.cls || '') : (found.list.length > 1 ? 'This card names more than one agent' : '');
     var body = $('drugBody');
+    if (!d && found.list.length > 1) {
+      body.innerHTML = '<div class="dsec"><h4>Profiles in this card</h4><p>' +
+        found.list.map(function (x) { return '<button class="dpill" type="button" data-drug="' + esc(x.name) + '">' + esc(x.name) + '</button>'; }).join(' ') +
+        '</p><span class="dsrc">Source: the label of each agent</span></div>';
+      $('drugFoot').textContent = DRUGS.updated ? ('Profiles updated ' + DRUGS.updated) : '';
+      return;
+    }
     if (!d) {
-      body.innerHTML = '<div class="dsec"><h4>Profile</h4><p>No profile is loaded for this agent yet. The app will not fill one in from memory: open the product label or the guideline named on the regimen card.</p>' +
+      var why = NO_PROFILE[drugKey(name)] || 'No profile is loaded for this entry yet. It names a therapy rather than one antibiotic, or an agent the app does not carry: the regimen card and the guideline it names carry the choice and the dose.';
+      body.innerHTML = '<div class="dsec"><h4>Profile</h4><p>' + esc(why) + '</p>' +
         '<span class="dsrc">Source: not loaded</span></div>';
       $('drugFoot').textContent = DRUGS.updated ? ('Profiles updated ' + DRUGS.updated) : '';
       return;
     }
     var html = '';
+    if (d.noLabel) {
+      html += '<div class="dsec"><h4>Label</h4><p>' + esc(d.noLabel) + '</p></div>';
+    }
     DRUG_FIELDS.forEach(function (f) {
+      if (f[0] === 'admin' && d.adminLines && d.adminLines.length) {
+        html += '<div class="dsec"><h4>' + esc(f[1]) + '</h4><div class="dlines">' +
+          d.adminLines.map(function (ln) {
+            return '<div class="dline"><p><b>' + esc(ln.label) + ':</b> ' + esc(ln.text) + '</p>' +
+              '<span class="dsrc">Source: ' + esc(ln.src || (d.src && d.src.admin) || '') + '</span></div>';
+          }).join('') + '</div></div>';
+        return;
+      }
       var v = d[f[0]];
       if (!v) return;
       html += '<div class="dsec"><h4>' + esc(f[1]) + '</h4><p>' + esc(v) + '</p>' +
