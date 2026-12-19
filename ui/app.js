@@ -2175,7 +2175,7 @@
   }
 
   // ---------- interface version indicator ----------
-  var UI_BUILD = 909;
+  var UI_BUILD = 911;
   function paintUIState() {
     var el = $('uiState');
     if (!el) return;
@@ -2240,7 +2240,26 @@
     ['pregnancy', 'Pregnancy and breastfeeding']
   ];
 
+  // The bundled index.html of older installs has no drug sheet markup, and the remote
+  // interface cannot replace index.html. Build the sheet in the DOM when it is missing.
+  function ensureDrugSheet() {
+    if ($('drugSheet')) return;
+    var sh = document.createElement('div');
+    sh.id = 'drugSheet'; sh.className = 'sheet';
+    sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true');
+    sh.setAttribute('aria-labelledby', 'drugTitle'); sh.hidden = true;
+    sh.innerHTML = '<button id="drugClose" class="sheet-close" type="button" aria-label="Close">&times;</button>' +
+      '<p id="drugTitle" class="sheet-title">Drug profile</p>' +
+      '<p id="drugSub" class="sheet-sub"></p>' +
+      '<div id="drugBody" class="drugbody"></div>' +
+      '<p id="drugFoot" class="sheet-foot"></p>';
+    document.body.appendChild(sh);
+    var c = $('drugClose');
+    if (c) c.addEventListener('click', function () { closeDrug(); });
+  }
+
   function renderDrug(name) {
+    ensureDrugSheet();
     var d = DRUGS.byName[drugKey(name)];
     $('drugTitle').textContent = name;
     $('drugSub').textContent = d ? (d.cls || '') : '';
@@ -2326,7 +2345,9 @@
   }
   function openNotices() {
     renderNotices();
-    $('noticesSheet').hidden = false;
+    var nsOpen = $('noticesSheet');
+    nsOpen.hidden = false;
+    requestAnimationFrame(function () { nsOpen.classList.add('on'); });
     markSeen((NOTICES.notices || []).map(function (n) { return n.id; }));
     paintNotices();
     paintUIState();
@@ -2484,7 +2505,11 @@
     $('sync').addEventListener('click', function () { checkUpdates().then(loadNotices); });
     $('bell').addEventListener('click', openNotices);
     $('noticeBanner').addEventListener('click', openNotices);
-    $('closeNotices').addEventListener('click', function () { $('noticesSheet').hidden = true; });
+    $('closeNotices').addEventListener('click', function () {
+      var nsClose = $('noticesSheet');
+      nsClose.classList.remove('on');
+      setTimeout(function () { nsClose.hidden = true; }, 240);
+    });
 
     loadCached();
     paintStamp();
