@@ -2174,6 +2174,26 @@
       });
   }
 
+  // ---------- interface version indicator ----------
+  var UI_BUILD = 908;
+  function paintUIState() {
+    var el = $('uiState');
+    if (!el) return;
+    el.textContent = 'Interface build ' + UI_BUILD + ' · checking the server…';
+    var url = RAW + 'manifest.json?t=' + Date.now();
+    fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (m) {
+      var remote = m.uiVersion || 0;
+      el.textContent = remote > UI_BUILD
+        ? ('Interface build ' + UI_BUILD + ' · a newer one (' + remote + ') is published: tap Reload UI')
+        : ('Interface build ' + UI_BUILD + ' · up to date (server ' + remote + ')');
+    }).catch(function () {
+      el.textContent = 'Interface build ' + UI_BUILD + ' · could not reach the server (offline or blocked)';
+    });
+  }
+
   // ---------- drug profiles ----------
   var DRUGS = { list: [], byName: {}, updated: '' };
   var DRUG_URLS = [RAW + 'drugs3.json', RAW + 'drugs2.json', RAW + 'drugs.json', CDN + 'drugs3.json', CDN + 'drugs2.json', CDN + 'drugs.json', 'drugs3.json', 'drugs2.json', 'drugs.json'];
@@ -2309,6 +2329,7 @@
     $('noticesSheet').hidden = false;
     markSeen((NOTICES.notices || []).map(function (n) { return n.id; }));
     paintNotices();
+    paintUIState();
   }
   function loadNotices() {
     var urls = NOTICE_URLS;
