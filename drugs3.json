@@ -57,7 +57,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -69,7 +69,7 @@
    },
    "moa": "Amoxicillin and clavulanate potassium for oral suspension, USP is an oral antibacterial combination consisting of the semisynthetic antibacterial amoxicillin and the beta-lactamase inhibitor, clavulanate potassium (the potassium salt of clavulanic acid).",
    "spectrum": "Amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL is indicated for the treatment of pediatric patients aged 3 months to 12 years weighing less than or equal to 40 kg with: Recurrent or persistent acute otitis media due to S.",
-   "admin": "Absorption of clavulanate potassium may be enhanced when amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL is administered at the start of a meal.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "in Patients with Hepatic Impairment Hepatically impaired patients should be dosed with caution and hepatic function monitored at regular intervals [see Warnings and Precautions (5.4) ].",
    "geriatric": "Not specified in the label.",
@@ -77,7 +77,29 @@
    "side": "The following clinically significant adverse reactions are described elsewhere in labeling: Anaphylactic reactions [see Warnings and Precautions (5.1) ] Severe Cutaneous Adverse Reactions (SCAR) [see Warnings and Precautions (5.2) ] Drug-Induced Enterocolitis Syndrome (DIES) [see Warnings and Precautions (5.3) ] Hepatic Dysfunction [see Warnings and Precautions (5.4) ] Clostridioides difficile- Associated Diarrhea (CDAD) [see Warnings and Precautions (5.5) ] Skin Rash in Patients with Mononucleosis [see Warnings and Precautions (5.6) ] The most frequently reported adverse reactions (incidence rate > 4 %) were coughing, vomiting, contact dermatitis (i.e., diaper rash), fever, upper respiratory tract infection, and diarrhea.",
    "contra": "History of a serious hypersensitivity reaction (e.g., anaphylaxis or Stevens-Johnson syndrome) to amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL or any other beta-lactams (e.g., penicillins or cephalosporins).",
    "interact": "Coadministration with probenecid is not recommended. ( 7.1 ) Concomitant use of amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL with oral anticoagulants may increase the prolongation of prothrombin time. ( 7.2 ) Coadministration with allopurinol increases the risk of rash.",
-   "pregnancy": "Risk Summary Available data from published epidemiologic studies and pharmacovigilance case reports over several decades of use with amoxicillin and clavulanate during pregnancy have not established a drug-associated risk of major birth defects, miscarriage, or adverse maternal outcomes."
+   "pregnancy": "Risk Summary Available data from published epidemiologic studies and pharmacovigilance case reports over several decades of use with amoxicillin and clavulanate during pregnancy have not established a drug-associated risk of major birth defects, miscarriage, or adverse maternal outcomes.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Oral suspension only: measure water as in the label's mixing table - 65 mL for the 75 mL bottle, 87 mL for the 100 mL bottle and 130 mL for the 150 mL bottle of the 250 mg/62.5 mg per 5 mL suspension; 67 mL, 90 mL and 134 mL for the same bottles of the 125 mg/31.25 mg per 5 mL suspension.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Directions for Mixing, Table 5"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Each 5 mL of reconstituted suspension contains 250 mg amoxicillin with 62.5 mg clavulanic acid (250 mg/62.5 mg strength), or 125 mg with 31.25 mg (125 mg/31.25 mg strength).",
+     "src": "FDA approved labelling (openFDA SPL), 3 Dosage Forms and Strengths"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Oral route; no infusion rate applies. Give at the start of a meal, since absorption of clavulanate potassium may be enhanced then.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Tap the bottle until all powder flows freely, add about two-thirds of the water, replace the cap and shake vigorously, then add the remaining water and shake vigorously again. Shake well before each use, store the reconstituted suspension under refrigeration and discard after 10 days.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Directions for Mixing; How Supplied"
+    }
+   ]
   },
   {
    "name": "Amphotericin B",
@@ -135,7 +157,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -147,7 +169,7 @@
    },
    "moa": "Ampicillin and Sulbactam for Injection, USP is a sterile antibacterial fixed-combination drug product consisting of the semisynthetic antibacterial ampicillin sodium and the beta-lactamase inhibitor sulbactam sodium for intravenous and intramuscular administration. Ampicillin sodium is derived from the penicillin nucleus, 6-aminopenicillanic acid.",
    "spectrum": "Ampicillin and Sulbactam for Injection is indicated for the treatment of infections due to susceptible strains of the designated microorganisms in the conditions listed below.",
-   "admin": "Ampicillin and Sulbactam for Injection may be administered by either the IV or the IM routes.",
+   "admin": "",
    "renal": "The dose of Ampicillin and Sulbactam for Injection in such patients should be administered less frequently in accordance with the usual practice for ampicillin and according to the following recommendations: TABLE 3: Ampicillin And Sulbactam For Injection Dosage Guide for Patients with Renal Impairment Creatinine Clearance (mL/min/1.73m 2 ) Ampicillin and Sulbactam Half-Life (Hours) Recommended Ampicillin And Sulbactam For Injection Dosage ≥ 30 1 1.5 g to 3 g every 6 to 8 hours 15 to 29 5 1.5 g to 3 g every 12 hours 5 to 14 9 1.5 g to 3 g every 24 hours When only serum creatinine is available, the following formula (based on sex, weight, and age of the patient) may be used to convert this value into creatinine clearance.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -155,7 +177,29 @@
    "side": "Adult Patients: Ampicillin and sulbactam for injection is generally well tolerated. The following adverse reactions have been reported in clinical trials.",
    "contra": "The use of ampicillin and sulbactam for injection is contraindicated in individuals with a history of serious hypersensitivity reactions (e.g., anaphylaxis or Stevens-Johnson syndrome) to ampicillin, sulbactam or to other beta-lactam antibacterial drugs (e.g., penicillins and cephalosporins).",
    "interact": "Probenecid decreases the renal tubular secretion of ampicillin and sulbactam. Concurrent use of probenecid with ampicillin and sulbactam for injection may result in increased and prolonged blood levels of ampicillin and sulbactam.",
-   "pregnancy": "Reproduction studies have been performed in mice, rats, and rabbits at doses up to ten (10) times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to ampicillin and sulbactam for injection. There are, however, no adequate and well-controlled studies in pregnant women."
+   "pregnancy": "Reproduction studies have been performed in mice, rats, and rabbits at doses up to ten (10) times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to ampicillin and sulbactam for injection. There are, however, no adequate and well-controlled studies in pregnant women.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Sterile Water for Injection or Bacteriostatic Water for Injection (bacteriostatic water must not be used in newborns). For intravenous drip, dilute the reconstituted solution in 0.9% sodium chloride, 5% dextrose, 5% dextrose and 0.45% sodium chloride, or lactated Ringer's injection.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration; stability table"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Vials: 1 g in 3.5 mL gives 4 mL at 250 mg/mL; 2 g in 6.8 mL gives 8 mL at 250 mg/mL. Direct intravenous use: 250 mg and 500 mg vials in 5 mL; 1 g in 7.4 mL and 2 g in 14.8 mL. For infusion, concentrations up to 30 mg/mL.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, reconstitution table"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Direct intravenous use: 250 mg or 500 mg slowly over 3 to 5 minutes; 1 g or 2 g slowly over at least 10 to 15 minutes. More rapid administration may result in convulsive seizures.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, For Direct Intravenous Use"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Only the solutions listed in the label should be used for infusion. At room temperature, stability is 8 hours in sterile water or 0.9% sodium chloride up to 30 mg/mL, 1 hour in 5% dextrose at 10 to 20 mg/mL, and 8 hours in lactated Ringer's up to 30 mg/mL; refrigerated stability ranges from 1 to 72 hours depending on diluent and concentration.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, stability table"
+    }
+   ]
   },
   {
    "name": "Ampicillin-sulbactam",
@@ -617,7 +661,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -628,14 +672,36 @@
    },
    "moa": "Sterile CLAFORAN (cefotaxime for injection) is a semisynthetic, broad spectrum cephalosporin antibiotic for parenteral administration. It is the sodium salt of 7-[2-(2-amino-4-thiazolyl) glyoxylamido]-3-(hydroxymethyl)-8-oxo-5-thia-1-azabicyclo [4.2.0] oct-2-ene-2-carboxylate 72 (Z)-(o-methyloxime), acetate (ester).",
    "spectrum": "Treatment CLAFORAN is indicated for the treatment of patients with serious infections caused by susceptible strains of the designated microorganisms in the diseases listed below.",
-   "admin": "CLAFORAN may be administered intramuscularly (IM) or intravenously (IV) after reconstitution.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
    "monitor": "BEFORE THERAPY WITH CLAFORAN IS INSTITUTED, CAREFUL INQUIRY SHOULD BE MADE TO DETERMINE WHETHER THE PATIENT HAS HAD PREVIOUS HYPERSENSITIVITY REACTIONS TO CEFOTAXIME SODIUM, CEPHALOSPORINS, PENICILLINS, OR OTHER DRUGS. THIS PRODUCT SHOULD BE GIVEN WITH CAUTION TO PATIENTS WITH TYPE I HYPERSENSITIVITY REACTIONS TO PENICILLIN.",
    "side": "Clinical Trials Experience CLAFORAN is generally well tolerated. The most common adverse reactions have been local reactions following IM or IV injection. Other adverse reactions have been encountered infrequently. The most frequent adverse reactions (greater than 1%) are: Local (4.3%) - Injection site inflammation with IV administration.",
    "contra": "CLAFORAN is contraindicated in patients who have shown hypersensitivity to cefotaxime sodium, or the cephalosporin group of antibiotics.",
-   "pregnancy": "Not specified in the label."
+   "pregnancy": "Not specified in the label.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Sterile Water for Injection for reconstitution. Reconstituted solutions may be further diluted up to 1,000 mL with 0.9% sodium chloride, 5% or 10% dextrose, 5% dextrose with 0.9%, 0.45% or 0.2% sodium chloride, lactated Ringer's, or 8.5% Travasol amino acid injection without electrolytes.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, Compatibility and Stability"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "1 g vial for intramuscular use: 3 mL diluent, 3.4 mL withdrawable, 300 mg/mL. 1 g vial for intravenous use: 10 mL diluent, 10.4 mL withdrawable, 95 mg/mL.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, reconstitution table"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intermittent intravenous use: 1 g or 2 g in 10 mL of Sterile Water for Injection injected over 3 to 5 minutes; cefotaxime should not be administered over a period of less than 3 minutes. Intramuscular doses of 2 g are divided between separate injection sites.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, IV Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Reconstituted 1 g per vial is stable 12 hours (IM, 300 mg/mL) or 24 hours (IV, 95 mg/mL) at or below 22 C, and 7 days refrigerated. Further diluted solutions are stable 24 hours at or below 22 C and 5 days refrigerated. Do not prepare with diluents having a pH above 7.5, such as sodium bicarbonate injection.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration, Compatibility and Stability"
+    }
+   ]
   },
   {
    "name": "Ceftaroline",
