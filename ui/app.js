@@ -63,10 +63,8 @@
   var BUNDLED_NOTICES = {
     version: '1.0', updated: '18 Dec 2026',
     notices: [
-      { id: '2026-12-18-notices', date: '18 Dec 2026', kind: 'info', title: 'Notices are on',
-        body: 'This screen is where source updates and new versions appear. It is read from the same place as the guidelines, so it can be updated without installing a new build.' },
-      { id: '2026-12-18-review', date: '18 Dec 2026', kind: 'warning', title: 'Prototype for review only',
-        body: 'Every dose in this build is transcribed from a guideline table or a product label, but none of it has been signed off for clinical use yet. Treat the numbers as a draft to review.' }
+      { id: '2026-12-18-v210', date: '18 Dec 2026', kind: 'update', title: 'Version 2.10',
+        body: 'Susceptibility safety: every agent starts at ND, any agent marked resistant in any culture is excluded from the regimen, and several cultures are compared together before an agent is offered. Fifty antibiotics are listed, image reading is improved, and the sepsis markers section folds.' }
     ]
   };
   var DATA = BUNDLED;
@@ -535,12 +533,25 @@
       { warning: 'Renal adjustment for ampicillin: review source.' });
     if (g === 'Enterococcus faecium') return R('Linezolid', '600 mg IV', 'Every 12 hours', 'Duration by site',
       'Enterococcus faecium is usually ampicillin resistant, so linezolid or daptomycin (not for pneumonia) is used.', id);
-    if (g === 'E. coli' || g === 'Klebsiella pneumoniae' || g === 'Enterobacter species') {
+    if (/^(Klebsiella oxytoca|Proteus mirabilis|Proteus vulgaris|Enterobacter cloacae|Enterobacter aerogenes|Citrobacter freundii|Citrobacter koseri|Serratia marcescens|Morganella morganii|Providencia stuartii|Enterobacter species)$/.test(g) ||
+        g === 'E. coli' || g === 'Klebsiella pneumoniae') {
       if (susc === 'r') return (function () { var m = meropenem(crcl); return R('Meropenem', m.dose, m.frequency, 'Duration by site',
         'A resistant Enterobacterales isolate takes a carbapenem; the resistance guidance covers the newer beta-lactam combinations.', id); })();
       return R('Ceftriaxone', '2 g IV', 'Once daily', 'Duration by site',
         'A susceptible Enterobacterales isolate is treated with a third-generation cephalosporin once susceptibility is known.', id);
     }
+    if (g === 'Streptococcus pyogenes' || g === 'Streptococcus agalactiae') return R('Penicillin G or ampicillin', 'Ampicillin 2 g IV', 'Every 4 hours', 'Duration by site',
+      'A beta-haemolytic streptococcus is treated with a penicillin; the dose shown is the ampicillin dose already used for enterococcal infection in this app.', id,
+      { warning: 'Renal adjustment for ampicillin: review source.' });
+    if (g === 'Acinetobacter baumannii') return (function () { var m = meropenem(crcl); return R('Meropenem', m.dose, m.frequency, 'Duration by site',
+      'Acinetobacter is treated with a carbapenem when the isolate is susceptible; carbapenem-resistant isolates follow the 2026 resistance guidance, which is not loaded as a separate regimen here.', id); })();
+    if (g === 'Stenotrophomonas maltophilia') return notCoveredCard('Stenotrophomonas maltophilia', 'Trimethoprim-sulfamethoxazole is the agent of choice and the dose is not in the sources loaded here. Open the resistance guidance (IDSA AMR v4.0, 2024) or the local antibiogram before prescribing.');
+    if (g === 'Burkholderia cepacia') return notCoveredCard('Burkholderia cepacia', 'No regimen for Burkholderia is loaded. It is intrinsically resistant to many agents; open the resistance guidance (IDSA AMR v4.0, 2024) and the local antibiogram.');
+    if (g === 'Bacteroides fragilis' || g === 'Clostridium perfringens') return notCoveredCard(g, 'Anaerobes are covered inside the intra-abdominal protocol, which names metronidazole or a beta-lactam with anaerobic cover. The standalone anaerobic dose is not in the sources loaded here, so open that protocol or the source directly.');
+    if (/^Candida/.test(g)) return notCoveredCard(g, 'Fungal treatment is loaded as the candidaemia protocol (IDSA 2016). Choose that source for the agent and dose; this organism card does not invent one.');
+    if (/^Aspergillus/.test(g) || g === 'Mucorales') return notCoveredCard(g, 'Invasive mould treatment is loaded as the mould infection protocol (IDSA 2016 with ECMM 2019). Choose that source for the agent and dose.');
+    if (g === 'Pneumocystis jirovecii') return notCoveredCard('Pneumocystis jirovecii', 'Treatment is loaded as the PJP protocol. Choose that source for the agent, dose and steroid rule.');
+    if (g === 'Legionella pneumophila' || g === 'Mycoplasma pneumoniae' || g === 'Chlamydia pneumoniae') return notCoveredCard(g, 'Atypical cover is written inside the community-acquired pneumonia protocol (ATS/IDSA 2019), which carries the azithromycin and levofloxacin doses. Choose that source.');
     if (g === 'Streptococcus pneumoniae' || g === 'Streptococcus species') {
       if (susc === 'r') return R('Vancomycin with ceftriaxone', v.dose + ', ceftriaxone 2 g IV every 12 hours', v.frequency, 'Duration by site',
         'A penicillin- or cephalosporin-resistant streptococcus takes vancomycin plus a third-generation cephalosporin.', id, { warning: v.warning });
@@ -568,30 +579,150 @@
       'No resistance gene was reported, so the choice follows the organism and the site. ' + caveat, 'hapvap');
   }
 
+  function candidateCard(list, orgName) {
+    var labels = list.map(function (c) {
+      var inf = DATA.infections.filter(function (x) { return x.id === c.id; })[0];
+      return { id: c.id, label: inf ? inf.label : c.id, edition: inf ? inf.edition : '', score: c.score };
+    });
+    return { candidates: labels, orgName: orgName || '', agent: 'Choose the closest source', dose: 'No dose until a source is chosen',
+      frequency: 'Pick one below', duration: 'Pick one below', source: 'This app\'s loaded guidelines', href: '', candidate: true,
+      why: 'The description did not settle on one guideline. Pick the source that fits; the regimen is then built from it with its own guideline and edition.' };
+  }
+
   function notCoveredCard(title, detail) {
     return { agent: title, dose: 'No agent and no dose shown', frequency: 'Review source', duration: 'Review source',
       why: detail, source: 'Review source', href: 'https://www.idsociety.org/guidelines/', notCovered: true };
   }
 
   // ---------- free text matching ----------
-  var MATCH = [
-    [/c\.?\s?difficile|cdiff|pseudomembranous/, 'cdiff'],
-    [/ventilator|vap\b|hospital-acquired pneumonia|hap\b/, 'hapvap'],
-    [/urinary|urosepsis|pyeloneph|catheter-associated uti/, 'cuti'],
-    [/meningitis|encephalitis|\bcsf\b/, 'meningitis'],
-    [/endocarditis|prosthetic valve infection/, 'ie'],
-    [/cellulitis|abscess|necrotising fasciitis|necrotizing fasciitis|soft tissue/, 'ssti'],
-    [/intra-abdominal|intraabdominal|peritonitis|cholangitis|diverticulitis|appendicitis/, 'iai'],
-    [/sepsis|septic shock/, 'sepsis']
+  // Each entry: infection id, English and Arabic keywords with a weight.
+  var KEYS = [
+    { id: 'cdiff', w: 3, k: ['c. difficile', 'c difficile', 'cdiff', 'clostridioides', 'clostridium difficile', 'pseudomembranous', 'colitis', 'diarrhoea', 'diarrhea', 'الاسهال', 'إسهال', 'المطثية'] },
+    { id: 'hapvap', w: 3, k: ['vap', 'ventilator', 'ventilated', 'hospital acquired pneumonia', 'hospital-acquired pneumonia', 'nosocomial pneumonia', 'hap', 'icu pneumonia', 'التهاب رئوي', 'منفسة', 'التنفس الصناعي', 'المستشفى'] },
+    { id: 'cap', w: 3, k: ['community acquired pneumonia', 'community-acquired pneumonia', 'cap ', 'pneumonia', 'pneumonic', 'التهاب رئوي مجتمعي', 'ذات الرئة'] },
+    { id: 'cuti', w: 3, k: ['uti', 'urinary', 'urine', 'pyelonephritis', 'pyeloneph', 'urosepsis', 'catheter associated uti', 'cystitis', 'بول', 'مسالك', 'التهاب مسالك', 'الكلى'] },
+    { id: 'sepsis', w: 2, k: ['sepsis', 'septic', 'septic shock', 'bacteraemia', 'bacteremia', 'sirs', 'تعفن', 'انتان', 'صدمة'] },
+    { id: 'meningitis', w: 3, k: ['meningitis', 'encephalitis', 'csf', 'meningococcal', 'سحايا', 'التهاب سحايا', 'دماغ'] },
+    { id: 'ie', w: 3, k: ['endocarditis', 'prosthetic valve', 'valve infection', 'infective endocarditis', 'صمام', 'التهاب شغاف'] },
+    { id: 'ssti', w: 3, k: ['cellulitis', 'abscess', 'soft tissue', 'necrotising fasciitis', 'necrotizing fasciitis', 'wound', 'surgical site', 'erysipelas', 'جلد', 'خراج', 'نسيج', 'جرح'] },
+    { id: 'iai', w: 3, k: ['intra-abdominal', 'intraabdominal', 'intra abdominal', 'peritonitis', 'cholangitis', 'cholecystitis', 'diverticulitis', 'appendicitis', 'bowel', 'biliary', 'بطني', 'بطن', 'التهاب بريتوني', 'مرارة'] },
+    { id: 'pji', w: 3, k: ['prosthetic joint', 'joint infection', 'periprosthetic', 'septic arthritis', 'مفصل', 'مفصلي'] },
+    { id: 'vom', w: 3, k: ['ventriculitis', 'ventricular drain', 'shunt infection', 'external ventricular', 'eVD', 'بطين'] },
+    { id: 'prostatitis', w: 3, k: ['prostatitis', 'prostate', 'epididymitis', 'بروستاتا', 'البروستات'] },
+    { id: 'crbsi', w: 3, k: ['catheter related', 'catheter-related', 'crbsi', 'line infection', 'central line', 'bloodstream infection', 'bacteraemia line', 'قثطرة', 'قسطرة', 'خط مركزي'] },
+    { id: 'dfi', w: 3, k: ['diabetic foot', 'foot infection', 'foot ulcer', 'قدم سكري', 'قدم'] },
+    { id: 'mould', w: 3, k: ['aspergill', 'mucor', 'mould', 'mold', 'fusarium', 'fungal', 'فطر', 'فطري', 'رشاشية'] },
+    { id: 'candidemia', w: 3, k: ['candidemia', 'candidaemia', 'candida', 'كانديدا', 'مبيضات'] },
+    { id: 'pjp', w: 3, k: ['pjp', 'pneumocystis', 'pcp', 'متكيسة'] },
+    { id: 'influenza', w: 3, k: ['influenza', 'flu', 'انفلونزا', 'إنفلونزا'] },
+    { id: 'hsve', w: 3, k: ['hsv encephalitis', 'herpes encephalitis', 'herpes simplex', 'هربس'] },
+    { id: 'cmv', w: 3, k: ['cmv', 'cytomegalovirus', 'سيتوميجالو'] },
+    { id: 'fn', w: 3, k: ['febrile neutropenia', 'neutropenic sepsis', 'neutropenia', 'neutropenic', 'نقص المناعة', 'العدلات'] },
+    { id: 'aspiration', w: 3, k: ['aspiration', 'aspiration pneumonia', 'shock lung', 'شفط', 'استنشاق'] },
+    { id: 'obstetric', w: 3, k: ['chorioamnionitis', 'endometritis', 'obstetric', 'postpartum', 'puerperal', 'ولادة', 'نفاس', 'رحم'] }
   ];
-  var NOTCOV = /community[- ]acquired pneumonia|aspiration|catheter[- ]related|bloodstream infection|line infection|neutropeni|osteomyelitis|prosthetic joint|prostatitis|epididymitis|chorioamnionitis|endometritis|pelvic inflammatory|diabetic foot|fungal|candidaemia|candidemia|viral/;
 
-  function matchOther(text) {
-    var t = (text || '').toLowerCase(), hits = [];
-    MATCH.forEach(function (m) { if (m[0].test(t)) hits.push(m[1]); });
-    if (hits.length === 1) return hits[0];
-    if (hits.length === 0 && NOTCOV.test(t)) return 'notcovered';
-    return null;
+  // Organism aliases used to read an organism out of free text.
+  var ORG_KEYS = [
+    { id: 'MRSA', k: ['mrsa', 'methicillin resistant staph', 'methicillin-resistant staph'] },
+    { id: 'MSSA', k: ['mssa', 'methicillin sensitive staph', 'methicillin-susceptible staph', 's. aureus', 'staph aureus', 'staphylococcus aureus'] },
+    { id: 'CoNS', k: ['cons', 'coagulase negative', 'coagulase-negative', 's. epidermidis', 'staphylococcus epidermidis'] },
+    { id: 'E. coli', k: ['e. coli', 'e coli', 'escherichia'] },
+    { id: 'Klebsiella pneumoniae', k: ['klebsiella pneumoniae', 'k. pneumoniae', 'klebsiella'] },
+    { id: 'Klebsiella oxytoca', k: ['klebsiella oxytoca', 'k. oxytoca'] },
+    { id: 'Proteus mirabilis', k: ['proteus mirabilis', 'p. mirabilis', 'proteus'] },
+    { id: 'Proteus vulgaris', k: ['proteus vulgaris', 'p. vulgaris'] },
+    { id: 'Enterobacter cloacae', k: ['enterobacter cloacae', 'e. cloacae', 'enterobacter'] },
+    { id: 'Enterobacter aerogenes', k: ['enterobacter aerogenes', 'klebsiella aerogenes', 'e. aerogenes'] },
+    { id: 'Citrobacter freundii', k: ['citrobacter freundii', 'c. freundii', 'citrobacter'] },
+    { id: 'Citrobacter koseri', k: ['citrobacter koseri', 'c. koseri'] },
+    { id: 'Serratia marcescens', k: ['serratia'] },
+    { id: 'Morganella morganii', k: ['morganella'] },
+    { id: 'Providencia stuartii', k: ['providencia'] },
+    { id: 'ESBL-producing Enterobacterales', k: ['esbl', 'extended spectrum', 'extended-spectrum'] },
+    { id: 'Pseudomonas aeruginosa', k: ['pseudomonas', 'p. aeruginosa', 'aeruginosa'] },
+    { id: 'Acinetobacter baumannii', k: ['acinetobacter', 'a. baumannii'] },
+    { id: 'Stenotrophomonas maltophilia', k: ['stenotrophomonas', 'maltophilia'] },
+    { id: 'Burkholderia cepacia', k: ['burkholderia', 'cepacia'] },
+    { id: 'Enterococcus faecalis', k: ['enterococcus faecalis', 'e. faecalis', 'faecalis'] },
+    { id: 'Enterococcus faecium', k: ['enterococcus faecium', 'e. faecium', 'faecium', 'vre', 'vref'] },
+    { id: 'Streptococcus pneumoniae', k: ['streptococcus pneumoniae', 's. pneumoniae', 'pneumococcus', 'pneumococci'] },
+    { id: 'Streptococcus pyogenes', k: ['streptococcus pyogenes', 's. pyogenes', 'group a strep'] },
+    { id: 'Streptococcus agalactiae', k: ['streptococcus agalactiae', 's. agalactiae', 'group b strep'] },
+    { id: 'Bacteroides fragilis', k: ['bacteroides', 'b. fragilis'] },
+    { id: 'Clostridium perfringens', k: ['clostridium perfringens', 'c. perfringens', 'perfringens'] },
+    { id: 'Candida albicans', k: ['candida albicans', 'c. albicans'] },
+    { id: 'Candida glabrata', k: ['candida glabrata', 'c. glabrata', 'glabrata'] },
+    { id: 'Candida auris', k: ['candida auris', 'c. auris'] },
+    { id: 'Candida krusei', k: ['candida krusei', 'c. krusei', 'krusei'] },
+    { id: 'Aspergillus fumigatus', k: ['aspergillus fumigatus', 'a. fumigatus', 'aspergillus'] },
+    { id: 'Aspergillus flavus', k: ['aspergillus flavus', 'a. flavus'] },
+    { id: 'Aspergillus terreus', k: ['aspergillus terreus', 'a. terreus'] },
+    { id: 'Mucorales', k: ['mucor', 'rhizopus', 'mucormycosis', 'mucorales'] },
+    { id: 'Pneumocystis jirovecii', k: ['pneumocystis', 'pjp', 'jirovecii'] },
+    { id: 'Legionella pneumophila', k: ['legionella'] },
+    { id: 'Mycoplasma pneumoniae', k: ['mycoplasma'] },
+    { id: 'Chlamydia pneumoniae', k: ['chlamydia', 'chlamydophila'] }
+  ];
+
+  function normText(t) {
+    var x = String(t || '').toLowerCase();
+    x = x.replace(/[\u064B-\u0652\u0670\u0640]/g, '');          // Arabic diacritics and tatweel
+    x = x.replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و');
+    x = x.replace(/[\u060C\u061B\u061F]/g, ' ');                 // Arabic punctuation
+    x = x.replace(/[^a-z0-9\u0621-\u064A\.\-\s]/g, ' ');
+    x = x.replace(/\s+/g, ' ').trim();
+    return ' ' + x + ' ';
+  }
+
+  function editDistance(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    var m = a.length, n = b.length, prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur.slice();
+    }
+    return prev[n];
+  }
+
+  // Scored candidates, best first. Handles partial words and one-letter typos.
+  function matchText(text) {
+    var t = normText(text), words = t.split(' ').filter(function (w) { return w.length > 2; });
+    var out = [];
+    KEYS.forEach(function (e) {
+      var score = 0, hits = [];
+      e.k.forEach(function (kw) {
+        var k = normText(kw).trim();
+        if (!k) return;
+        if (t.indexOf(' ' + k) >= 0) { score += e.w; hits.push(kw); return; }
+        var parts = k.split(' ');
+        var allParts = parts.every(function (p) {
+          if (p.length < 4) return t.indexOf(' ' + p) >= 0;
+          return words.some(function (w) { return w === p || (w.length > 4 && editDistance(w, p) <= 1); });
+        });
+        if (allParts) { score += e.w - 0.5; hits.push(kw); }
+      });
+      if (score > 0) out.push({ id: e.id, score: score, hits: hits.slice(0, 3) });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+
+  function organismInText(text) {
+    var t = normText(text), best = null;
+    ORG_KEYS.forEach(function (e) {
+      e.k.forEach(function (kw) {
+        var k = normText(kw).trim();
+        if (k && t.indexOf(' ' + k) >= 0) {
+          if (!best || k.length > best.len) best = { id: e.id, len: k.length, kw: kw };
+        }
+      });
+    });
+    return best ? best.id : null;
   }
 
   // ---------- state ----------
@@ -600,12 +731,208 @@
     allergy: 'none', sepsis: false, risk: false, immuno: false,
     selected: [], other: '', severity: 'severe', valve: 'native',
     rtype: 'none', site: 'Blood', organism: 'MSSA', susc: 'unknown', panel: 'Blood Culture Identification', gene: 'none',
-    pjpSev: 'mild', prostType: 'cbp', mdr: [], panel: 'bcid2', mrsa: 'nd', susc: {}, genes: [], markers: {}, mode: 'start', results: []
+    pjpSev: 'mild', prostType: 'cbp', mdr: [], panel: 'bcid2', mrsa: 'nd', susc: {}, genes: [], markers: {}, mode: 'start', results: [],
+    cultures: [], ci: 0, files: [], nextFid: 1, nextCid: 1, extract: []
   };
 
-  var ORGANISMS = ['MSSA', 'MRSA', 'Coagulase-negative staphylococcus', 'E. coli', 'Klebsiella pneumoniae', 'ESBL-producing Enterobacterales', 'Pseudomonas aeruginosa', 'Enterobacter species', 'Enterococcus faecalis', 'Enterococcus faecium', 'Streptococcus pneumoniae', 'Streptococcus species', 'Candida species', 'Other'];
+  var ORGANISMS = [
+    'MSSA', 'MRSA', 'Coagulase-negative staphylococcus',
+    'E. coli', 'Klebsiella pneumoniae', 'Klebsiella oxytoca', 'Proteus mirabilis', 'Proteus vulgaris',
+    'Enterobacter cloacae', 'Enterobacter aerogenes', 'Citrobacter freundii', 'Citrobacter koseri',
+    'Serratia marcescens', 'Morganella morganii', 'Providencia stuartii', 'ESBL-producing Enterobacterales',
+    'Pseudomonas aeruginosa', 'Acinetobacter baumannii', 'Stenotrophomonas maltophilia', 'Burkholderia cepacia',
+    'Enterococcus faecalis', 'Enterococcus faecium',
+    'Streptococcus pneumoniae', 'Streptococcus pyogenes', 'Streptococcus agalactiae', 'Streptococcus species',
+    'Bacteroides fragilis', 'Clostridium perfringens',
+    'Candida albicans', 'Candida glabrata', 'Candida auris', 'Candida krusei', 'Candida species',
+    'Aspergillus fumigatus', 'Aspergillus flavus', 'Aspergillus terreus', 'Mucorales',
+    'Pneumocystis jirovecii', 'Legionella pneumophila', 'Mycoplasma pneumoniae', 'Chlamydia pneumoniae',
+    'Other'
+  ];
   var SITES = ['Blood', 'Urine', 'Sputum or BAL', 'Wound or skin', 'Intra-abdominal', 'CSF', 'Surveillance swab'];
   var GENES = [['none', 'None reported'], ['mecA', 'mecA'], ['vanA', 'vanA'], ['KPC', 'KPC'], ['NDM', 'NDM'], ['OXA-48', 'OXA-48'], ['CTX-M', 'CTX-M']];
+
+  function blankCulture(kind) {
+    var c = { rtype: kind || 'culture', site: 'Blood', cdate: '', cmethod: 'culture', organism: '', panel: 'bcid2', mrsa: 'nd', susc: {}, genes: [], cid: state.nextCid || 1 };
+    state.nextCid = (state.nextCid || 1) + 1;
+    return c;
+  }
+  function cultures() {
+    if (!state.cultures || !state.cultures.length) {
+      state.cultures = [blankCulture('culture')];
+      state.ci = 0;
+    }
+    state.cultures.forEach(function (c) {
+      if (!c.cid) { c.cid = state.nextCid || 1; state.nextCid = (state.nextCid || 1) + 1; }
+    });
+    return state.cultures;
+  }
+  function cultureById(cid) {
+    var list = cultures();
+    for (var i = 0; i < list.length; i++) if (String(list[i].cid) === String(cid)) return list[i];
+    return null;
+  }
+  function filesFor(cid) {
+    return (state.files || []).filter(function (f) { return String(f.cid) === String(cid); });
+  }
+  function activeCulture() {
+    var list = cultures();
+    if (state.ci >= list.length) state.ci = 0;
+    return list[state.ci];
+  }
+  function cultureSummary(c, i) {
+    var kind = c.rtype === 'pcr' ? 'Panel' : (c.rtype === 'pending' ? 'Pending' : (c.rtype === 'none' ? 'Empty' : 'Culture'));
+    var bits = [kind];
+    if (c.site) bits.push(c.site);
+    if (c.organism) bits.push(c.organism);
+    var nf = filesFor(c.cid).length;
+    if (nf) bits.push(nf + (nf === 1 ? ' file' : ' files'));
+    return bits.join(' · ');
+  }
+  function saveEditor() {
+    var c = activeCulture();
+    c.rtype = $('rtype').value;
+    c.site = $('site').value;
+    c.cdate = ($('cdate') || {}).value || '';
+    c.cmethod = ($('cmethod') || {}).value || 'culture';
+    c.organism = $('organism').value;
+    var pSel = $('panel'); if (pSel) c.panel = pSel.value;
+    var mSel = $('mrsa'); if (mSel) c.mrsa = mSel.value;
+    c.susc = state.susc;
+    c.genes = state.genes;
+  }
+  function loadEditor() {
+    var c = activeCulture();
+    $('rtype').value = c.rtype;
+    if ($('site')) $('site').value = c.site;
+    if ($('cdate')) $('cdate').value = c.cdate || '';
+    if ($('cmethod')) $('cmethod').value = c.cmethod || 'culture';
+    if (c.organism) $('organism').value = c.organism;
+    if ($('panel')) $('panel').value = c.panel || 'bcid2';
+    if ($('mrsa')) $('mrsa').value = c.mrsa || 'nd';
+    state.susc = sanitizeSusc(c.susc);
+    state.genes = c.genes || [];
+    renderCultureFields();
+    renderSuscGrid();
+    renderGeneGrid();
+    renderCultureList();
+    renderFiles();
+    renderExtract();
+  }
+  function renderFiles() {
+    var host = $('filesPanel');
+    if (!host) return;
+    if (!state.files || !state.files.length) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    var list = cultures();
+    var opts = function (selected) {
+      return list.map(function (c, i) {
+        return '<option value="' + c.cid + '"' + (String(c.cid) === String(selected) ? ' selected' : '') + '>' +
+          esc('Culture ' + (i + 1) + ' · ' + (c.organism || c.rtype)) + '</option>';
+      }).join('') + '<option value="new">New culture…</option>';
+    };
+    var rows = state.files.map(function (f) {
+      var thumb = f.thumb ? '<img class="fthumb" src="' + f.thumb + '" alt="">' : '<span class="fthumb">' + (/\.pdf$/i.test(f.name) ? 'PDF' : 'file') + '</span>';
+      var st = f.state === 'reading' ? 'reading…' : (f.state === 'failed' ? (f.note || 'not read') : (f.note || ''));
+      return '<div class="frow" data-fid="' + f.id + '">' +
+        '<input class="fchk" type="checkbox" data-fsel="' + f.id + '">' +
+        thumb +
+        '<span class="fmeta"><span class="fname">' + esc(f.name) + '</span>' +
+        '<span class="fsub">' + esc((f.type || 'file').replace('application/', '').replace('image/', 'image ')) + ' · ' + Math.max(1, Math.round((f.size || 0) / 1024)) + ' KB' + (st ? ' · ' + esc(st) : '') + '</span></span>' +
+        '<span class="fassign"><select data-fmove="' + f.id + '">' + opts(f.cid) + '</select></span>' +
+        '<button class="fdel" type="button" data-fdel="' + f.id + '" aria-label="Remove this file">x</button>' +
+        '</div>';
+    }).join('');
+    host.innerHTML = '<div class="fp-head"><b>Documents</b><span class="fsub">' + state.files.length + ' file' + (state.files.length === 1 ? '' : 's') + '</span></div>' +
+      rows +
+      '<div class="fp-actions"><select id="bulkTarget">' + opts(list[state.ci] ? list[state.ci].cid : '') + '</select>' +
+      '<button class="ghost small" id="bulkAssign" type="button">Assign ticked files</button></div>' +
+      '<p class="fp-note">Each file is read on the device and its fields go into the culture it is assigned to. Nothing is applied until you confirm it.</p>';
+
+    Array.prototype.forEach.call(host.querySelectorAll('[data-fmove]'), function (sel) {
+      sel.addEventListener('change', function () {
+        var id = parseInt(sel.getAttribute('data-fmove'), 10);
+        var f = state.files.filter(function (x) { return x.id === id; })[0];
+        if (!f) return;
+        if (sel.value === 'new') {
+          saveEditor();
+          state.cultures.push(blankCulture('culture'));
+          var nc = state.cultures[state.cultures.length - 1];
+          state.ci = state.cultures.length - 1;
+          state.susc = {}; state.genes = [];
+          f.cid = nc.cid;
+          loadEditor();
+        } else {
+          f.cid = parseInt(sel.value, 10);
+          state.extract = (state.extract || []).filter(function (r) { return !(String(r.cid) === String(f.cid) && r.source === f.name); });
+        }
+        renderCultureList();
+        renderFiles();
+        runFileOcr(f);
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-fdel]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = parseInt(b.getAttribute('data-fdel'), 10);
+        state.files = state.files.filter(function (x) { return x.id !== id; });
+        renderFiles(); renderCultureList();
+      });
+    });
+    var bulk = $('bulkAssign');
+    if (bulk) bulk.addEventListener('click', function () {
+      var picked = Array.prototype.map.call(host.querySelectorAll('[data-fsel]:checked'), function (c) { return parseInt(c.getAttribute('data-fsel'), 10); });
+      if (!picked.length) { setUploadStatus('Tick the files you want to assign first.', 'bad'); return; }
+      var tgt = $('bulkTarget').value;
+      var cid;
+      if (tgt === 'new') {
+        saveEditor();
+        state.cultures.push(blankCulture('culture'));
+        cid = state.cultures[state.cultures.length - 1].cid;
+        state.ci = state.cultures.length - 1;
+        state.susc = {}; state.genes = [];
+        loadEditor();
+      } else {
+        cid = parseInt(tgt, 10);
+      }
+      picked.forEach(function (id) {
+        var f = state.files.filter(function (x) { return x.id === id; })[0];
+        if (f) f.cid = cid;
+      });
+      renderFiles(); renderCultureList();
+      state.files.filter(function (f) { return picked.indexOf(f.id) >= 0; }).forEach(function (f) { runFileOcr(f); });
+    });
+  }
+
+  function renderCultureList() {
+    var host = $('cultureList');
+    if (!host) return;
+    var list = cultures();
+    host.innerHTML = list.map(function (c, i) {
+      return '<span class="cuchip' + (i === state.ci ? ' on' : '') + '" data-ci="' + i + '">' +
+        '<b>' + esc(cultureSummary(c, i)) + '</b>' +
+        (list.length > 1 ? '<button class="cuX" type="button" data-cdel="' + i + '" aria-label="Remove this entry">x</button>' : '') +
+        '</span>';
+    }).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('[data-ci]'), function (el) {
+      el.addEventListener('click', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-cdel') !== null) return;
+        saveEditor();
+        state.ci = parseInt(el.getAttribute('data-ci'), 10);
+        loadEditor();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-cdel]'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var i = parseInt(b.getAttribute('data-cdel'), 10);
+        state.cultures.splice(i, 1);
+        if (!state.cultures.length) state.cultures = [blankCulture('culture')];
+        if (state.ci >= state.cultures.length) state.ci = state.cultures.length - 1;
+        state.susc = {}; state.genes = [];
+        loadEditor();
+      });
+    });
+  }
 
   function readInputs() {
     state.weight = num($('weight').value);
@@ -623,6 +950,7 @@
     var pSel = $('panel'); if (pSel) state.panel = pSel.value;
     var mSel = $('mrsa'); if (mSel) state.mrsa = mSel.value;
     var dEl = $('cdate'); if (dEl) state.cdate = dEl.value;
+    saveEditor();
   }
 
   // ---------- render ----------
@@ -781,10 +1109,33 @@
   }
 
   // ---------- cultures, panels, document extraction ----------
-  var ANTIBIOTICS = ['Ampicillin', 'Oxacillin', 'Cefazolin', 'Ceftriaxone', 'Cefepime',
-    'Piperacillin-tazobactam', 'Meropenem', 'Ertapenem', 'Ciprofloxacin', 'Levofloxacin',
-    'Gentamicin', 'Amikacin', 'Vancomycin', 'Linezolid', 'Daptomycin', 'Clindamycin',
-    'Metronidazole', 'Trimethoprim-sulfamethoxazole', 'Colistin'];
+  var ANTIBIOTICS = [
+    // penicillins and beta-lactam / beta-lactamase inhibitor combinations
+    'Ampicillin', 'Amoxicillin-clavulanate', 'Ampicillin-sulbactam', 'Oxacillin', 'Piperacillin-tazobactam',
+    'Cefoperazone-sulbactam', 'Ceftazidime-avibactam', 'Ceftolozane-tazobactam', 'Meropenem-vaborbactam',
+    'Imipenem-relebactam', 'Cefiderocol',
+    // cephalosporins
+    'Cefazolin', 'Cefuroxime', 'Ceftriaxone', 'Cefotaxime', 'Ceftazidime', 'Cefepime', 'Ceftaroline',
+    // carbapenems
+    'Meropenem', 'Imipenem', 'Ertapenem',
+    // monobactam
+    'Aztreonam',
+    // polymyxins
+    'Colistin', 'Polymyxin B',
+    // glycopeptides, oxazolidinones, lipopeptides
+    'Vancomycin', 'Teicoplanin', 'Linezolid', 'Tedizolid', 'Daptomycin',
+    // quinolones
+    'Ciprofloxacin', 'Levofloxacin', 'Moxifloxacin',
+    // aminoglycosides
+    'Gentamicin', 'Tobramycin', 'Amikacin',
+    // tetracyclines
+    'Tigecycline', 'Minocycline', 'Doxycycline',
+    // macrolides and others
+    'Azithromycin', 'Clarithromycin', 'Clindamycin', 'Metronidazole', 'Trimethoprim-sulfamethoxazole',
+    'Fosfomycin', 'Nitrofurantoin', 'Rifampicin',
+    // antifungals
+    'Fluconazole', 'Caspofungin', 'Micafungin', 'Anidulafungin', 'Amphotericin B', 'Voriconazole'
+  ];
 
   var GENES = [
     { id: 'mecA', label: 'mecA or mecC', means: 'methicillin resistance' },
@@ -879,9 +1230,29 @@
     }
   }
 
+  function validSusc(v) { return v === 's' || v === 'i' || v === 'r' || v === 'nd'; }
+
+  function sanitizeSusc(obj) {
+    var out = {};
+    if (!obj || typeof obj !== 'object') return out;
+    Object.keys(obj).forEach(function (k) {
+      if (ANTIBIOTICS.indexOf(k) >= 0) {
+        var v = String(obj[k] || '').toLowerCase();
+        if (validSusc(v) && v !== 'nd') out[k] = v;
+      }
+    });
+    return out;
+  }
+
+  function resistantCount(obj) {
+    if (!obj) return 0;
+    return Object.keys(obj).filter(function (k) { return obj[k] === 'r'; }).length;
+  }
+
   function renderSuscGrid() {
     var host = $('suscGrid');
     if (!host) return;
+    state.susc = sanitizeSusc(state.susc);
     host.innerHTML = ANTIBIOTICS.map(function (a) {
       var v = state.susc[a] || 'nd';
       var opts = ['nd', 's', 'i', 'r'].map(function (k) {
@@ -930,16 +1301,37 @@
 
   function parseCultureText(text) {
     var rows = [];
-    var t = text.replace(/\r/g, '');
+    var t = String(text || '').replace(/\r/g, '');
     var orgMatch = t.match(/(?:organism|isolate|growth of|grew)[:\s]+([A-Z][a-z]+ [a-z]+)/i);
-    if (orgMatch) rows.push({ field: 'Organism', value: orgMatch[1].trim(), source: 'text pattern', confirmed: false });
+    var orgName = orgMatch ? orgMatch[1].trim() : organismInText(t);
+    if (orgName) rows.push({ field: 'Organism', value: orgName, source: 'text pattern', confirmed: false });
+    var colonyMatch = t.match(/(?:colony count|colonies|culture count)[:\s]+([^\n]{1,40})/i);
+    if (colonyMatch) rows.push({ field: 'Colony count', value: colonyMatch[1].trim(), source: 'text pattern', confirmed: false });
     var dateMatch = t.match(/(?:collected|collection date|specimen date)[:\s]+(\d{4}-\d{2}-\d{2}|\d{2}[\/.]\d{2}[\/.]\d{4})/i);
     if (dateMatch) rows.push({ field: 'Collected', value: dateMatch[1], source: 'text pattern', confirmed: false });
-    ANTIBIOTICS.forEach(function (a) {
-      var re = new RegExp(a.split('-')[0] + '[a-z\\-\\/ ]{0,20}\\s*[:=]?\\s*(S|I|R)\\b', 'i');
-      var m = t.match(re);
-      if (m) rows.push({ field: a, value: m[1].toUpperCase(), source: 'text pattern', confirmed: false });
+
+    // Susceptibility: read line by line, longest agent name first, one result per line.
+    var seen = {};
+    t.split('\n').forEach(function (line) {
+      var low = line.toLowerCase();
+      var hit = null;
+      ANTIBIOTICS.forEach(function (a) {
+        var al = a.toLowerCase();
+        if (low.indexOf(al) < 0) return;
+        if (hit && hit.a.length >= a.length) return;
+        var after = low.charAt(low.indexOf(al) + al.length);
+        if (/[a-z]/.test(after)) return;            // do not read Ampicillin inside Ampicillin-sulbactam
+        hit = { a: a, at: low.indexOf(al) };
+      });
+      if (!hit || seen[hit.a]) return;
+      var rest = line.slice(hit.at + hit.a.length);
+      var m = rest.match(/(?:^|[\s:=<>(\u2265\u2264])(S|I|R)(?![A-Za-z])/);
+      if (m) {
+        seen[hit.a] = 1;
+        rows.push({ field: hit.a, value: m[1].toUpperCase(), source: 'text pattern', confirmed: false });
+      }
     });
+
     GENES.forEach(function (g) {
       var key = g.label.split(' or ')[0].replace('-like', '');
       if (new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[:=]?\\s*(detected|positive|\\+)', 'i').test(t)) {
@@ -949,10 +1341,13 @@
     return rows;
   }
 
+
   function renderExtract() {
     var wrap = $('extractWrap');
     var host = $('extractTable');
     if (!wrap || !host) return;
+    var cidNow = activeCulture().cid;
+    extractRows = extractFor(cidNow);
     if (!extractRows.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
     host.innerHTML = extractRows.map(function (r, i) {
@@ -971,7 +1366,8 @@
 
   function applyExtract() {
     var applied = 0;
-    extractRows.forEach(function (r) {
+    var cidNow = activeCulture().cid;
+    extractFor(cidNow).forEach(function (r) {
       if (!r.confirmed) return;
       if (r.field === 'Collected') { $('cdate').value = r.value; applied++; return; }
       if (r.field === 'Organism') {
@@ -992,60 +1388,257 @@
     renderSuscGrid(); renderGeneGrid();
     if (typeof renderDecision === 'function') renderDecision();
     setUploadStatus(applied + ' confirmed field' + (applied === 1 ? '' : 's') + ' applied to the form.', 'ok');
+    saveEditor(); renderCultureList();
   }
 
   function loadTesseract() {
     if (window.Tesseract) return Promise.resolve(window.Tesseract);
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/vendor/tesseract.min.js';
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
       s.onload = function () { window.Tesseract ? resolve(window.Tesseract) : reject(new Error('no Tesseract')); };
       s.onerror = function () { reject(new Error('download failed')); };
       document.head.appendChild(s);
     });
   }
 
-  function handleFile(file) {
-    if (!file) return;
-    extractRows = [];
-    var name = file.name || '';
-    if (/\.(txt|csv)$/i.test(name) || (file.type || '').indexOf('text') === 0) {
-      var fr = new FileReader();
-      fr.onload = function () {
-        extractRows = parseCultureText(String(fr.result || ''));
-        setUploadStatus(extractRows.length ? 'Text read. Check each row before applying it.' : 'No culture fields recognised in that text. Enter them by hand.', extractRows.length ? '' : 'bad');
-        renderExtract();
+  // Grayscale, contrast stretch and upscale before OCR; returns a data URL.
+  function preprocessImage(file, rotate) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = img.width < 1200 ? Math.min(3, 1800 / Math.max(1, img.width)) : 1.6;
+          var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+          var rot = rotate || 0;
+          var cw = (rot === 90 || rot === 270) ? h : w;
+          var ch = (rot === 90 || rot === 270) ? w : h;
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+          ctx.translate(cw / 2, ch / 2);
+          ctx.rotate(rot * Math.PI / 180);
+          ctx.drawImage(img, -w / 2, -h / 2, w, h);
+          var d = ctx.getImageData(0, 0, cw, ch), px = d.data, i, n = px.length;
+          var min = 255, max = 0;
+          for (i = 0; i < n; i += 4) {
+            var g = (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114) | 0;
+            px[i] = px[i + 1] = px[i + 2] = g;
+            if (g < min) min = g;
+            if (g > max) max = g;
+          }
+          var span = Math.max(1, max - min);
+          for (i = 0; i < n; i += 4) {
+            var v = ((px[i] - min) * 255 / span);
+            v = v < 128 ? v * 0.82 : 255 - (255 - v) * 0.82;
+            v = Math.max(0, Math.min(255, v));
+            px[i] = px[i + 1] = px[i + 2] = v;
+          }
+          ctx.putImageData(d, 0, 0);
+          URL.revokeObjectURL(url);
+          resolve(cv.toDataURL('image/png'));
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        }
       };
-      fr.readAsText(file);
-      return;
-    }
-    if (/^image\//.test(file.type || '')) {
-      setUploadStatus('Reading the image on this device. The text engine downloads once, then works offline.', '');
-      loadTesseract().then(function (T) {
-        return T.recognize(file, 'eng');
-      }).then(function (res) {
-        var text = (res && res.data && res.data.text) || '';
-        extractRows = parseCultureText(text);
-        setUploadStatus(extractRows.length
-          ? 'Text read from the image. OCR can misread names and letters: check every row.'
-          : 'The image was read but no culture fields were recognised. Enter them by hand.', extractRows.length ? '' : 'bad');
-        renderExtract();
-      }).catch(function () {
-        setUploadStatus('The text engine could not be loaded, so the image was not read. Enter the fields by hand, or paste the report text.', 'bad');
-      });
-      return;
-    }
-    if (/pdf/i.test(file.type || '')) {
-      setUploadStatus('PDFs are not read on the device yet. Copy the text out of the PDF and paste it, or enter the fields by hand.', 'bad');
-      return;
-    }
-    setUploadStatus('That file type is not read. Use an image, a text file, or enter the fields by hand.', 'bad');
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
   }
+
+  function ocrRead(T, src) {
+    return T.recognize(src, 'eng+ara').then(function (res) {
+      return ((res && res.data && res.data.text) || '').trim();
+    });
+  }
+
+  function thumbFor(file) {
+    return new Promise(function (resolve) {
+      if (!/^image\//.test(file.type || '')) { resolve(''); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var size = 76;
+          var cv = document.createElement('canvas'); cv.width = size; cv.height = size;
+          var ctx = cv.getContext('2d');
+          var s0 = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - s0) / 2, (img.height - s0) / 2, s0, s0, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          resolve(cv.toDataURL('image/jpeg', 0.7));
+        } catch (e) { URL.revokeObjectURL(url); resolve(''); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(''); };
+      img.src = url;
+    });
+  }
+
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    return new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+      sc.onload = function () {
+        if (!window.pdfjsLib) { reject(new Error('no pdfjs')); return; }
+        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'; } catch (e) { }
+        resolve(window.pdfjsLib);
+      };
+      sc.onerror = function () { reject(new Error('pdf reader did not load')); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function readPdf(file) {
+    return loadPdfJs().then(function (pdfjs) {
+      return file.arrayBuffer().then(function (buf) {
+        return pdfjs.getDocument({ data: buf }).promise;
+      }).then(function (doc) {
+        var pages = [];
+        var chain = Promise.resolve();
+        for (var i = 1; i <= Math.min(doc.numPages, 12); i++) {
+          (function (n) {
+            chain = chain.then(function () {
+              return doc.getPage(n).then(function (page) {
+                return page.getTextContent().then(function (tc) {
+                  var text = tc.items.map(function (it) { return it.str; }).join(' ');
+                  if (text.replace(/\s/g, '').length >= 20) { pages.push(text); return null; }
+                  // scanned page: render it and OCR the picture
+                  var vp = page.getViewport({ scale: 2 });
+                  var cv = document.createElement('canvas');
+                  cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+                  return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () {
+                    return loadTesseract();
+                  }).then(function (T) {
+                    return ocrRead(T, cv.toDataURL('image/png'));
+                  }).then(function (t) { if (t) pages.push(t); }).catch(function () { });
+                });
+              });
+            });
+          })(i);
+        }
+        return chain.then(function () { return pages.join('\n'); });
+      });
+    });
+  }
+
+  function readTextFile(file) {
+    return new Promise(function (resolve) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result || '')); };
+      fr.onerror = function () { resolve(''); };
+      fr.readAsText(file);
+    });
+  }
+
+  function readOneFile(file) {
+    var name = file.name || '';
+    if (/\.(txt|csv)$/i.test(name) || (file.type || '').indexOf('text') === 0) return readTextFile(file);
+    if (/pdf/i.test(file.type || '') || /\.pdf$/i.test(name)) return readPdf(file);
+    if (/^image\//.test(file.type || '')) {
+      return loadTesseract().then(function (T) {
+        return preprocessImage(file, 0).then(function (clean) {
+          if (!clean) throw new Error('image could not be prepared');
+          return ocrRead(T, clean).then(function (text) {
+            if (text.length >= 40) return text;
+            return preprocessImage(file, 90).then(function (c90) { return c90 ? ocrRead(T, c90) : ''; })
+              .then(function (t90) {
+                if (t90.length > text.length) return t90;
+                return preprocessImage(file, 270).then(function (c270) { return c270 ? ocrRead(T, c270) : ''; })
+                  .then(function (t270) { return t270.length > text.length ? t270 : text; });
+              });
+          });
+        });
+      });
+    }
+    return Promise.reject(new Error('that file type is not read'));
+  }
+
+  function extractFor(cid) {
+    return (state.extract || []).filter(function (r) { return String(r.cid) === String(cid); });
+  }
+
+  function mergeExtractFor(cid, rows, fileName) {
+    if (!state.extract) state.extract = [];
+    var existing = {};
+    state.extract.forEach(function (r) {
+      if (String(r.cid) === String(cid)) existing[r.field] = r;
+    });
+    rows.forEach(function (r) {
+      var row = { field: r.field, value: r.value, source: fileName || r.source || 'text pattern', confirmed: false, cid: cid };
+      if (existing[r.field]) {
+        if (String(existing[r.field].value).toLowerCase() === String(r.value).toLowerCase()) return;
+        row.field = r.field + ' (2)';
+      }
+      state.extract.push(row);
+    });
+    extractRows = extractFor(cid);
+  }
+
+  function runFileOcr(f) {
+    f.state = 'reading';
+    renderFiles();
+    return readOneFile(f.file).then(function (text) {
+      if (!text || text.replace(/\s/g, '').length < 12) {
+        f.state = 'failed';
+        f.note = 'could not be read: the text came back almost empty. Try a straighter photo with more light.';
+        renderFiles();
+        return;
+      }
+      var rows = parseCultureText(text);
+      if (!rows.length) {
+        f.state = 'failed';
+        f.note = 'read, but no culture fields were recognised.';
+        renderFiles();
+        return;
+      }
+      mergeExtractFor(f.cid, rows, f.name);
+      f.state = 'done';
+      f.note = rows.length + ' field' + (rows.length === 1 ? '' : 's') + ' read, none confirmed yet.';
+      renderFiles();
+      renderCultureList();
+      setUploadStatus('Read ' + rows.length + ' field' + (rows.length === 1 ? '' : 's') + ' from ' + f.name + '. Each one is listed below as not confirmed until you tick it.', '');
+      if (String(activeCulture().cid) === String(f.cid)) renderExtract();
+    }).catch(function (e) {
+      f.state = 'failed';
+      f.note = (e && e.message) || 'could not be read';
+      renderFiles();
+    });
+  }
+
+  function handleFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var target = activeCulture();
+    var chain = Promise.resolve();
+    files.forEach(function (file) {
+      var rec = { id: state.nextFid++, name: file.name || ('file ' + state.nextFid), type: file.type || '', size: file.size || 0, file: file, cid: target.cid, state: 'new', note: '', thumb: '' };
+      state.files.push(rec);
+      chain = chain.then(function () {
+        return thumbFor(file).then(function (t) { rec.thumb = t; renderFiles(); });
+      });
+    });
+    chain.then(function () {
+      renderFiles();
+      renderCultureList();
+      if (files.length > 1) setUploadStatus(files.length + ' files added. Tick the ones you want and assign them to a culture, or move each file with its own menu.', '');
+      // a single file keeps the old behaviour: read it into the active culture straight away
+      if (files.length === 1) {
+        var only = state.files[state.files.length - 1];
+        runFileOcr(only);
+      }
+    });
+  }
+
+  function handleFile(file) { handleFiles([file]); }
+
 
   function wireCultures() {
     if (!$('uploadBtn')) return;
     $('uploadBtn').addEventListener('click', function () { $('uploadInput').click(); });
-    $('uploadInput').addEventListener('change', function () { handleFile(this.files && this.files[0]); this.value = ''; });
+    $('uploadInput').addEventListener('change', function () { handleFiles(this.files); this.value = ''; });
     $('extractApply').addEventListener('click', applyExtract);
     $('cmethod').addEventListener('change', function () {
       state.rtype = this.value === 'culture' ? 'culture' : 'pcr';
@@ -1054,17 +1647,65 @@
       renderCultureFields();
     });
     var panelEl = $('panel');
-    if (panelEl) panelEl.addEventListener('change', function () { state.panel = this.value; renderCultureFields(); });
-    $('mrsa').addEventListener('change', function () { state.mrsa = this.value; });
+    if (panelEl) panelEl.addEventListener('change', function () { state.panel = this.value; saveEditor(); renderCultureFields(); renderCultureList(); });
+    var orgEl = $('organism');
+    if (orgEl) orgEl.addEventListener('change', function () {
+      state.susc = {};
+      renderSuscGrid();
+      saveEditor();
+      renderCultureList();
+    });
+    $('mrsa').addEventListener('change', function () { state.mrsa = this.value; saveEditor(); });
+    if ($('addCulture')) $('addCulture').addEventListener('click', function () {
+      saveEditor();
+      state.cultures.push(blankCulture('culture'));
+      state.ci = state.cultures.length - 1;
+      state.susc = {}; state.genes = [];
+      loadEditor();
+    });
+    if ($('addPanel')) $('addPanel').addEventListener('click', function () {
+      saveEditor();
+      state.cultures.push(blankCulture('pcr'));
+      state.ci = state.cultures.length - 1;
+      state.susc = {}; state.genes = [];
+      loadEditor();
+    });
+    renderCultureList();
+    renderFiles();
     renderSuscGrid(); renderGeneGrid();
   }
 
   // ---------- sepsis markers ----------
+  var SSC = 'Surviving Sepsis Campaign 2021, Evans et al., Intensive Care Med 2021;47:1181-1247';
   var MARKERS = [
-    { id: 'wbc', label: 'White cell count', unit: '10^9/L' },
-    { id: 'crp', label: 'C-reactive protein', unit: 'mg/L' },
-    { id: 'pct', label: 'Procalcitonin', unit: 'ng/mL' }
+    { id: 'wbc', label: 'White cell count', unit: '10^9/L',
+      interp: 'No guideline loaded here sets a white cell count threshold for starting or stopping antibiotics; the decision rests on clinical evaluation.',
+      src: SSC + ', antimicrobial initiation recommendations 15-16' },
+    { id: 'crp', label: 'C-reactive protein', unit: 'mg/L',
+      interp: 'No guideline loaded here sets a C-reactive protein threshold for starting or stopping antibiotics.',
+      src: SSC },
+    { id: 'pct', label: 'Procalcitonin', unit: 'ng/mL',
+      interp: 'Suggests against using procalcitonin plus clinical evaluation to decide when to start antimicrobials, compared with clinical evaluation alone (recommendation 16, weak, very low quality of evidence).',
+      src: SSC + ', recommendation 16' }
   ];
+
+  var MK_KEY = 'abx.markers.v1';
+  function mkPrefs() {
+    try {
+      var o = JSON.parse(localStorage.getItem(MK_KEY) || 'null');
+      if (!o || typeof o !== 'object') o = {};
+      if (typeof o.section !== 'boolean') o.section = false;
+      if (!o.cards || typeof o.cards !== 'object') o.cards = {};
+      return o;
+    } catch (e) { return { section: false, cards: {} }; }
+  }
+  function mkSave(p) {
+    try { localStorage.setItem(MK_KEY, JSON.stringify(p)); } catch (e) { }
+  }
+  function cardOpen(id) {
+    var p = mkPrefs();
+    return p.cards[id] === undefined ? true : !!p.cards[id];
+  }
 
   function markerRows(id) {
     if (!state.markers[id]) state.markers[id] = [];
@@ -1114,10 +1755,17 @@
           '<span class="munit">' + esc(m.unit) + '</span>' +
           '<button class="mdel" type="button" data-m="' + m.id + '" data-i="' + i + '">x</button></div>';
       }).join('');
-      return '<div class="marker"><div class="markerhead"><b>' + esc(m.label) + '</b><span class="munit">' + esc(m.unit) + '</span></div>' +
+      var open = cardOpen(m.id);
+      return '<div class="marker' + (open ? '' : ' shut') + '" data-card="' + m.id + '">' +
+        '<button class="markerhead" type="button" data-fold="' + m.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<b>' + esc(m.label) + '</b><span class="munit">' + esc(m.unit) + '</span>' +
+        '<span class="mchev" aria-hidden="true">v</span></button>' +
+        '<div class="markerbody">' +
         body + '<button class="ghost small" type="button" data-add="' + m.id + '">Add reading</button>' +
-        sparkline(m.id) + '<p class="mdelta">' + esc(deltaText) + '</p></div>';
-    }).join('') + '<p class="note">Trend is the direction between the first and last reading. No cut-off or decision rule for these markers is loaded in this app, so none is shown.</p>';
+        sparkline(m.id) + '<p class="mdelta">' + esc(deltaText) + '</p>' +
+        '<p class="mnote">' + esc(m.interp) + '</p>' +
+        '<p class="msrc">Source: ' + esc(m.src) + '</p></div></div>';
+    }).join('') + '<p class="note">Trend is the direction between the first and last reading. Every line above names its source. No numeric cut-off is shown because none of the sources loaded here sets one for these markers.</p>';
 
     Array.prototype.forEach.call(host.querySelectorAll('.mval, .mdate'), function (el) {
       el.addEventListener('change', function () {
@@ -1139,6 +1787,17 @@
         renderMarkers();
       });
     });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-fold]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-fold');
+        var p = mkPrefs();
+        p.cards[id] = !cardOpen(id);
+        mkSave(p);
+        renderMarkers();
+      });
+    });
+    var sec = $('markersSection');
+    if (sec) sec.classList.toggle('shut', !mkPrefs().section);
   }
 
   // ---------- start vs modify ----------
@@ -1229,16 +1888,41 @@
     });
     setMode(state.mode || 'start');
     renderMarkers();
+    var mt = $('markersToggle');
+    if (mt) mt.addEventListener('click', function () {
+      var p2 = mkPrefs();
+      p2.section = !p2.section;
+      mkSave(p2);
+      var sec = $('markersSection');
+      if (sec) sec.classList.toggle('shut', !p2.section);
+      mt.setAttribute('aria-expanded', p2.section ? 'true' : 'false');
+    });
+    var secNow = $('markersSection');
+    if (secNow) secNow.classList.toggle('shut', !mkPrefs().section);
+    if (mt) mt.setAttribute('aria-expanded', mkPrefs().section ? 'true' : 'false');
     renderDecision();
   }
 
   function cardHTML(r, index) {
+    if (r.candidate) {
+      var btns = r.candidates.map(function (c) {
+        return '<button class="cand" type="button" data-pick="' + esc(c.id) + '"><b>' + esc(c.label) + '</b><span>' + esc(c.edition) + '</span></button>';
+      }).join('');
+      var more = '';
+      if (state.moreCandidates && state.moreCandidates.length) {
+        more = '<button class="cand more" type="button" data-more="1"><b>Show all sources</b><span>' + state.moreCandidates.length + ' more</span></button>';
+      }
+      return '<div class="regimen candwrap"><p class="agent">' + esc(r.agent) + '</p>' +
+        '<p class="candwhy">' + esc(r.why) + '</p>' +
+        (r.orgName ? '<p class="candorg">Organism read from the description: <b>' + esc(r.orgName) + '</b>. Its coverage is added to the regimen.</p>' : '') +
+        '<div class="candlist">' + btns + more + '</div></div>';
+    }
     if (r.notCovered) {
       return '<div class="notcov"><div class="t">' + esc(r.agent) + ' — not covered</div><div class="d">' + esc(r.why) + '</div></div>';
     }
     var h = '<div class="regimen">';
     if (r.tag) h += '<span class="tag">' + esc(r.tag) + '</span>';
-    h += '<p class="agent">' + esc(r.agent) + '</p>';
+    h += '<p class="agent"><button class="agentbtn" type="button" data-drug="' + esc(r.agent) + '">' + esc(r.agent) + '</button></p>';
     var longDose = r.dose.length > 42;
     h += '<p class="dose' + (longDose ? ' long' : '') + '">' + esc(r.dose) + '</p>';
     h += '<div class="kv"><div><b>Frequency</b>' + esc(r.frequency) + '</div><div><b>Duration</b>' + esc(r.duration) + '</div>' +
@@ -1260,6 +1944,12 @@
     if (!state.results.length) { host.innerHTML = ''; return; }
     var shared = state.sharedNote ? '<div class="note" style="margin-bottom:11px">' + esc(state.sharedNote) + '</div>' : '';
     var mdrBanner = '';
+    var rc = resistantCount(state.susc);
+    if (rc >= 8 && rc === Object.keys(state.susc || {}).length) {
+      mdrBanner += '<div class="mdrbanner warn"><b>Every agent entered is resistant</b>' +
+        '<span>' + rc + ' agents are marked R and none S or I. That is possible in a highly resistant isolate, but it is also what a mistaken entry looks like. Check the susceptibility grid before acting on this regimen.</span>' +
+        '<span class="mdrbanner-src">Entered in Cultures</span></div>';
+    }
     if (state.mdr.length) {
       var names = state.mdr.map(function (id) {
         for (var i = 0; i < MDR.length; i++) if (MDR[i].id === id) return MDR[i].label;
@@ -1269,7 +1959,46 @@
         '<span>Risk factors: ' + esc(names.join('; ')) + '. Escalate cover for the organism and source per the guideline named on each card, and tailor to the patient\'s prior cultures and local susceptibilities.</span>' +
         '<span class="mdrbanner-src">Risk factors: IDSA AMR guidance v4.0 2024 · Tamma et al., CID 2023 · ATS/IDSA 2016 HAP/VAP</span></div>';
     }
-    host.innerHTML = shared + mdrBanner + state.results.map(cardHTML).join('');
+    var collective = '';
+    var ents = cultures().filter(function (c) { return c.organism && Object.keys(c.susc || {}).length; });
+    if (ents.length > 1) {
+      var names = {};
+      ents.forEach(function (c) { Object.keys(c.susc).forEach(function (a) { names[a] = 1; }); });
+      var rows = Object.keys(names).map(function (a) {
+        var cells = ents.map(function (c) {
+          var v = (c.susc[a] || 'nd').toUpperCase();
+          var cls = v === 'R' ? 'cu-r' : (v === 'S' ? 'cu-s' : 'cu-nd');
+          return '<span class="' + cls + '" title="' + esc(c.organism) + '">' + v + '</span>';
+        }).join('');
+        var anyR = ents.some(function (c) { return c.susc[a] === 'r'; });
+        return '<div class="curow' + (anyR ? ' curow-r' : '') + '"><span class="cuan">' + esc(a) + '</span><span class="cucells">' + cells + '</span></div>';
+      }).join('');
+      var heads = ents.map(function (c) { return '<span class="cuhead">' + esc(c.organism) + '</span>'; }).join('');
+      collective = '<div class="regimen collective"><p class="agent">Across ' + ents.length + ' isolates</p>' +
+        '<p class="candwhy">An agent is only offered when it is susceptible or not done in every isolate. Any R in any isolate removes it.</p>' +
+        '<div class="cuhead-row"><span class="cuan"></span><span class="cucells">' + heads + '</span></div>' + rows + '</div>';
+    }
+    host.innerHTML = shared + mdrBanner + collective + state.results.map(cardHTML).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('[data-pick]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-pick');
+        if (state.selected.indexOf(id) < 0) state.selected.push(id);
+        state.other = '';
+        var otherEl = $('other'); if (otherEl) otherEl.value = '';
+        state.moreCandidates = null;
+        build();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-more]'), function (b) {
+      b.addEventListener('click', function () {
+        var all = (state.moreCandidates || []).map(function (x) { return { id: x.id, score: 0 }; });
+        var first = state.results[0];
+        var list = first && first.candidates ? first.candidates.map(function (c) { return { id: c.id, score: 0 }; }).concat(all) : all;
+        state.moreCandidates = null;
+        state.results = [candidateCard(list, first ? first.orgName : null)];
+        renderResults();
+      });
+    });
   }
 
   // ---------- run ----------
@@ -1280,19 +2009,21 @@
     state.results = []; state.sharedNote = '';
 
     var ids = state.selected.slice();
+    var textOrg = state.other ? organismInText(state.other) : null;
     if (state.other) {
-      var m = matchOther(state.other);
-      if (!m) {
-        state.results = [notCoveredCard('Needs clinical review',
-          'The description entered did not match a guideline in this app with confidence, so no regimen is offered. Choose a source from the list, or review the source directly.')];
+      var ranked = matchText(state.other);
+      var top = ranked.length ? ranked[0] : null;
+      if (top && (top.score >= 3 || ranked.length === 1)) {
+        if (ids.indexOf(top.id) < 0) ids.push(top.id);
+      } else if (ranked.length) {
+        state.results = [candidateCard(ranked.slice(0, 3), textOrg)];
+        renderResults(); return;
+      } else {
+        var all = DATA.infections.map(function (x) { return { id: x.id, score: 0 }; });
+        state.results = [candidateCard(all.slice(0, 6), textOrg)];
+        state.moreCandidates = all.slice(6);
         renderResults(); return;
       }
-      if (m === 'notcovered') {
-        state.results = [notCoveredCard('Not covered in this version',
-          'This infection is on the not-covered list. The guideline for it is not loaded, so the app shows no agent and no dose.')];
-        renderResults(); return;
-      }
-      if (ids.indexOf(m) < 0) ids.push(m);
     }
 
 
@@ -1310,16 +2041,27 @@
     if (crcl == null) { $('error').hidden = false; $('error').textContent = 'Enter serum creatinine (or a measured CrCl).'; renderResults(); return; }
 
     var produced = [];
+    saveEditor();
+    var entries = cultures().filter(function (c) { return c.organism && (c.rtype === 'culture' || c.rtype === 'pcr' || c.rtype === 'pending'); });
     ids.forEach(function (id) {
       var inf = DATA.infections.filter(function (x) { return x.id === id; })[0];
       var p = Object.assign({}, state, { immuno: state.immuno, severity: id === 'pjp' ? (state.pjpSev === 'severe' ? 'pjpsevere' : 'pjp') : (id === 'prostatitis' ? state.prostType : state.severity) });
-      var r = null;
-      if (state.rtype === 'pcr' && state.gene && state.gene !== 'none') r = pcrResult(p, weight, crcl);
-      else if (state.rtype === 'culture' && state.organism) r = definitive(state.organism, state.susc, p, weight, crcl, id) || empiric(id, p, weight, crcl);
-      else r = empiric(id, p, weight, crcl);
-      if (!r) r = notCoveredCard(inf ? inf.label : 'Infection', 'No regimen is loaded for this combination.');
-      r.tag = inf ? inf.label + ' · ' + inf.edition : 'Source';
-      produced.push(r);
+      if (entries.length) {
+        entries.forEach(function (c) {
+          var p2 = Object.assign({}, p, { site: c.site || p.site });
+          var r = definitive(c.organism, 'unknown', p2, weight, crcl, id) || empiric(id, p2, weight, crcl);
+          if (!r) r = notCoveredCard(inf ? inf.label : 'Infection', 'No regimen is loaded for this combination.');
+          var where = (c.rtype === 'pcr' ? 'Panel' : 'Culture') + ': ' + (c.site || 'site not set') + ' · ' + c.organism;
+          r.tag = inf ? inf.label + ' · ' + inf.edition : 'Source';
+          r.why = where + '. ' + (r.why || '');
+          produced.push(r);
+        });
+      } else {
+        var r = empiric(id, p, weight, crcl);
+        if (!r) r = notCoveredCard(inf ? inf.label : 'Infection', 'No regimen is loaded for this combination.');
+        r.tag = inf ? inf.label + ' · ' + inf.edition : 'Source';
+        produced.push(r);
+      }
     });
 
     // merge identical agents across sources
@@ -1336,6 +2078,52 @@
       }
     });
 
+    // Exclude any agent that is resistant in ANY entered culture, and record which entry blocks it.
+    var entriesAll = cultures().filter(function (c) { return c.susc && Object.keys(c.susc).length; });
+    var blocked = {};
+    entriesAll.forEach(function (c, idx) {
+      Object.keys(c.susc).forEach(function (a) {
+        if (c.susc[a] === 'r') {
+          var key = a.toLowerCase();
+          if (!blocked[key]) blocked[key] = { agent: a, where: [] };
+          blocked[key].where.push(cultureSummary(c, idx));
+        }
+      });
+    });
+    function agentBlocked(name) {
+      var n = String(name || '').toLowerCase();
+      var hit = null;
+      Object.keys(blocked).forEach(function (k) {
+        if (!hit && (n === k || n.indexOf(k) >= 0 || k.indexOf(n) >= 0)) hit = blocked[k];
+      });
+      return hit;
+    }
+    var excluded = [];
+    merged = merged.filter(function (r) {
+      var b = agentBlocked(r.agent);
+      if (!b) return true;
+      excluded.push({ agent: r.agent, where: b.where });
+      return false;
+    });
+    if (excluded.length) {
+      var lines = excluded.map(function (e) { return e.agent + ' (resistant in ' + e.where.join(', ') + ')'; });
+      state.sharedNote = 'Excluded because the isolate is resistant: ' + lines.join('; ') + '. A resistant agent is never offered, not even as an alternative.';
+    }
+    if (!merged.length && excluded.length) {
+      merged.push(notCoveredCard('No agent left after the susceptibility result',
+        'Every agent this regimen could use is marked resistant in the culture entered: ' + excluded.map(function (e) { return e.agent; }).join(', ') +
+        '. Confirm the susceptibility entry, or review the source for a combination outside this regimen.'));
+    }
+
+    if (textOrg) {
+      var firstId = ids[0] || state.selected[0] || 'sepsis';
+      var orgCard = definitive(textOrg, 'unknown', Object.assign({}, state, { site: state.site }), weight, crcl, firstId);
+      if (orgCard) {
+        orgCard.tag = 'Organism named in the description';
+        orgCard.why = 'Read from the free text: ' + textOrg + '. ' + (orgCard.why || '');
+        merged.unshift(orgCard);
+      }
+    }
     state.results = state.results.concat(merged);
     renderResults();
   }
@@ -1384,6 +2172,99 @@
         label.textContent = DATA.live ? 'Live' : 'Bundled';
         setTimeout(paintStamp, 2500);
       });
+  }
+
+  // ---------- drug profiles ----------
+  var DRUGS = { list: [], byName: {}, updated: '' };
+  var DRUG_URLS = [RAW + 'drugs.json', CDN + 'drugs.json', 'drugs.json'];
+
+  function drugKey(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  function indexDrugs(obj) {
+    var out = { list: [], byName: {}, updated: '' };
+    if (!obj || !obj.drugs) return out;
+    out.updated = obj.updated || '';
+    obj.drugs.forEach(function (d) {
+      if (!d || !d.name) return;
+      out.list.push(d);
+      out.byName[drugKey(d.name)] = d;
+      (d.aliases || []).forEach(function (a) { out.byName[drugKey(a)] = d; });
+    });
+    return out;
+  }
+
+  function loadDrugs() {
+    var attempt = function (i) {
+      if (i >= DRUG_URLS.length) return Promise.reject(new Error('no drugs file'));
+      return fetch(DRUG_URLS[i] + (DRUG_URLS[i].indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (obj) { DRUGS = indexDrugs(obj); })
+        .catch(function () { return attempt(i + 1); });
+    };
+    return attempt(0).catch(function () { });
+  }
+
+  var DRUG_FIELDS = [
+    ['cls', 'Class'],
+    ['moa', 'Mechanism of action'],
+    ['spectrum', 'Spectrum and use'],
+    ['dose', 'Dosing in this app'],
+    ['admin', 'Administration tips'],
+    ['renal', 'Renal and hepatic adjustment'],
+    ['monitor', 'Monitoring'],
+    ['side', 'Side effects'],
+    ['contra', 'Contraindications'],
+    ['interact', 'Drug interactions'],
+    ['pregnancy', 'Pregnancy and breastfeeding']
+  ];
+
+  function renderDrug(name) {
+    var d = DRUGS.byName[drugKey(name)];
+    $('drugTitle').textContent = name;
+    $('drugSub').textContent = d ? (d.cls || '') : '';
+    var body = $('drugBody');
+    if (!d) {
+      body.innerHTML = '<div class="dsec"><h4>Profile</h4><p>No profile is loaded for this agent yet. The app will not fill one in from memory: open the product label or the guideline named on the regimen card.</p>' +
+        '<span class="dsrc">Source: not loaded</span></div>';
+      $('drugFoot').textContent = DRUGS.updated ? ('Profiles updated ' + DRUGS.updated) : '';
+      return;
+    }
+    var html = '';
+    DRUG_FIELDS.forEach(function (f) {
+      var v = d[f[0]];
+      if (!v) return;
+      html += '<div class="dsec"><h4>' + esc(f[1]) + '</h4><p>' + esc(v) + '</p>' +
+        (d.src && d.src[f[0]] ? '<span class="dsrc">Source: ' + esc(d.src[f[0]]) + '</span>' : '') + '</div>';
+    });
+    if (d.tags && d.tags.length) {
+      html = '<div class="dsec"><h4>At a glance</h4><p>' + d.tags.map(function (t) { return '<span class="dpill">' + esc(t) + '</span>'; }).join('') + '</p></div>' + html;
+    }
+    body.innerHTML = html || '<div class="dsec"><p>No sections loaded for this agent.</p></div>';
+    $('drugFoot').textContent = (d.source ? ('Reference: ' + d.source + '. ') : '') + (DRUGS.updated ? ('Profiles updated ' + DRUGS.updated + '.') : '');
+  }
+
+  function openDrug(name) {
+    renderDrug(name);
+    var sh = $('drugSheet');
+    sh.hidden = false;
+    requestAnimationFrame(function () { sh.classList.add('on'); });
+  }
+  function closeDrug() {
+    var sh = $('drugSheet');
+    sh.classList.remove('on');
+    setTimeout(function () { sh.hidden = true; }, 220);
+  }
+
+  function wireDrugs() {
+    if ($('drugClose')) $('drugClose').addEventListener('click', closeDrug);
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== document.body) {
+        if (t.getAttribute && t.getAttribute('data-drug')) { openDrug(t.getAttribute('data-drug')); return; }
+        t = t.parentNode;
+      }
+    });
+    loadDrugs().then(function () { });
   }
 
   // ---------- notices ----------
@@ -1447,7 +2328,7 @@
 
   // ---------- contact ----------
   var CONTACT_TO = 'sis.support.eg@gmail.com';
-  function contactEndpoint() { return (DATA && DATA.contactEndpoint) || ''; }
+  function contactEndpoint() { return (DATA && DATA.contactEndpoint) || 'https://formspree.io/f/xyejddbe'; }
 
   function contactBody() {
     var name = ($('cName').value || '').trim();
@@ -1502,7 +2383,14 @@
     fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ subject: b.subject, name: b.name, email: b.email, message: b.message + '\n\n' + b.details })
+      body: JSON.stringify({
+        _subject: b.subject,
+        name: b.name,
+        email: b.email,
+        message: b.message + '\n\n' + b.details,
+        version: (DATA && DATA.version) || '',
+        device: (navigator.userAgent || '').slice(0, 240)
+      })
     }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       setContactStatus('Message sent. A reply comes to ' + b.email + '.', 'ok');
@@ -1568,6 +2456,7 @@
     wireDrawer();
     wireMdr();
     wireContact();
+    wireDrugs();
     wireCultures();
     wireMarkersGate();
     renderSources();
