@@ -2176,7 +2176,7 @@
 
   // ---------- drug profiles ----------
   var DRUGS = { list: [], byName: {}, updated: '' };
-  var DRUG_URLS = [RAW + 'drugs2.json', RAW + 'drugs.json', CDN + 'drugs2.json', CDN + 'drugs.json', 'drugs2.json', 'drugs.json'];
+  var DRUG_URLS = [RAW + 'drugs3.json', RAW + 'drugs2.json', RAW + 'drugs.json', CDN + 'drugs3.json', CDN + 'drugs2.json', CDN + 'drugs.json', 'drugs3.json', 'drugs2.json', 'drugs.json'];
 
   function drugKey(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
