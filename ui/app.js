@@ -2176,7 +2176,7 @@
 
   // ---------- drug profiles ----------
   var DRUGS = { list: [], byName: {}, updated: '' };
-  var DRUG_URLS = [RAW + 'drugs.json', CDN + 'drugs.json', 'drugs.json'];
+  var DRUG_URLS = [RAW + 'drugs2.json', RAW + 'drugs.json', CDN + 'drugs2.json', CDN + 'drugs.json', 'drugs2.json', 'drugs.json'];
 
   function drugKey(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
@@ -2210,7 +2210,9 @@
     ['spectrum', 'Spectrum and use'],
     ['dose', 'Dosing in this app'],
     ['admin', 'Administration tips'],
-    ['renal', 'Renal and hepatic adjustment'],
+    ['renal', 'Renal adjustment'],
+    ['hepatic', 'Hepatic adjustment'],
+    ['geriatric', 'Geriatric use'],
     ['monitor', 'Monitoring'],
     ['side', 'Side effects'],
     ['contra', 'Contraindications'],
