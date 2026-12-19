@@ -269,7 +269,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -280,14 +280,36 @@
    },
    "moa": "Aztreonam is a bactericidal agent that acts by inhibition of bacterial cell wall synthesis. Aztreonam has activity in the presence of some beta-lactamases, both penicillinases and cephalosporinases, of Gram-negative and Gram-positive bacteria.",
    "spectrum": "To reduce the development of drug-resistant bacteria and maintain the effectiveness of aztreonam for injection, USP and other antibacterial drugs, aztreonam for injection should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.",
-   "admin": "in Adult Patients Aztreonam for injection may be administered intravenously or by intramuscular injection.",
+   "admin": "",
    "renal": "in Adult Patients Prolonged serum levels of aztreonam may occur in patients with transient or persistent renal insufficiency. Therefore, the dosage of aztreonam for injection should be halved in patients with estimated creatinine clearances between 10 and 30 mL/min/1.73 m 2 after an initial loading dose of 1 or 2 g.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
    "monitor": "Both animal and human data suggest that aztreonam for injection, USP is rarely cross-reactive with other beta-lactam antibiotics and weakly immunogenic. Treatment with aztreonam can result in hypersensitivity reactions in patients with or without prior exposure. (See CONTRAINDICATIONS .",
    "side": "To report SUSPECTED ADVERSE REACTIONS, contact Fresenius Kabi USA, LLC at 1-800-551-7176 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch. Local reactions such as phlebitis/thrombophlebitis following intravenous administration, and discomfort/swelling at the injection site following intramuscular administration occurred at rates of approximately 1.9% and 2.4%, respectively.",
    "contra": "This preparation is contraindicated in patients with known hypersensitivity to aztreonam or any other component in the formulation.",
-   "pregnancy": "In pregnant women, aztreonam crosses the placenta and enters the fetal circulation. Developmental toxicity studies in pregnant rats and rabbits with daily doses of aztreonam up to 1,800 and 1,200 mg/kg, respectively, revealed no evidence of embryotoxicity or fetotoxicity or teratogenicity."
+   "pregnancy": "In pregnant women, aztreonam crosses the placenta and enters the fetal circulation. Developmental toxicity studies in pregnant rats and rabbits with daily doses of aztreonam up to 1,800 and 1,200 mg/kg, respectively, revealed no evidence of embryotoxicity or fetotoxicity or teratogenicity.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Constitute with the diluent supplied for the vial and shake immediately and vigorously. Intravenous infusion solutions may be prepared in sodium chloride and other compatible solutions; do not admix with any local anaesthetic agent.",
+     "src": "FDA approved labelling (openFDA SPL), Preparation of Parenteral Solutions; Intramuscular Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Supplied as 1 g per 20 mL single-dose vial and 2 g per 30 mL single-dose vial. Solutions for intravenous infusion at concentrations not exceeding 2% w/v are the ones with the stated stability.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied; Stability of Intravenous and Intramuscular Solutions"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Bolus injection: inject slowly directly into a vein, or into the tubing of a suitable administration set, over 3 to 5 minutes. Intermittent infusion: complete the infusion within a 20 to 60 minute period.",
+     "src": "FDA approved labelling (openFDA SPL), Intravenous Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "When aztreonam is given with another drug that is not pharmaceutically compatible, flush the common delivery tube before and after with a compatible infusion solution and do not deliver the two simultaneously. Solutions at 2% w/v or less must be used within 48 hours at 20 to 25 C or within 7 days refrigerated.",
+     "src": "FDA approved labelling (openFDA SPL), Intravenous Administration; Stability of Intravenous and Intramuscular Solutions"
+    }
+   ]
   },
   {
    "name": "Caspofungin",
@@ -949,7 +971,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -961,7 +983,7 @@
    },
    "moa": "Ertapenem sodium is a carbapenem antibiotic [see Clinical Pharmacology ( 12.4 )].",
    "spectrum": "Ertapenem for injection is a penem antibacterial indicated in adult patients and pediatric patients (3 months of age and older) for the treatment of the following moderate to severe infections caused by susceptible bacteria: Complicated intra-abdominal infections.",
-   "admin": "Patients 3 months to 12 years of age should be administered 15 mg/kg twice daily (not to exceed 1 gram/day intravenously or intramuscularly).",
+   "admin": "",
    "renal": "Table Prophylaxis Guidelines for Adults Indication Daily Dose (IV) Adults Recommended Duration of Total Antimicrobial Treatment Prophylaxis of surgical site infection following elective colorectal surgery 1 gram Single intravenous dose given 1 hour prior to surgical incision Patients with Renal Impairment Ertapenem for injection may be used for the treatment of infections in adult patients with renal impairment.",
    "hepatic": "Males: (weight in kg) × (140-age in years (72) × serum creatinine (mg/100 mL) Females: (0.85) x (value calculated for males) Patients with Hepatic Impairment No dose adjustment recommendations can be made in patients with hepatic impairment [see Use in Specific Populations ( 8.7 ) and Clinical Pharmacology ( 12.3 )].",
    "geriatric": "Of the 1,835 patients in Phase 2b/3 trials treated with ertapenem for injection, approximately 26 percent were 65 and over, while approximately 12 percent were 75 and over.",
@@ -969,7 +991,29 @@
    "side": "The following are described in greater detail in the Warnings and Precautions section.",
    "contra": "Ertapenem for injection is contraindicated in patients with known hypersensitivity to any component of this product or to other drugs in the same class or in patients who have demonstrated anaphylactic reactions to beta-lactams.",
    "interact": "Co-administration with probenecid inhibits the renal excretion of ertapenem and is therefore not recommended. ( 7.1 ) The concomitant use of ertapenem and valproic acid/divalproex sodium is generally not recommended.",
-   "pregnancy": "( 2.4 , 8.6 , 12.3 ) Pregnancy Risk Summary Available data from a small number of post-marketing cases with ertapenem for injection use in pregnancy are insufficient to inform any drug-associated risks for major birth defects, miscarriage, or adverse maternal or fetal outcomes."
+   "pregnancy": "( 2.4 , 8.6 , 12.3 ) Pregnancy Risk Summary Available data from a small number of post-marketing cases with ertapenem for injection use in pregnancy are insufficient to inform any drug-associated risks for major birth defects, miscarriage, or adverse maternal or fetal outcomes.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the 1 g vial with 10 mL of Water for Injection, 0.9% sodium chloride injection, or bacteriostatic water for injection, using a 21-gauge or smaller needle (a needleless IV system is not recommended). Then immediately transfer the contents to 50 mL of 0.9% sodium chloride injection. Do not use diluents containing dextrose, and do not mix or co-infuse with other medications.",
+     "src": "FDA approved labelling (openFDA SPL), 2.7 Preparation and Reconstitution; 2 Dosage and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "1 g vial reconstituted with 10 mL and then diluted into 50 mL of 0.9% sodium chloride injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.7 Preparation and Reconstitution"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Infuse over 30 minutes, in both the treatment and the prophylactic regimens.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Do not mix or co-infuse with other medications, and never use dextrose-containing diluents. Reconstituted solution diluted in 0.9% sodium chloride may be stored at 25 C and used within 6 hours, or refrigerated for 24 hours and used within 4 hours after removal from refrigeration. Do not store the lyophilized powder above 25 C.",
+     "src": "FDA approved labelling (openFDA SPL), 2.7; 16.2 Storage and Handling"
+    }
+   ]
   },
   {
    "name": "Fluconazole",
