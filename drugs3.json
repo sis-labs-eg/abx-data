@@ -1789,7 +1789,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1801,7 +1801,7 @@
    },
    "moa": "The tetracyclines are primarily bacteriostatic and are thought to exert their antimicrobial effect by the inhibition of protein synthesis. The tetracyclines, including minocycline, have a similar antimicrobial spectrum of activity against a wide range of gram-positive and gram-negative organisms. Cross-resistance of these organisms to tetracycline is common.",
    "spectrum": "Minocycline hydrochloride capsules USP are indicated in the treatment of the following infections due to susceptible strains of the designated microorganisms: Rocky Mountain spotted fever, typhus fever and the typhus group, Q fever, rickettsialpox and tick fevers caused by rickettsiae.",
-   "admin": "For the treatment of syphilis, the usual dosage of minocycline hydrochloride should be administered over a period of 10 to 15 days.",
+   "admin": "",
    "renal": "The pharmacokinetics of minocycline in patients with renal impairment (CL CR < 80mL/min) have not been fully characterized.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -1809,7 +1809,29 @@
    "side": "Due to oral minocycline's virtually complete absorption, side effects to the lower bowel, particularly diarrhea, have been infrequent. The following adverse reactions have been observed in patients receiving tetracyclines: Body as a whole : Fever and discoloration of secretions.",
    "contra": "This drug is contraindicated in persons who have shown hypersensitivity to any of the tetracyclines or to any of the components of the product formulation.",
    "interact": "Because tetracyclines have been shown to depress plasma prothrombin activity, patients who are on anticoagulant therapy may require downward adjustment of their anticoagulant dosage. Since bacteriostatic drugs may interfere with the bactericidal action of penicillin, it is advisable to avoid giving tetracycline-class drugs in conjunction with penicillin.",
-   "pregnancy": "Risk Summary All pregnancies have a background risk of birth defects, loss, or other adverse outcome regardless of drug exposure. There are no adequate and well-controlled studies on the use of minocycline in pregnant women."
+   "pregnancy": "Risk Summary All pregnancies have a background risk of birth defects, loss, or other adverse outcome regardless of drug exposure. There are no adequate and well-controlled studies on the use of minocycline in pregnant women.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Not applicable to this oral presentation: minocycline hydrochloride capsules are swallowed with fluid. Ingestion of an adequate amount of fluid with tetracycline capsules and tablets is recommended to reduce the risk of oesophageal irritation and ulceration.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Capsules, taken with or without food.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Not applicable to an oral dose. The label warns that the usual dosage and frequency of minocycline differ from the other tetracyclines, and that exceeding the recommended dose may increase side effects.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Take with an adequate amount of fluid.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    }
+   ]
   },
   {
    "name": "Moxifloxacin",
