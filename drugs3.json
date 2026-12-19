@@ -9,7 +9,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -20,14 +20,36 @@
    },
    "moa": "Amikacin, an aminoglycoside, binds to the prokaryotic ribosome, inhibiting protein synthesis in susceptible bacteria. It is bactericidal in vitro against Gram-positive and Gram-negative bacteria.",
    "spectrum": "Amikacin Sulfate Injection is indicated in the short-term treatment of serious infections due to susceptible strains of Gram-negative bacteria, including Pseudomonas species, Escherichia coli , species of indole-positive and indole-negative Proteus , Providencia species, Klebsiella-Enterobacter-Serratia species, and Acinetobacter ( Mima-Herellea ) species.",
-   "admin": "When amikacin is indicated in newborns (see WARNINGS box), it is recommended that a loading dose of 10 mg/kg be administered initially to be followed with 7.5 mg/kg every 12 hours.",
+   "admin": "",
    "renal": "If serum assay determinations are not available and the patient’s condition is stable, serum creatinine and creatinine clearance values are the most readily available indicators of the degree of renal impairment to use as a guide for dosage. First, initiate therapy by administering a normal dose, 7.5 mg/kg, as a loading dose.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
    "monitor": "See WARNINGS box above. Aminoglycosides can cause fetal harm when administered to a pregnant woman. Aminoglycosides cross the placenta and there have been several reports of total irreversible, bilateral congenital deafness in children whose mothers received streptomycin during pregnancy.",
    "side": "All aminoglycosides have the potential to induce auditory, vestibular, and renal toxicity and neuromuscular blockade (see WARNINGS box). They occur more frequently in patients with present or past history of renal impairment, of treatment with other ototoxic or nephrotoxic drugs, and in patients treated for longer periods and/or with higher doses than recommended.",
    "contra": "A history of hypersensitivity to amikacin is a contraindication for its use. A history of hypersensitivity or serious toxic reactions to aminoglycosides may contraindicate the use of any other aminoglycoside because of the known cross-sensitivities of patients to drugs in this class.",
-   "pregnancy": "Teratogenic Effects; Pregnancy (See WARNINGS section.)"
+   "pregnancy": "Teratogenic Effects; Pregnancy (See WARNINGS section.)",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Amikacin sulfate is stable in 5% dextrose injection, 5% dextrose with 0.2% or 0.45% sodium chloride, 0.9% sodium chloride injection, lactated Ringer's injection, and Normosol M or Normosol R in 5% dextrose.",
+     "src": "FDA approved labelling (openFDA SPL), Stability in IV Fluids"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Supplied as a 250 mg/mL solution in 2 mL and 4 mL vials. It is stable for 24 hours at room temperature at concentrations of 0.25 to 5 mg/mL in the solutions listed above.",
+     "src": "FDA approved labelling (openFDA SPL), Stability in IV Fluids; How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Administer as an infusion over a period of 30 minutes.",
+     "src": "FDA approved labelling (openFDA SPL), Intravenous Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Whenever possible, measure serum amikacin concentrations to keep levels adequate but not excessive, with both peak and trough levels measured intermittently during therapy; reassess renal function periodically during treatment.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    }
+   ]
   },
   {
    "name": "Amoxicillin-clavulanate",
@@ -285,7 +307,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -297,7 +319,7 @@
    },
    "moa": "Cefepime is a cephalosporin antibacterial drug [ See Microbiology (12.4) ].",
    "spectrum": "Cefepime for Injection is a cephalosporin antibacterial indicated for the treatment of the following infections caused by susceptible strains of the designated microorganisms: • Pneumonia. ( 1.1 ) • Empiric therapy for febrile neutropenic patients.",
-   "admin": "Administer Cefepime for Injection intravenously over approximately 30 minutes.",
+   "admin": "",
    "renal": "• Patients with Renal Impairment: Adjust dose in patients with CrCL less than or equal to 60 mL/min.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Serious neurologic adverse reactions have occurred in geriatric patients with renal insufficiency given unadjusted doses of cefepime.",
@@ -305,7 +327,29 @@
    "side": "The following adverse reactions are discussed in the Warnings and Precautions section and below: • Hypersensitivity Reactions [ see Warnings and Precautions (5.1) ] • Neurotoxicity [ see Warnings and Precautions (5.2) ] • Clostridioides difficile -Associated Diarrhea [ see Warnings and Precautions (5.3) ] •The most common adverse reactions (incidence ≥ 1%) were local reactions, positive Coombs’ test, decreased phosphorous, increased ALT and AST, increased PT and PTT and rash.",
    "contra": "Cefepime for Injection is contraindicated in patients who have shown immediate hypersensitivity reactions to cefepime or the cephalosporin class of antibacterial drugs, penicillins or other beta-lactam antibacterial drugs.",
    "interact": "Aminoglycosides: increased potential of nephrotoxicity and ototoxicity. Monitor renal function. ( 7.2 ) • Diuretics: nephrotoxicity has been reported following concomitant administration of other cephalosporins with potent diuretics such as furosemide. Monitor renal function.",
-   "pregnancy": "Risk Summary There are no cases of Cefepime for Injection exposure during pregnancy reported from postmarketing experience or from clinical trials."
+   "pregnancy": "Risk Summary There are no cases of Cefepime for Injection exposure during pregnancy reported from postmarketing experience or from clinical trials.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Constitute the 0.5 g, 1 g or 2 g vial with Sterile Water for Injection, 0.9% sodium chloride, 5% dextrose, 0.5% or 1% lidocaine hydrochloride, or sterile bacteriostatic water with parabens or benzyl alcohol. Then dilute in 0.9% sodium chloride, 5% or 10% dextrose, M/6 sodium lactate, 5% dextrose and 0.9% sodium chloride, lactated Ringer's with 5% dextrose, or Normosol-R or Normosol-M in 5% dextrose.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation for Intravenous Infusion"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Table 3 of the label gives the volume of diluent to add to each vial and the volume of reconstituted solution to withdraw. This app has not loaded that table, so no figure is shown here.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation for Intravenous Infusion, Table 3"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Administer the intravenous infusion over approximately 30 minutes. With a Y-type administration set, it is desirable to discontinue the other solution during the infusion.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation for Intravenous Infusion"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Inspect the reconstituted solution for particulate matter before administration and discard it if particulate matter is evident.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Preparation for Intravenous Infusion"
+    }
+   ]
   },
   {
    "name": "Cefiderocol",
@@ -449,7 +493,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -461,7 +505,7 @@
    },
    "moa": "Ceftazidime is a bactericidal agent that acts by inhibition of bacterial cell wall synthesis. Ceftazidime has activity in the presence of some beta-lactamases, both penicillinases and cephalosporinases, of Gram-negative and Gram-positive bacteria.",
    "spectrum": "Ceftazidime for injection, USP is indicated for the treatment of patients with infections caused by susceptible strains of the designated organisms in the following diseases: Lower Respiratory Tract Infections, including pneumonia, caused by Pseudomonas aeruginosa and other Pseudomonas spp.; Haemophilus influenzae, including ampicillin-resistant strains; Klebsiella spp.; Enterobacter spp.; Proteus mirabilis; Escherichia coli; Serratia spp.; Citrobacter spp.; Streptococcus pneumoniae; and Staphylococcus aureus (methicillin-susceptible strains).",
-   "admin": "The usual adult dosage is 1 gram administered intravenously or intramuscularly every 8 to 12 hours.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -469,7 +513,29 @@
    "side": "Ceftazidime is generally well tolerated. The incidence of adverse reactions associated with the administration of ceftazidime was low in clinical trials. The most common were local reactions following IV injection and allergic and gastrointestinal reactions. Other adverse reactions were encountered infrequently. No disulfiram-like reactions were reported.",
    "contra": "Ceftazidime for injection is contraindicated in patients who have shown hypersensitivity to ceftazidime or the cephalosporin group of antibacterial drugs.",
    "interact": "Nephrotoxicity has been reported following concomitant administration of cephalosporins with aminoglycoside antibacterial drugs or potent diuretics such as furosemide.",
-   "pregnancy": "Teratogenic Effects Reproduction studies have been performed in mice and rats at doses up to 40 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to ceftazidime for injection. There are, however, no adequate and well-controlled studies in pregnant women."
+   "pregnancy": "Teratogenic Effects Reproduction studies have been performed in mice and rats at doses up to 40 times the human dose and have revealed no evidence of impaired fertility or harm to the fetus due to ceftazidime for injection. There are, however, no adequate and well-controlled studies in pregnant women.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Intramuscular: constitute with Sterile Water for Injection, Bacteriostatic Water for Injection, or 0.5% or 1% Lidocaine Hydrochloride Injection. Intravenous: constitute with Sterile Water for Injection as directed in Table 5, then add the resulting solution to an intravenous container with one of the compatible intravenous fluids listed under Compatibility and Stability.",
+     "src": "FDA approved labelling (openFDA SPL), Administration; Intravenous Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "To obtain a 1 g dose, withdraw 10 mL from the vial after reconstitution; to obtain a 2 g dose, withdraw 11.5 mL.",
+     "src": "FDA approved labelling (openFDA SPL), Table 5, Preparation of Solutions"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Direct intermittent intravenous: inject slowly into the vein over 3 to 5 minutes, or give through the tubing of an administration set while a compatible intravenous fluid is running. For intermittent infusion with a Y-type set, discontinue the other solution during the infusion.",
+     "src": "FDA approved labelling (openFDA SPL), Intravenous Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Intramuscular solutions keep satisfactory potency for 12 hours at room temperature or 3 days refrigerated. Solutions frozen immediately after constitution in the original container keep 3 months at -20 C, must not be refrozen, and after thawing keep up to 3 hours at room temperature or 3 days in a refrigerator.",
+     "src": "FDA approved labelling (openFDA SPL), Compatibility and Stability"
+    }
+   ]
   },
   {
    "name": "Ceftazidime-avibactam",
@@ -879,7 +945,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -890,14 +956,36 @@
    },
    "moa": "Gentamicin sulfate, a water-soluble antibiotic of the aminoglycoside group, is derived by the growth of Micromonospora purpurea , an actinomycete. It has the following structural formula. Gentamicin injection is a sterile, nonpyrogenic aqueous solution for parenteral administration.",
    "spectrum": "To reduce the development of drug-resistant bacteria and maintain the effectiveness of Gentamicin Injection, USP and other antibacterial drugs, Gentamicin Injection, USP should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.",
-   "admin": "Adults The recommended dosage of gentamicin injection for patients with serious infections and normal renal function is 3 mg/kg/day, administered in three equal doses every eight hours (Table 3) .",
+   "admin": "",
    "renal": "In patients with serious systemic infections and renal impairment, it may be desirable to administer the antibiotic more frequently but in reduced dosage. In such patients, serum concentrations of gentamicin should be measured so that adequate but not excessive levels result. A peak and trough concentration measured intermittently during therapy will provide optimal guidance for adjusting dosage.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
    "monitor": "(See BOXED WARNINGS .) Contains sodium metabisulfite, a sulfite that may cause allergic-type reactions including anaphylactic symptoms and life-threatening or less severe asthmatic episodes in certain susceptible people. The overall prevalence of sulfite sensitivity in the general population is unknown and probably low.",
    "side": "To report SUSPECTED ADVERSE REACTIONS, contact Fresenius Kabi USA, LLC at 1-800-551-7176 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch. Nephrotoxicity Adverse renal effects, as demonstrated by the presence of casts, cells or protein in the urine or by rising BUN, NPN, serum creatinine or oliguria, have been reported.",
    "contra": "Hypersensitivity to gentamicin is a contraindication to its use. A history of hypersensitivity or serious toxic reactions to other aminoglycosides may contraindicate use of gentamicin because of the known cross-sensitivity of patients to drugs in this class.",
-   "pregnancy": "Not specified in the label."
+   "pregnancy": "Not specified in the label.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Not specified in the label.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Supplied at 40 mg per mL: 80 mg per 2 mL and 800 mg per 20 mL multiple-dose vials; a paediatric strength of 10 mg per mL is also available.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Not specified in the label.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "The label states only that gentamicin injection may be given intramuscularly or intravenously. Dosage in obese patients should be based on an estimate of lean body mass, and treatment with aminoglycosides should be limited to short term.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    }
+   ]
   },
   {
    "name": "Imipenem",
