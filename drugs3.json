@@ -975,7 +975,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -987,7 +987,7 @@
    },
    "moa": "Colistimethate for Injection, USP is a sterile parenteral antibiotic product which, when reconstituted (see Reconstitution ), is suitable for intramuscular or intravenous administration. Each vial contains colistimethate sodium or pentasodium colistinmethanesulfonate (150 mg colistin base activity).",
    "spectrum": "Colistimethate for Injection, USP is indicated for the treatment of acute or chronic infections due to sensitive strains of certain gram-negative bacilli. It is particularly indicated when the infection is caused by sensitive strains of Pseudomonas aeruginosa .",
-   "admin": "Reconstitution for Intravenous or Intramuscular Administration The 150 mg vial should be reconstituted with 2 mL Sterile Water for Injection, USP.",
+   "admin": "",
    "renal": "The daily dose and frequency should be reduced for the patients with renal impairment. Suggested modifications of dosage schedule for patients with renal impairment are presented in Table 1.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -995,7 +995,29 @@
    "side": "The following adverse reactions have been reported: Gastrointestinal: gastrointestinal upset Nervous System: tingling of extremities and tongue, slurred speech, dizziness, vertigo, paresthesia and seizures Integumentary: generalized itching, urticaria and rash Body as a Whole: fever and anaphylaxis Laboratory Deviations: increased blood urea nitrogen (BUN), elevated creatinine and decreased creatinine clearance Respiratory System: respiratory distress and apnea Renal System: nephrotoxicity and decreased urine output For medical advice about adverse reactions contact your medical professional.",
    "contra": "The use of Colistimethate for Injection, USP is contraindicated for patients with a history of sensitivity to the drug or any of its components.",
    "interact": "Certain other antibiotics (aminoglycosides and polymyxin) have also been reported to interfere with the nerve transmission at the neuromuscular junction. Based on this reported activity, they should not be given concomitantly with Colistimethate for Injection, USP except with the greatest caution.",
-   "pregnancy": "Teratogenic Effects Pregnancy Category C Colistimethate sodium given intramuscularly during organogenesis to rabbits at 4.15 and 9.3 mg/kg resulted in talipes varus in 2.6% and 2.9% of fetuses, respectively. These doses are 0.25 and 0.55 times the maximum daily human dose based on mg/m 2 ."
+   "pregnancy": "Teratogenic Effects Pregnancy Category C Colistimethate sodium given intramuscularly during organogenesis to rabbits at 4.15 and 9.3 mg/kg resulted in talipes varus in 2.6% and 2.9% of fetuses, respectively. These doses are 0.25 and 0.55 times the maximum daily human dose based on mg/m 2 .",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the 150 mg vial with 2 mL of Sterile Water for Injection, swirling gently to avoid frothing.",
+     "src": "FDA approved labelling (openFDA SPL), Reconstitution for Intravenous or Intramuscular Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "The reconstituted solution provides colistimethate sodium equivalent to 75 mg/mL of colistin base activity from a vial containing 150 mg colistin base activity.",
+     "src": "FDA approved labelling (openFDA SPL), Reconstitution; How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Direct intermittent administration: slowly inject one half of the total daily dose over 3 to 5 minutes every 12 hours. Continuous infusion: give one half of the daily dose over 3 to 5 minutes, then the second half by slow intravenous infusion starting 1 to 2 hours after the first dose and running over the next 22 to 23 hours.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "In renal impairment, reduce the infusion rate according to the degree of impairment. Store the reconstituted solution at 2 to 8 C or 20 to 25 C and use within 7 days.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration; How Supplied"
+    }
+   ]
   },
   {
    "name": "Daptomycin",
@@ -1796,7 +1818,7 @@
    "source": "FDA approved labelling (openFDA SPL)",
    "src": {
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1804,12 +1826,34 @@
     "pregnancy": "FDA approved labelling (openFDA SPL)"
    },
    "spectrum": "Uses First aid to help prevent infection in minor cuts, scrapes and burns",
-   "admin": "Directions Clean the affected area Apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily May be covered with a sterile bandage.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
    "monitor": "For external use only.",
-   "pregnancy": "Not specified in the label."
+   "pregnancy": "Not specified in the label.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "For intravenous use, dissolve 500,000 polymyxin B units in 300 to 500 mL of 5% dextrose injection for a continuous drip. For intramuscular use, dissolve 500,000 units in 2 mL of sterile water for injection or 0.9% sodium chloride; intramuscular use is not recommended routinely because of severe pain at the injection site.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "500,000 polymyxin B units per vial, dissolved in 300 to 500 mL of 5% dextrose for intravenous infusion.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration; How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Given as a continuous intravenous drip; infusions may be given every 12 hours, and the total daily dose must not exceed 25,000 units/kg/day.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Store before reconstitution at 20 to 25 C, protected from light and kept in the carton until use. After reconstitution store under refrigeration at 2 to 8 C and discard any unused portion after 72 hours.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied"
+    }
+   ]
   },
   {
    "name": "Rifampicin",
