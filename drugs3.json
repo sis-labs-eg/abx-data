@@ -681,7 +681,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -692,14 +692,36 @@
    },
    "moa": "ZERBAXA is an antibacterial drug [see Clinical Pharmacology (12.4) ] .",
    "spectrum": "ZERBAXA (ceftolozane and tazobactam) is a combination of ceftolozane, a cephalosporin antibacterial, and tazobactam, a beta-lactamase inhibitor, indicated for the treatment of the following infections caused by designated susceptible microorganisms in adult and pediatric patients (at least 32 weeks gestational age): Complicated Intra-abdominal Infections (cIAI), used in combination with metronidazole.",
-   "admin": "Administer all doses of ZERBAXA every 8 hours by intravenous infusion over 1 hour in adult patients.",
+   "admin": "",
    "renal": "up to a maximum dose of 3 g 8 to 14 days Dosage adjustment is recommended in adult patients and in pediatric patients aged 2 years of age and older with renal impairment.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the 1015 patients treated with ZERBAXA in the Phase 3 cIAI and cUTI clinical trials, 250 (24.6%) were 65 years or older, including 113 (11.1%) 75 years or older.",
    "monitor": "Decreased efficacy was observed in a Phase 3 cIAI trial in a subgroup of patients with baseline CrCl of 30 to 50 mL/min. Monitor CrCl at least daily in patients with changing renal function and adjust the dose of ZERBAXA accordingly. ( 5.1 ) Serious hypersensitivity (anaphylactic) reactions have been reported with beta-lactam antibacterial drugs.",
    "side": "The following serious reactions are described in greater detail in the Warnings and Precautions section: Hypersensitivity reactions [see Warnings and Precautions (5.2) ] Clostridioides difficile -associated diarrhea [see Warnings and Precautions (5.3) ] Adult cIAI, cUTI and HABP/VABP Patients : The most common adverse reactions in adult patients (≥5% in either the cIAI or cUTI indication) are nausea, diarrhea, headache, and pyrexia.",
    "contra": "ZERBAXA is contraindicated in patients with known serious hypersensitivity to the components of ZERBAXA (ceftolozane and tazobactam), piperacillin/tazobactam, or other members of the beta-lactam class.",
-   "pregnancy": "Risk Summary There are no data available on ZERBAXA, ceftolozane or tazobactam use in pregnant women to allow assessment of a drug-associated risk of major birth defects, miscarriage or adverse maternal or fetal outcomes."
+   "pregnancy": "Risk Summary There are no data available on ZERBAXA, ceftolozane or tazobactam use in pregnant women to allow assessment of a drug-associated risk of major birth defects, miscarriage or adverse maternal or fetal outcomes.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Constitute each vial with 10 mL of sterile water for injection or 0.9% sodium chloride injection and shake gently to dissolve; the final volume is about 11.4 mL per vial. The constituted solution is not for direct injection. Add the withdrawn volume to 100 mL of 0.9% sodium chloride injection or 5% dextrose injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation of Solutions"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "1.5 g dose: 11.4 mL, the entire contents of one vial. 2.25 g: 11.4 mL from one vial plus 5.7 mL from a second. 3 g: the entire contents of two vials. Each dose is added to a 100 mL infusion bag.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation of Solutions, Table 4"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over 1 hour for all doses in adults.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Compatibility with other drugs has not been established: do not mix with other drugs or add it to solutions containing other drugs. Store vials refrigerated at 2 to 8 C and protect from light.",
+     "src": "FDA approved labelling (openFDA SPL), 2.6 Compatibility; 16.2 Storage and Handling"
+    }
+   ]
   },
   {
    "name": "Ceftriaxone",
@@ -1241,7 +1263,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1253,7 +1275,7 @@
    },
    "moa": "RECARBRIO is an antibacterial drug [see Microbiology (12.4) ].",
    "spectrum": "RECARBRIO is a combination of imipenem, a penem antibacterial, cilastatin, a renal dehydropeptidase inhibitor, and relebactam, a beta-lactamase inhibitor, indicated in adult and pediatric patients weighing at least 2 kg for the treatment of the following infections caused by susceptible gram-negative microorganisms: Hospital-acquired bacterial pneumonia and ventilator-associated bacterial pneumonia (HABP/VABP).",
-   "admin": "Adult Patients: The recommended dosage of RECARBRIO is 1.25 grams (imipenem 500 mg, cilastatin 500 mg, relebactam 250 mg) administered by intravenous (IV) infusion over 30 minutes every 6 hours to adult patients with creatinine clearance (CLcr) 90 mL/min or greater.",
+   "admin": "",
    "renal": "Pediatric Patients weighing at least 2 kg: The recommended dosage of RECARBRIO for pediatric patients weighing at least 2kg varies by patient weight and age, with specific dosing recommendations as shown in the table below, ( 2.2 ): Recommended Dosage of RECARBRIO In Pediatric Patients Weighing at Least 2 kg Age Range Body Weight Dose Dosing Frequency Infusion Duration Birth Pediatric patients from birth (includes pediatric patients at least 37 weeks post-menstrual age) to less than 3 months 2 kg or greater RECARBRIO Provides 15 mg/kg imipenem, 15 mg/kg cilastatin, and 7.5 mg/kg relebactam mg/kg Every 8 hours 60 minutes 3 months to less than 18 years less than 30 kg RECARBRIO 37.5 mg/kg Every 6 hours 60 minutes 3 months to less than 18 years 30 kg or greater RECARBRIO Provides 500 mg imipenem, 500 mg cilastatin, and 250 mg, relebactam grams Every 6 hours 30 minutes Dose reduction is…",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the 266 patients treated with RECARBRIO in Trial 1, 113 (42.5%) were 65 years of age or older, including 55 (20.7%) patients 75 years of age and older.",
@@ -1261,7 +1283,29 @@
    "side": "The following serious adverse reactions are described in greater detail in the Warnings and Precautions section.",
    "contra": "RECARBRIO is contraindicated in patients with a history of known severe hypersensitivity (severe systemic allergic reaction such as anaphylaxis) to any component of RECARBRIO. RECARBRIO is contraindicated in patients with a history of known severe hypersensitivity to any component of RECARBRIO. ( 4 )",
    "interact": "Ganciclovir: Avoid concomitant use. ( 7.1 ) Valproic Acid or Divalproex Sodium: Avoid concomitant use. ( 7.2 ) Ganciclovir Generalized seizures have been reported in patients who received ganciclovir concomitantly with imipenem/cilastatin, a component of RECARBRIO. Ganciclovir should not be used concomitantly with RECARBRIO unless the potential benefits outweigh the risks.",
-   "pregnancy": "Risk Summary Embryonic loss was observed in monkeys treated with imipenem/cilastatin, and fetal abnormalities were observed in relebactam-treated mice; therefore, advise pregnant women of the potential risks to pregnancy and the fetus."
+   "pregnancy": "Risk Summary Embryonic loss was observed in monkeys treated with imipenem/cilastatin, and fetal abnormalities were observed in relebactam-treated mice; therefore, advise pregnant women of the potential risks to pregnancy and the fetus.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Constitute the single-dose vial with one of the following: 0.9% sodium chloride injection, 5% dextrose injection, 5% dextrose with 0.9% sodium chloride, 5% dextrose with 0.45% sodium chloride, or 5% dextrose with 0.225% sodium chloride.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation of Solution for Intravenous Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "The constituted dose is made up to a 100 mL solution. For reduced doses in renal impairment, prepare the 100 mL solution of 1.25 g and then withdraw and discard the excess: for example a 1 g dose (400 mg imipenem, 400 mg cilastatin, 200 mg relebactam) is 20 mL withdrawn, leaving 80 mL.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 and 2.6 Preparation of Solution, Table 4"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over 30 minutes every 6 hours.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Recarbrio has low aqueous solubility, so the constitution instructions must be followed exactly to ensure complete dissolution.",
+     "src": "FDA approved labelling (openFDA SPL), 2.5 Preparation of Solution"
+    }
+   ]
   },
   {
    "name": "Levofloxacin",
@@ -1419,7 +1463,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -1431,7 +1475,7 @@
    },
    "moa": "VABOMERE is an antibacterial drug [see Microbiology (12.4) ] .",
    "spectrum": "VABOMERE (meropenem and vaborbactam) is a combination of meropenem, a penem antibacterial, and vaborbactam, a beta-lactamase inhibitor, indicated for the treatment of patients 18 years and older with complicated urinary tract infections (cUTI) including pyelonephritis caused by designated susceptible bacteria.",
-   "admin": "Administer VABOMERE 4 grams (meropenem 2 grams and vaborbactam 2 grams) every 8 hours by intravenous infusion over 3 hours for up to 14 days, in patients 18 years of age and older with an estimated glomerular filtration rate (eGFR) ≥50 mL/min/1.73m 2 .",
+   "admin": "",
    "renal": "adjustment is recommended in patients with renal impairment who have an eGFR less than 50 mL/min/ 1.73m 2 .",
    "hepatic": "Not specified in the label.",
    "geriatric": "Of the 272 patients treated with VABOMERE in the Phase 3 cUTI trial, 48 (18%) patients were 65 years of age and older, while 39 (14%) patients were 75 years of age and older.",
@@ -1439,7 +1483,29 @@
    "side": "The following adverse reactions are discussed in greater detail in the Warnings and Precautions section: Hypersensitivity Reactions [see Warnings and Precautions (5.1) ] Seizure Potential [see Warnings and Precautions (5.2) ] Rhabdomyolysis [see Warnings and Precautions (5.3) ] Clostridioides difficile -associated Diarrhea [see Warnings and Precautions (5.4) ] Risk of Breakthrough Seizures Due to Drug Interaction with Valproic Acid [see Warnings and Precautions (5.5) ] Thrombocytopenia [see Warnings and Precautions (5.6) ] Potential for Neuromotor Impairment [see Warnings and Precautions (5.7) ] Development of Drug-Resistant Bacteria [see Warnings and Precautions (5.8) ] Overgrowth of Non-susceptible Organisms [see Warnings and Precautions (5.9) ] The most frequently reported adverse reactions occurring in ≥3% of patients treated with VABOMERE were headache, phlebitis/infusion site…",
    "contra": "VABOMERE is contraindicated in patients with known hypersensitivity to any components of VABOMERE (meropenem and vaborbactam), or to other drugs in the same class or in patients who have demonstrated anaphylactic reactions to beta-lactam antibacterial drugs [see Warnings and Precautions (5.1) ] .",
    "interact": "Hormonal Contraceptives: Effectiveness may be reduced; use an effective alternative non-hormonal form of contraception or additional contraceptive method.",
-   "pregnancy": "Risk Summary Fetal malformations were observed in vaborbactam-treated rabbits, therefore advise pregnant women of the potential risks to the fetus."
+   "pregnancy": "Risk Summary Fetal malformations were observed in vaborbactam-treated rabbits, therefore advise pregnant women of the potential risks to the fetus.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Withdraw 20 mL of 0.9% sodium chloride injection from an infusion bag and use it to constitute each vial; mix gently to dissolve. The constituted solution is only compatible with 0.9% sodium chloride injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation and Administration; 2.4 Drug Compatibility"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "For the 4 g dose (2 g meropenem and 2 g vaborbactam) use two vials, giving about 21 mL in total, and add it to 250 mL of 0.9% sodium chloride (16 mg/mL), 500 mL (8 mg/mL) or 1000 mL (4 mg/mL).",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Preparation and Administration, Table 2"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Intravenous infusion over 3 hours; every dose is given over 3 hours.",
+     "src": "FDA approved labelling (openFDA SPL), 2 Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Compatibility with other drugs has not been established; the constituted solution must not be mixed with other drugs or added to solutions containing them. Doses adjusted for renal impairment are given after a haemodialysis session.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Drug Compatibility; 2.2"
+    }
+   ]
   },
   {
    "name": "Metronidazole",
