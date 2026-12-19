@@ -2103,7 +2103,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -2114,14 +2114,36 @@
    },
    "moa": "Tobramycin sulfate, a water-soluble antibiotic of the aminoglycoside group, is derived from the actinomycete Streptomyces tenebrarius . Tobramycin Injection, USP is a clear and colorless sterile aqueous solution for parenteral administration.",
    "spectrum": "Tobramycin injection is indicated for the treatment of serious bacterial infections caused by susceptible strains of the designated microorganisms in the diseases listed below: Septicemia in the neonate, child, and adult caused by P. aeruginosa , E.",
-   "admin": "Adults with Life-Threatening Infections : Up to 5 mg/kg/day may be administered in 3 or 4 equal doses (see Table 3).",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
    "monitor": "See WARNINGS box above. This product contains sodium metabisulfite, a sulfite that may cause allergic-type reactions, including anaphylactic symptoms and life-threatening or less severe asthmatic episodes, in certain susceptible people. The overall prevalence of sulfite sensitivity in the general population is unknown and probably low.",
    "side": "Neurotoxicity — Adverse effects on both the vestibular and auditory branches of the eighth nerve have been noted, especially in patients receiving high doses or prolonged therapy, in those given previous courses of therapy with an ototoxin, and in cases of dehydration. Symptoms include dizziness, vertigo, tinnitus, roaring in the ears, and hearing loss.",
    "contra": "A hypersensitivity to any aminoglycoside is a contraindication to the use of tobramycin. A history of hypersensitivity or serious toxic reactions to aminoglycosides may also contraindicate the use of any other aminoglycoside because of the known cross-sensitivity of patients to drugs in this class.",
-   "pregnancy": "Not specified in the label."
+   "pregnancy": "Not specified in the label.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "This presentation is a pharmacy bulk package for preparing intravenous admixtures; the concentrated solution is diluted for infusion before use.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Supplied as 40 mg per mL in a 50 mL vial.",
+     "src": "FDA approved labelling (openFDA SPL), How Supplied"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "The diluted solution usually should be infused over a period of 20 to 60 minutes. Infusion periods of less than 20 minutes are not recommended, because peak serum levels may exceed 12 mcg/mL.",
+     "src": "FDA approved labelling (openFDA SPL), Dosage and Administration"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Measure both peak and trough serum concentrations; a peak sample should be drawn about 30 minutes after an intravenous infusion. Store at 20 to 25 C.",
+     "src": "FDA approved labelling (openFDA SPL), Precautions; Dosage and Administration; How Supplied"
+    }
+   ]
   },
   {
    "name": "Trimethoprim-sulfamethoxazole",
@@ -2129,7 +2151,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -2141,7 +2163,7 @@
    },
    "moa": "Sulfamethoxazole and trimethoprim is a synthetic antibacterial combination product available in DS (double strength) tablets, each containing 800 mg sulfamethoxazole and 160 mg trimethoprim; in tablets, each containing 400 mg sulfamethoxazole and 80 mg trimethoprim for oral administration.",
    "spectrum": "To reduce the development of drug-resistant bacteria and maintain the effectiveness of sulfamethoxazole and trimethoprim tablets, USP and other antibacterial drugs, sulfamethoxazole and trimethoprim tablets, USP should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria.",
-   "admin": "The following table is a guideline for the upper limit of this dosage: Weight Dose–every 6 hours lb kg Tablets 18 35 53 70 88 106 141 176 8 16 24 32 40 48 64 80 – 1 1½ 2 or 1 DS tablet 2½ 3 or 1½ DS tablets 4 or 2 DS tablets 5 or 2½ DS tablets For the lower limit dose (75 mg/kg sulfamethoxazole and 15 mg/kg trimethoprim per 24 hours) administer 75% of the dose in the above table.",
+   "admin": "",
    "renal": "Not specified in the label.",
    "hepatic": "Not specified in the label.",
    "geriatric": "Not specified in the label.",
@@ -2149,7 +2171,29 @@
    "side": "The most common adverse effects are gastrointestinal disturbances (nausea, vomiting, anorexia) and allergic skin reactions (such as rash and urticaria).",
    "contra": "Sulfamethoxazole and trimethoprim tablets are contraindicated in patients with a known hypersensitivity to trimethoprim or sulfonamides, in patients with a history of drug-induced immune thrombocytopenia with use of trimethoprim and/or sulfonamides, and in patients with documented megaloblastic anemia due to folate deficiency.",
    "interact": "Potential for Sulfamethoxazole and Trimethoprim to Affect Other Drugs Trimethoprim is an inhibitor of CYP2C8 as well as OCT2 transporter. Sulfamethoxazole is an inhibitor of CYP2C9. Caution is recommended when sulfamethoxazole and trimethoprim is co-administered with drugs that are substrates of CYP2C8 and 2C9 or OCT2.",
-   "pregnancy": "While there are no large, well-controlled studies on the use of sulfamethoxazole and trimethoprim in pregnant women, Brumfitt and Pursell, 10 in a retrospective study, reported the outcome of 186 pregnancies during which the mother received either placebo or sulfamethoxazole and trimethoprim."
+   "pregnancy": "While there are no large, well-controlled studies on the use of sulfamethoxazole and trimethoprim in pregnant women, Brumfitt and Pursell, 10 in a retrospective study, reported the outcome of 186 pregnancies during which the mother received either placebo or sulfamethoxazole and trimethoprim.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "The injection must be diluted, in 5% dextrose in water: each 5 mL added to 125 mL. Where fluid restriction is desirable, each 5 mL may be added to 75 mL of 5% dextrose in water.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Method of Preparation"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Vials contain sulfamethoxazole 80 mg per mL with trimethoprim 16 mg per mL: 400 mg/80 mg in 5 mL, 800 mg/160 mg in 10 mL, and 2400 mg/480 mg in 30 mL.",
+     "src": "FDA approved labelling (openFDA SPL), 16 How Supplied; 2.4"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Give by intravenous infusion over a period of 60 to 90 minutes. Rapid infusion or bolus injection must be avoided, and the drug must not be given intramuscularly.",
+     "src": "FDA approved labelling (openFDA SPL), 2.3 Important Administration Instructions"
+    },
+    {
+     "label": "Other conditions",
+     "text": "After dilution in 5% dextrose in water the solution must not be refrigerated: it should be used within 6 hours at 125 mL, within 4 hours at 100 mL, and within 2 hours at 75 mL. Discard it if there is cloudiness or crystallisation. Store the vial at 20 to 25 C and do not refrigerate.",
+     "src": "FDA approved labelling (openFDA SPL), 2.4 Method of Preparation; 16 How Supplied"
+    }
+   ]
   },
   {
    "name": "Vancomycin",
@@ -2207,7 +2251,7 @@
    "src": {
     "moa": "FDA approved labelling (openFDA SPL)",
     "spectrum": "FDA approved labelling (openFDA SPL)",
-    "admin": "FDA approved labelling (openFDA SPL)",
+    "admin": "FDA approved labelling (openFDA SPL), Reconstitution / Preparation / Administration",
     "renal": "FDA approved labelling (openFDA SPL)",
     "hepatic": "FDA approved labelling (openFDA SPL)",
     "geriatric": "FDA approved labelling (openFDA SPL)",
@@ -2219,7 +2263,7 @@
    },
    "moa": "Voriconazole is an antifungal drug [see Microbiology (12.4) ].",
    "spectrum": "VFEND is an azole antifungal indicated for the treatment of adults and pediatric patients 2 years of age and older with: • Invasive aspergillosis ( 1.1 ) • Candidemia in non-neutropenics and other deep tissue Candida infections ( 1.2 ) • Esophageal candidiasis ( 1.3 ) • Serious fungal infections caused by Scedosporium apiospermum and Fusarium species including Fusarium solani , in patients intolerant of, or refractory to, other therapy ( 1.4 ) Invasive Aspergillosis VFEND is indicated in adults and pediatric patients (2 years of age and older) for the treatment of invasive aspergillosis (IA).",
-   "admin": "for Injection requires reconstitution to 10 mg/mL and subsequent dilution to 5 mg/mL or less prior to administration as an infusion, at a maximum rate of 3 mg/kg per hour over 1 to 3 hours.",
+   "admin": "",
    "renal": "in Adults ( 2.3 ) Infection Loading Dose Maintenance Dose Intravenous infusion Intravenous infusion Oral tablets Oral suspension Invasive Aspergillosis 6 mg/kg every 12 hours for the first 24 hours 4 mg/kg every 12 hours 200 mg every 12 hours 5 mL every 12 hours Candidemia in nonneutropenics and other deep tissue Candida infections 3–4 mg/kg every 12 hours 200 mg every 12 hours 5 mL every 12 hours Scedosporiosis and Fusariosis 4 mg/kg every 12 hours 200 mg every 12 hours 5 mL every 12 hours Esophageal Candidiasis Not Evaluated Not Evaluated 200 mg every 12 hours 5 mL every 12 hours o Adult patients weighing less than 40 kg: oral maintenance dose 100 mg or 150 mg every 12 hours o Hepatic Impairment : Use half the maintenance dose in adult patients with mild to moderate hepatic impairment (Child-Pugh Class A and B) ( 2.5 ) o Renal Impairment : Avoid intravenous administration in adult…",
    "hepatic": "in Adults ( 2.3 ) Infection Loading Dose Maintenance Dose Intravenous infusion Intravenous infusion Oral tablets Oral suspension Invasive Aspergillosis 6 mg/kg every 12 hours for the first 24 hours 4 mg/kg every 12 hours 200 mg every 12 hours 5 mL every 12 hours Candidemia in nonneutropenics and other deep tissue Candida infections 3–4 mg/kg every 12 hours 200 mg every 12 hours 5 mL every 12 hours Scedosporiosis and Fusariosis 4 mg/kg every 12 hours 200 mg every 12 hours 5 mL every 12 hours Esophageal Candidiasis Not Evaluated Not Evaluated 200 mg every 12 hours 5 mL every 12 hours o Adult patients weighing less than 40 kg: oral maintenance dose 100 mg or 150 mg every 12 hours o Hepatic Impairment : Use half the maintenance dose in adult patients with mild to moderate hepatic impairment (Child-Pugh Class A and B) ( 2.5 ) o Renal Impairment : Avoid intravenous administration in adult…",
    "geriatric": "In multiple dose therapeutic trials of voriconazole, 9.2% of patients were ≥65 years of age and 1.8% of patients were ≥75 years of age.",
@@ -2227,7 +2271,29 @@
    "side": "The following serious adverse reactions are described elsewhere in the labeling: Hepatic Toxicity [see Warnings and Precautions (5.1) ] Arrhythmias and QT Prolongation [see Warnings and Precautions (5.2) ] Infusion Related Reactions [see Warnings and Precautions (5.3) ] Visual Disturbances [see Warnings and Precautions (5.4) ] Severe Cutaneous Adverse Reactions [see Warnings and Precautions (5.5) ] Photosensitivity [see Warnings and Precautions (5.6) ] Renal Toxicity [see Warnings and Precautions (5.7) ] • Adult Patients : The most common adverse reactions (incidence ≥2%) were visual disturbances, fever, nausea, rash, vomiting, chills, headache, liver function test abnormal, tachycardia, hallucinations ( 6 ) • Pediatric Patients : The most common adverse reactions (incidence ≥5%) were visual disturbances, pyrexia, vomiting, epistaxis, nausea, rash, abdominal pain, diarrhea,…",
    "contra": "VFEND is contraindicated in patients with known hypersensitivity to voriconazole or its excipients [see Warnings and Precautions (5.5) and Adverse Reactions (6.1, 6.2) ] . There is no information regarding cross-sensitivity between VFEND and other azole antifungal agents.",
    "interact": "Voriconazole is metabolized by cytochrome P450 isoenzymes, CYP2C19, CYP2C9, and CYP3A4. Therefore, inhibitors or inducers of these isoenzymes may increase or decrease voriconazole plasma concentrations, respectively. Voriconazole is a strong inhibitor of CYP3A4, and also inhibits CYP2C19 and CYP2C9.",
-   "pregnancy": "Pediatrics : Safety and effectiveness in patients younger than 2 years has not been established ( 8.4 ) Pregnancy Risk Summary Voriconazole can cause fetal harm when administered to a pregnant woman."
+   "pregnancy": "Pediatrics : Safety and effectiveness in patients younger than 2 years has not been established ( 8.4 ) Pregnancy Risk Summary Voriconazole can cause fetal harm when administered to a pregnant woman.",
+   "adminLines": [
+    {
+     "label": "Diluent",
+     "text": "Reconstitute the powder with 19 mL of Water for Injection to obtain 20 mL of concentrate; a standard 20 mL non-automated syringe is recommended to measure exactly 19.0 mL. Discard the vial if a vacuum does not pull the diluent in. Then dilute the concentrate with one of the listed compatible diluents.",
+     "src": "FDA approved labelling (openFDA SPL), 2.8 Preparation and Intravenous Administration"
+    },
+    {
+     "label": "Volume and concentration",
+     "text": "Reconstitution gives 10 mg per mL. It must then be diluted to 5 mg per mL or less before infusion.",
+     "src": "FDA approved labelling (openFDA SPL), 2.8; 2.1"
+    },
+    {
+     "label": "Rate and duration",
+     "text": "Infuse over 1 to 3 hours only, at a maximum rate of 3 mg/kg per hour. Do not give as an intravenous bolus.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1 Important Administration Instructions"
+    },
+    {
+     "label": "Other conditions",
+     "text": "Prepare the reconstituted and diluted solution for the individual dose; it must not be given as a bolus injection.",
+     "src": "FDA approved labelling (openFDA SPL), 2.1; 2.8"
+    }
+   ]
   }
  ]
 }
