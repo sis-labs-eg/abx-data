@@ -336,3 +336,10 @@ section{margin-bottom:18px}
 .dsec p{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
 .dsec .dsrc{display:block;margin-top:4px;font-size:10.5px;color:var(--muted)}
 .dpill{display:inline-block;font-size:11px;background:#F1F7F5;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin:0 4px 4px 0;color:var(--ink-2)}
+
+/* Notices sheet: always scrollable, Reload UI always reachable */
+#noticesSheet{max-height:100vh;height:100vh;border-radius:0;display:flex;flex-direction:column;
+  padding-top:calc(14px + env(safe-area-inset-top));overflow:hidden}
+#noticesSheet .sheet-body,#noticesSheet #noticesList{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+#reloadUI{position:sticky;bottom:0;margin-top:10px;flex:0 0 auto}
+#uiState{display:block;margin-top:6px;font-size:10.5px;color:var(--ink-2)}
