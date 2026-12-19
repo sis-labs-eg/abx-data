@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.11.0",
   "checked": "18 Dec 2026",
   "manifestUrl": "https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/manifest.json",
   "sources": {
@@ -230,7 +230,8 @@
     }
   ],
   "notCovered": [],
-  "uiVersion": 11,
-  "uiSize": 100375,
-  "uiHash": "a7b4bc65d2f2e86a9c07502a3fcb198ae3a4eda62e98bac2e4946a493b90fbb3"
+  "uiVersion": 904,
+  "uiSize": 145503,
+  "uiHash": "3dabc6306d9d80aa11f41d0d22c3636c52ec249c54b99811233e93fdede7fba9",
+  "contactEndpoint": "https://formspree.io/f/xyejddbe"
 }
