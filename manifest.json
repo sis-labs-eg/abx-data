@@ -1,6 +1,6 @@
 {
-  "version": "2.11.0",
-  "checked": "18 Dec 2026",
+  "version": "2.12.0",
+  "checked": "1 Jan 2027",
   "manifestUrl": "https://raw.githubusercontent.com/sis-labs-eg/abx-data/main/manifest.json",
   "sources": {
     "cdiff": {
@@ -94,6 +94,14 @@
     "cmv": {
       "name": "ECIL-7 2017 cytomegalovirus guideline",
       "href": "https://ecil-leukaemia.com/en/resources/publications"
+    },
+    "amr": {
+      "name": "IDSA AMR guidance v4.0, 2024",
+      "href": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/amr-guidance/4.0/amr-guidance-4.0.pdf"
+    },
+    "vanco": {
+      "name": "ASHP/IDSA 2020 vancomycin guideline — AUC-guided dosing",
+      "href": "https://www.idsociety.org/practice-guideline/vancomycin/"
     }
   },
   "infections": [
@@ -230,9 +238,9 @@
     }
   ],
   "notCovered": [],
-  "uiVersion": 914,
-  "uiSize": 154399,
-  "uiHash": "870106f576106e77bdb570bfa31631de8336992c64b2dd6074f74b2f9c490a1a",
+  "uiVersion": 915,
+  "uiSize": 169314,
+  "uiHash": "1d9d5feecf9bff5c7a34233a12f730a7afb8de9fdbf8db454ff05020b3058048",
   "contactEndpoint": "https://formspree.io/f/xyejddbe",
   "banner": ""
 }
