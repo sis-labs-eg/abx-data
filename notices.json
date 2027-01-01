@@ -1,7 +1,14 @@
 {
-  "version": "2.11",
-  "updated": "19 Dec 2026",
+  "version": "2.12",
+  "updated": "1 Jan 2027",
   "notices": [
+    {
+      "id": "2027-01-01-v212",
+      "date": "1 Jan 2027",
+      "kind": "update",
+      "title": "Version 2.12",
+      "body": "Prior-antibiotic safety: record the agent used before this one, how long for, and whether it failed. After carbapenem failure the app no longer steps down empirically to piperacillin-tazobactam without a confirmed susceptibility — it shows the treatment-failure pathway instead. Added: an optional facility organism profile (saved on your device, no percentages assumed), and kidney context for vancomycin — baseline creatinine, trend and nephrotoxic co-medication — with AUC-monitoring warnings and site-appropriate alternatives. Daptomycin is now explicitly marked not for pneumonia."
+    },
     {
       "id": "2026-12-19-v211",
       "date": "19 Dec 2026",

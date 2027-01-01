@@ -30,7 +30,9 @@
       mould:      { name: 'IDSA 2016 aspergillosis guideline and ECMM 2019 mucormycosis guideline', href: 'https://www.ecmm.info/guidelines/mucormycosis-2019/' },
       aspiration: { name: 'SPILF 2025 aspiration pneumonia guideline', href: 'https://doi.org/10.1016/j.idnow.2025.105081' },
       obstetric:  { name: 'SOMANZ 2023 sepsis in pregnancy guideline', href: 'https://somanz.org/guidelines' },
-      cmv:        { name: 'ECIL-7 2017 cytomegalovirus guideline', href: 'https://ecil-leukaemia.com/en/resources/publications' }
+      cmv:        { name: 'ECIL-7 2017 cytomegalovirus guideline', href: 'https://ecil-leukaemia.com/en/resources/publications' },
+      amr:        { name: 'IDSA AMR guidance v4.0, 2024', href: 'https://www.idsociety.org/globalassets/idsa/practice-guidelines/amr-guidance/4.0/amr-guidance-4.0.pdf' },
+      vanco:      { name: 'ASHP/IDSA 2020 vancomycin guideline — AUC-guided dosing', href: 'https://www.idsociety.org/practice-guideline/vancomycin/' }
     },
     infections: [
       { id: 'cdiff', label: 'Clostridioides difficile infection', edition: 'IDSA/SHEA 2021' },
@@ -146,6 +148,53 @@
     return { dose: 'Loading dose 2 g IV, then half that dose', frequency: 'Every 8 hours', warning: 'CrCl 30 mL/min or less: a half dose at the same interval, from the product label.' };
   }
 
+  var CARBAPENEMS = ['meropenem', 'imipenem', 'ertapenem', 'doripenem'];
+  function priorBarrier(p) {
+    if (!p) return false;
+    var agent = String(p.priorAgent || '').toLowerCase();
+    return CARBAPENEMS.indexOf(agent) >= 0 && p.priorResponse === 'failed' && p.priorPipTazoSusc !== 'susceptible';
+  }
+  function priorDocumented(p) {
+    if (!p) return false;
+    var agent = String(p.priorAgent || '').toLowerCase();
+    return CARBAPENEMS.indexOf(agent) >= 0 && p.priorResponse === 'failed' && p.priorPipTazoSusc === 'susceptible';
+  }
+  function failurePathwayCard() {
+    return R('Treatment-failure pathway — no empiric step-down',
+      'No piperacillin-tazobactam suggested', 'Review source', 'Review source',
+      'A carbapenem has already failed and no confirmed susceptibility to piperacillin-tazobactam is recorded, so stepping down empirically is not shown. Take cultures before changing the agent, review the prior AST and colonisation history, secure source control, and follow the organism/gene resistance pathway. Empiric cover needs to be at least as broad as the failed carbapenem until results return.',
+      'amr', { warning: 'De-escalation is narrowing after susceptibilities return — not an empiric move after failure.' });
+  }
+  var FACILITY_PROFILES = {
+    'acinetobacter': 'Acinetobacter-dominant',
+    'klebsiella-esbl': 'Klebsiella-ESBL dominant',
+    'mrsa-high': 'MRSA prevalence high',
+    'pseudomonas': 'Pseudomonas dominant'
+  };
+  function facilityLabel(p) { return (p && FACILITY_PROFILES[p.facility]) || ''; }
+  function facilityMrsa(p) { return !!p && p.facility === 'mrsa-high'; }
+  var NEPHROTOXINS = { 'pip-tazo': 'piperacillin-tazobactam', 'aminoglycoside': 'aminoglycoside', 'contrast': 'IV contrast dye', 'amphotericin': 'amphotericin B' };
+  function renalRisk(p) {
+    var out = { rising: false, elevated: false, nephro: [], atRisk: false };
+    if (!p) return out;
+    var scr = num(p.scr), base = num(p.scrBase);
+    if (p.scrTrend === 'rising') out.rising = true;
+    if (scr != null && base != null && base > 0 && scr >= base * 1.5 && scr - base >= 0.3) out.rising = true;
+    if (scr != null && scr >= 1.2) out.elevated = true;
+    (p.nephro || []).forEach(function (id) { if (NEPHROTOXINS[id]) out.nephro.push(NEPHROTOXINS[id]); });
+    out.atRisk = out.rising || out.nephro.length > 0;
+    return out;
+  }
+  function vancoWarning(p, base) {
+    var risk = renalRisk(p);
+    var parts = [];
+    if (risk.rising) parts.push('creatinine is rising');
+    else if (risk.elevated) parts.push('creatinine is elevated');
+    if (risk.nephro.length) parts.push('nephrotoxic co-medication recorded: ' + risk.nephro.join(', '));
+    if (!parts.length) return base;
+    return (base ? base + ' ' : '') + 'Nephrotoxicity risk — ' + parts.join('; ') + ': monitor AUC (target 400–600 mg·h/L, ASHP/IDSA 2020), review levels and hydration, and prefer a site-appropriate alternative when one fits — linezolid for pneumonia; daptomycin only for non-pneumonia infection.';
+  }
+
   function R(agent, dose, frequency, duration, why, sourceId, extra) {
     var s = src(sourceId);
     var r = { agent: agent, dose: dose, frequency: frequency, duration: duration, why: why, source: s.name, href: s.href };
@@ -182,22 +231,32 @@
 
     if (id === 'hapvap') {
       var v = vanco(weight, crcl), m = meropenem(crcl);
+      var mrsaRisk = p.risk || facilityMrsa(p);
       if (p.allergy === 'anaphylaxis') {
         var az = aztreonam(crcl);
-        return R('Aztreonam' + (p.risk ? ' with vancomycin' : ''), 'Aztreonam ' + az.dose + (p.risk ? ', vancomycin ' + v.dose : ''),
-          'Aztreonam ' + az.frequency.toLowerCase() + (p.risk ? '; vancomycin ' + v.frequency.toLowerCase() : ''),
+        return R('Aztreonam' + (mrsaRisk ? ' with vancomycin' : ''), 'Aztreonam ' + az.dose + (mrsaRisk ? ', vancomycin ' + v.dose : ''),
+          'Aztreonam ' + az.frequency.toLowerCase() + (mrsaRisk ? '; vancomycin ' + v.frequency.toLowerCase() : ''),
           '7 days for VAP and HAP, extended if the response is slow',
-          'With a severe penicillin reaction a beta-lactam is avoided. Aztreonam is the guideline alternative for gram-negative cover and leaves the gram-positive side to vancomycin; a carbapenem such as meropenem ' + m.dose + ' ' + m.frequency.toLowerCase() + ' is the other option once cross-reactivity has been considered.',
-          id, { warning: p.risk ? v.warning : az.warning });
+          'With a severe penicillin reaction a beta-lactam is avoided. Aztreonam is the guideline alternative for gram-negative cover and leaves the gram-positive side to vancomycin; a carbapenem such as meropenem ' + m.dose + ' ' + m.frequency.toLowerCase() + ' is the other option once cross-reactivity has been considered.' + (facilityLabel(p) ? ' Facility profile: ' + facilityLabel(p) + ' — confirm this empiric choice against the local antibiogram.' : ''),
+          id, { warning: mrsaRisk ? vancoWarning(p, v.warning) : az.warning });
       }
+      if (priorBarrier(p)) return failurePathwayCard();
       var pt = pipTazo(crcl, true);
-      return R('Piperacillin-tazobactam' + (p.risk ? ' with vancomycin' : ''),
-        pt.dose + (p.risk ? ', vancomycin ' + v.dose : ''),
-        pt.frequency + (p.risk ? '; vancomycin ' + v.frequency.toLowerCase() : ''),
+      var why = '';
+      if (mrsaRisk) {
+        why = (p.risk ? 'MRSA risk factors justify adding vancomycin or linezolid.' : 'The facility profile records high MRSA prevalence, so empiric MRSA cover is added — confirm against the local antibiogram before relying on it.')
+          + ' Meropenem ' + m.dose + ' ' + m.frequency.toLowerCase() + ' covers resistant gram-negative organisms.';
+      } else {
+        why = 'Without MRSA risk factors the guideline advises against routine MRSA coverage. Meropenem is the carbapenem alternative.';
+      }
+      if (facilityLabel(p) && p.facility !== 'mrsa-high') why += ' Facility profile: ' + facilityLabel(p) + ' — confirm empiric gram-negative cover against the local antibiogram; a unit antibiogram (ICU-specific where possible) should drive this choice.';
+      if (priorDocumented(p)) why += ' Prior carbapenem failure is recorded, but confirmed AST susceptibility to piperacillin-tazobactam is also recorded, so this is a documented AST-based de-escalation, not an empiric step-down.';
+      return R('Piperacillin-tazobactam' + (mrsaRisk ? ' with vancomycin' : ''),
+        pt.dose + (mrsaRisk ? ', vancomycin ' + v.dose : ''),
+        pt.frequency + (mrsaRisk ? '; vancomycin ' + v.frequency.toLowerCase() : ''),
         '7 days for VAP and HAP, extended if the response is slow',
-        p.risk ? 'MRSA risk factors justify adding vancomycin or linezolid. Meropenem ' + m.dose + ' ' + m.frequency.toLowerCase() + ' covers resistant gram-negative organisms.'
-               : 'Without MRSA risk factors the guideline advises against routine MRSA coverage. Meropenem is the carbapenem alternative.',
-        id, { warning: p.risk ? v.warning : undefined });
+        why,
+        id, { warning: mrsaRisk ? vancoWarning(p, v.warning) : undefined });
     }
 
     if (id === 'cuti') {
@@ -521,13 +580,19 @@
       return R('No treatment from a single bottle', 'No dose', 'Repeat the culture', 'Review source',
         'A single coagulase-negative staphylococcus in one blood culture bottle is usually a skin contaminant. Treat only with a second positive culture, a prosthetic device, or clinical signs.', id);
     if (g === 'MRSA') return R('Vancomycin', v.dose, v.frequency, 'Duration by site; 14 days for uncomplicated bacteraemia, longer for endocarditis or deep focus',
-      'MRSA is treated with vancomycin dosed by weight and adjusted to AUC. Daptomycin ' + mg(8 * weight) + ' once daily is the alternative.', id, { warning: v.warning });
+      'MRSA is treated with vancomycin dosed by weight and adjusted to AUC. ' + (p.site === 'Sputum or BAL'
+        ? 'Daptomycin must not be used for pneumonia: pulmonary surfactant inactivates it. Linezolid is the site-appropriate alternative to review for pneumonia.'
+        : 'Daptomycin ' + mg(8 * weight) + ' once daily is the alternative for non-pneumonia infection — never for pneumonia, where surfactant inactivates it.'), id, { warning: vancoWarning(p, v.warning) });
     if (g === 'MSSA') return R('Nafcillin or oxacillin', '2 g IV', 'Every 4 hours', 'Duration by site',
       'A methicillin-susceptible staphylococcus takes an antistaphylococcal penicillin. Cefazolin 2 g every 8 hours is the alternative.', id);
     if (g === 'ESBL-producing Enterobacterales') return (function () { var m = meropenem(crcl); return R('Meropenem', m.dose, m.frequency, 'Duration by site',
       'An extended-spectrum beta-lactamase producer takes a carbapenem. Oral options follow the resistance guidance when susceptibility is confirmed.', id); })();
-    if (g === 'Pseudomonas aeruginosa') return (function () { var pt = pipTazo(crcl, id === 'hapvap'); return R('Piperacillin-tazobactam', pt.dose, pt.frequency, 'Duration by site',
-      'A susceptible Pseudomonas isolate is covered by an antipseudomonal beta-lactam. Resistance, including difficult-to-treat resistance, follows the 2026 resistance guidance.', id); })();
+    if (g === 'Pseudomonas aeruginosa') return (function () {
+      if (priorBarrier(p) && susc !== 's') return failurePathwayCard();
+      var pt = pipTazo(crcl, id === 'hapvap');
+      var why = 'A susceptible Pseudomonas isolate is covered by an antipseudomonal beta-lactam. Resistance, including difficult-to-treat resistance, follows the 2026 resistance guidance.';
+      if ((priorDocumented(p) || susc === 's') && p.priorResponse === 'failed') why += ' Prior carbapenem failure is recorded, but susceptibility to piperacillin-tazobactam is confirmed, so this documented narrowing cites that AST result.';
+      return R('Piperacillin-tazobactam', pt.dose, pt.frequency, 'Duration by site', why, id); })();
     if (g === 'Enterococcus faecalis') return R('Ampicillin', '2 g IV', 'Every 4 hours', 'Duration by site',
       'Enterococcus faecalis is treated with ampicillin, with ceftriaxone or gentamicin added for endocarditis. The renal schedule is not in the sources loaded here.', id,
       { warning: 'Renal adjustment for ampicillin: review source.' });
@@ -566,7 +631,7 @@
     var g = p.gene, org = p.organism;
     var caveat = 'A BioFire panel confirms the organism and the gene, not the MIC, so a culture or susceptibility panel is still needed.';
     if (g === 'mecA') return R('Vancomycin', vanco(weight, crcl).dose, vanco(weight, crcl).frequency, 'Duration by site',
-      'mecA confirms methicillin resistance, so the isolate behaves as MRSA and takes vancomycin or daptomycin. ' + caveat, 'hapvap', { warning: vanco(weight, crcl).warning });
+      'mecA confirms methicillin resistance, so the isolate behaves as MRSA and takes vancomycin or daptomycin. ' + caveat, 'hapvap', { warning: vancoWarning(p, vanco(weight, crcl).warning) });
     if (g === 'vanA') return R('Linezolid', '600 mg IV', 'Every 12 hours', 'Duration by site',
       'vanA means the enterococcus is vancomycin resistant, so vancomycin and teicoplanin are not used. Linezolid or daptomycin (not for pneumonia) are the options. ' + caveat, 'hapvap');
     if (g === 'KPC' || g === 'OXA-48') return R('Ceftazidime-avibactam', '2.5 g IV', 'Every 8 hours', 'Duration by site',
@@ -732,7 +797,8 @@
     selected: [], other: '', severity: 'severe', valve: 'native',
     rtype: 'none', site: 'Blood', organism: 'MSSA', susc: 'unknown', panel: 'Blood Culture Identification', gene: 'none',
     pjpSev: 'mild', prostType: 'cbp', mdr: [], panel: 'bcid2', mrsa: 'nd', susc: {}, genes: [], markers: {}, mode: 'start', results: [],
-    cultures: [], ci: 0, files: [], nextFid: 1, nextCid: 1, extract: []
+    cultures: [], ci: 0, files: [], nextFid: 1, nextCid: 1, extract: [],
+    priorAgent: '', priorResponse: '', priorDays: null, priorPipTazoSusc: 'unknown', facility: '', scrBase: null, scrTrend: '', nephro: []
   };
 
   var ORGANISMS = [
@@ -950,11 +1016,13 @@
     var pSel = $('panel'); if (pSel) state.panel = pSel.value;
     var mSel = $('mrsa'); if (mSel) state.mrsa = mSel.value;
     var dEl = $('cdate'); if (dEl) state.cdate = dEl.value;
+    syncV212State();
     saveEditor();
   }
 
   // ---------- render ----------
   function renderChips() {
+    syncV212State();
     var c = [];
     if (state.weight) c.push('<b>' + state.weight + '</b> kg');
     if (state.age) c.push('<b>' + state.age + '</b> y');
@@ -965,6 +1033,9 @@
     else if (state.allergy === 'penicillin') c.push('Penicillin allergy');
     else c.push('Anaphylaxis');
     if (state.immuno) c.push('Low immunity');
+    if (state.priorAgent) c.push('Prior: <b>' + esc(state.priorAgent) + '</b>' + (state.priorResponse === 'failed' ? ' failed' : ''));
+    if (facilityLabel(state)) c.push('Facility: <b>' + esc(facilityLabel(state)) + '</b>');
+    if (renalRisk(state).rising) c.push('Creatinine <b>rising</b>');
     $('chips').innerHTML = c.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('');
   }
 
@@ -1800,6 +1871,112 @@
     if (sec) sec.classList.toggle('shut', !mkPrefs().section);
   }
 
+  // ---------- v2.12 prior antibiotic / facility / renal context ----------
+  function syncV212State() {
+    var el;
+    el = $('priorAgent'); if (el) state.priorAgent = el.value;
+    el = $('priorResponse'); if (el) state.priorResponse = el.value;
+    el = $('priorDays'); if (el) state.priorDays = num(el.value);
+    el = $('priorPipTazoSusc'); if (el) state.priorPipTazoSusc = el.value || 'unknown';
+    el = $('scrBase'); if (el) state.scrBase = num(el.value);
+    el = $('scrTrend'); if (el) state.scrTrend = el.value;
+    el = $('facilityProfile');
+    if (el) {
+      state.facility = el.value;
+      try { localStorage.setItem('abx.facility.v1', state.facility || ''); } catch (e) { }
+    }
+    if (!state.nephro) state.nephro = [];
+  }
+  function ensureV212Fields() {
+    if ($('v212Block') || !$('go')) return;
+    var block = document.createElement('div');
+    block.id = 'v212Block';
+    block.innerHTML =
+      '<p class="label">Prior antibiotic</p>' +
+      '<div class="grid2">' +
+      '<label class="field"><span>Agent before this one</span><select id="priorAgent">' +
+      '<option value="">Not recorded</option>' +
+      '<option value="meropenem">Meropenem</option>' +
+      '<option value="imipenem">Imipenem</option>' +
+      '<option value="ertapenem">Ertapenem</option>' +
+      '<option value="doripenem">Doripenem</option>' +
+      '<option value="piperacillin-tazobactam">Piperacillin-tazobactam</option>' +
+      '<option value="cefepime">Cefepime</option>' +
+      '<option value="ceftazidime">Ceftazidime</option>' +
+      '<option value="ceftriaxone">Ceftriaxone</option>' +
+      '<option value="levofloxacin">Levofloxacin</option>' +
+      '<option value="vancomycin">Vancomycin</option>' +
+      '<option value="other">Other antibiotic</option>' +
+      '</select></label>' +
+      '<label class="field"><span>Response to it</span><select id="priorResponse">' +
+      '<option value="">Not recorded</option>' +
+      '<option value="failed">Failed / no response</option>' +
+      '<option value="improved">Improved</option>' +
+      '<option value="unknown">Unknown</option>' +
+      '</select></label>' +
+      '<label class="field"><span>Days on it (approx.)</span><input id="priorDays" type="number" inputmode="numeric" min="0" placeholder="e.g. 90"></label>' +
+      '<label class="field"><span>Confirmed susceptible to piperacillin-tazobactam (AST)?</span><select id="priorPipTazoSusc">' +
+      '<option value="unknown">Unknown / not tested</option>' +
+      '<option value="susceptible">Yes — AST susceptible</option>' +
+      '<option value="resistant">No — AST resistant</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<p class="note">If a carbapenem failed and piperacillin-tazobactam susceptibility is not confirmed, the app will not step down empirically — it shows the treatment-failure pathway instead.</p>' +
+      '<p class="label" style="margin-top:14px">Your facility</p>' +
+      '<div class="grid2"><label class="field wide"><span>Dominant organism profile here (optional, descriptive)</span><select id="facilityProfile">' +
+      '<option value="">Unknown / not set</option>' +
+      '<option value="acinetobacter">Acinetobacter-dominant</option>' +
+      '<option value="klebsiella-esbl">Klebsiella-ESBL dominant</option>' +
+      '<option value="mrsa-high">MRSA prevalence high</option>' +
+      '<option value="pseudomonas">Pseudomonas dominant</option>' +
+      '</select></label></div>' +
+      '<p class="note">Saved on this device only. No percentages are assumed — check your local antibiogram.</p>' +
+      '<p class="label" style="margin-top:14px">Kidney context for vancomycin</p>' +
+      '<div class="grid2">' +
+      '<label class="field"><span>Baseline creatinine (mg/dL, if known)</span><input id="scrBase" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 0.9"></label>' +
+      '<label class="field"><span>Creatinine trend</span><select id="scrTrend">' +
+      '<option value="">Not recorded</option>' +
+      '<option value="rising">Rising</option>' +
+      '<option value="stable">Stable</option>' +
+      '<option value="falling">Falling</option>' +
+      '</select></label>' +
+      '</div>' +
+      '<p style="font-size:11px;color:var(--muted);margin:10px 0 5px;font-weight:600">Nephrotoxic co-medication (tap to toggle)</p>' +
+      '<div class="card" role="group" aria-label="Nephrotoxic co-medication">' +
+      '<button class="src" type="button" data-nephro="pip-tazo" aria-pressed="false"><span><span class="n">Piperacillin-tazobactam</span></span><span class="box"></span></button>' +
+      '<button class="src" type="button" data-nephro="aminoglycoside" aria-pressed="false"><span><span class="n">Aminoglycoside</span></span><span class="box"></span></button>' +
+      '<button class="src" type="button" data-nephro="contrast" aria-pressed="false"><span><span class="n">IV contrast dye</span></span><span class="box"></span></button>' +
+      '<button class="src" type="button" data-nephro="amphotericin" aria-pressed="false"><span><span class="n">Amphotericin B</span></span><span class="box"></span></button>' +
+      '</div>' +
+      '<p class="note">Only used to warn on vancomycin (AUC-guided dosing, ASHP/IDSA 2020). It never removes vancomycin automatically.</p>';
+    var go = $('go');
+    if (go && go.parentNode) go.parentNode.insertBefore(block, go);
+    try {
+      var saved = localStorage.getItem('abx.facility.v1');
+      var fsel = $('facilityProfile');
+      if (fsel && saved && FACILITY_PROFILES[saved]) fsel.value = saved;
+    } catch (e) { }
+    Array.prototype.forEach.call(block.querySelectorAll('[data-nephro]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-nephro');
+        var on = b.getAttribute('aria-pressed') === 'true';
+        var i = state.nephro.indexOf(id);
+        if (on && i >= 0) state.nephro.splice(i, 1);
+        else if (!on && i < 0) state.nephro.push(id);
+        b.setAttribute('aria-pressed', on ? 'false' : 'true');
+        syncV212State(); renderChips();
+      });
+    });
+    ['priorAgent', 'priorResponse', 'priorDays', 'priorPipTazoSusc', 'facilityProfile', 'scrBase', 'scrTrend'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      var handler = function () { syncV212State(); renderChips(); renderDecision(); };
+      el.addEventListener('input', handler);
+      el.addEventListener('change', handler);
+    });
+    syncV212State();
+  }
+
   // ---------- start vs modify ----------
   function setMode(mode) {
     state.mode = mode;
@@ -1834,6 +2011,13 @@
     }
     var resistant = Object.keys(state.susc || {}).filter(function (a) { return state.susc[a] === 'r'; });
     var susceptible = Object.keys(state.susc || {}).filter(function (a) { return state.susc[a] === 's'; });
+    if (priorBarrier(state)) {
+      var onPipTazo = /piperacillin|tazobactam|tazo/i.test(current);
+      res.push({ kind: 'change', text: (onPipTazo ? 'The patient is being stepped down to piperacillin-tazobactam after carbapenem failure, with no confirmed susceptibility recorded. Do not de-escalate empirically: take cultures before changing, review the prior AST, secure source control, and follow the resistance pathway for the organism/gene.' : 'A carbapenem is recorded as failed and no confirmed piperacillin-tazobactam susceptibility is recorded. Do not step down empirically: take cultures before changing, review the prior AST, secure source control, and follow the resistance pathway for the organism/gene.'), src: 'IDSA AMR guidance v4.0, 2024 (amr)' });
+      susceptible = susceptible.filter(function (a) { return !/piperacillin|tazobactam/i.test(a); });
+    } else if (priorDocumented(state)) {
+      res.push({ kind: 'de-escalate', text: 'Prior carbapenem failure is recorded, but confirmed AST susceptibility to piperacillin-tazobactam is recorded too, so narrowing to it is a documented AST-based de-escalation — cite that AST result.', src: 'IDSA AMR guidance v4.0, 2024 (amr)' });
+    }
     if (resistant.length) {
       var onResistant = resistant.filter(function (a) { return current.toLowerCase().indexOf(a.toLowerCase().split('-')[0]) >= 0; });
       if (onResistant.length) {
@@ -1861,6 +2045,7 @@
   }
 
   function renderDecision() {
+    syncV212State();
     var host = $('decisionHost');
     if (!host) return;
     var d = decisionCard();
@@ -1943,6 +2128,22 @@
     var host = $('results');
     if (!state.results.length) { host.innerHTML = ''; return; }
     var shared = state.sharedNote ? '<div class="note" style="margin-bottom:11px">' + esc(state.sharedNote) + '</div>' : '';
+    var facilityBanner = '';
+    var flabel = facilityLabel(state);
+    if (flabel) {
+      facilityBanner = '<div class="mdrbanner"><b>Facility profile: ' + esc(flabel) + '</b>' +
+        '<span>Empiric choices are flagged against this profile only. Confirm them against your local antibiogram — ideally ICU-specific — before acting; no prevalence percentages are assumed here.</span>' +
+        '<span class="mdrbanner-src">ATS/IDSA 2016 HAP/VAP: build empiric regimens on the local antibiogram</span></div>';
+    }
+    var renalBanner = '';
+    var rrisk = renalRisk(state);
+    var hasVanco = state.results.some(function (r) { return /vancomycin/i.test(r.agent || ''); });
+    if (rrisk.atRisk && hasVanco) {
+      var pneumo = state.selected.indexOf('hapvap') >= 0 || state.site === 'Sputum or BAL';
+      renalBanner = '<div class="mdrbanner warn"><b>Vancomycin nephrotoxicity risk</b>' +
+        '<span>' + (rrisk.rising ? 'Creatinine is rising. ' : (rrisk.elevated ? 'Creatinine is elevated. ' : '')) + (rrisk.nephro.length ? 'Nephrotoxic co-medication: ' + esc(rrisk.nephro.join(', ')) + '. ' : '') + 'Use AUC-guided dosing (target 400-600 mg·h/L), check levels and hydration, and review the dose as creatinine moves. ' + (pneumo ? 'For pneumonia, daptomycin is not an option — pulmonary surfactant inactivates it; linezolid is the site-appropriate alternative to review.' : 'For non-pneumonia infection, daptomycin is an alternative to review — but never for pneumonia.') + '</span>' +
+        '<span class="mdrbanner-src">ASHP/IDSA 2020 vancomycin guideline (vanco)</span></div>';
+    }
     var mdrBanner = '';
     var rc = resistantCount(state.susc);
     if (rc >= 8 && rc === Object.keys(state.susc || {}).length) {
@@ -1978,7 +2179,7 @@
         '<p class="candwhy">An agent is only offered when it is susceptible or not done in every isolate. Any R in any isolate removes it.</p>' +
         '<div class="cuhead-row"><span class="cuan"></span><span class="cucells">' + heads + '</span></div>' + rows + '</div>';
     }
-    host.innerHTML = shared + mdrBanner + collective + state.results.map(cardHTML).join('');
+    host.innerHTML = shared + facilityBanner + renalBanner + mdrBanner + collective + state.results.map(cardHTML).join('');
     Array.prototype.forEach.call(host.querySelectorAll('[data-pick]'), function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-pick');
@@ -2139,7 +2340,7 @@
     } catch (e) { }
   }
 
-  var APP_VERSION = '2.11';
+  var APP_VERSION = '2.12';
 
   function paintStamp() {
     var foot = document.getElementById('foot');
@@ -2187,7 +2388,7 @@
   }
 
   // ---------- interface version indicator ----------
-  var UI_BUILD = 914;
+  var UI_BUILD = 915;
   function paintUIState() {
     var el = $('uiState');
     if (!el) return;
@@ -2603,6 +2804,7 @@
   function boot() {
     $('site').innerHTML = SITES.map(function (s) { return '<option>' + s + '</option>'; }).join('');
     $('organism').innerHTML = ORGANISMS.map(function (o) { return '<option>' + o + '</option>'; }).join('');
+    ensureV212Fields();
     var geneEl = $('gene');
     if (geneEl) geneEl.innerHTML = GENES.map(function (g) { return '<option value="' + g.id + '">' + g.label + '</option>'; }).join('');
 
